@@ -1,13 +1,37 @@
-# LIBERO-One
+<div align="center">
 
-**An all-in-one evaluation repo for the LIBERO benchmark family: 11 LIBERO-derived
-benchmarks in one environment, under one protocol.**
+<h1>LIBERO-One</h1>
 
-[中文版 / Chinese](README.zh-CN.md)
+<p>
+  <strong>All-in-One Unified Evaluation Suite for the LIBERO Benchmark Family</strong><br>
+  11 LIBERO benchmarks · 1 Python environment · 1 unified protocol · 96,290 default rollouts
+</p>
 
-📖 **Documentation site**: build it locally with `bash docs/build.sh` (see
-[docs/](docs/)), or read the Markdown sources directly on GitHub -- the links
-in the table below work either way.
+<p>
+  <a href="https://sharinka0715.github.io/LIBERO-One"><img src="https://img.shields.io/badge/Docs-LIBERO--One-4F46E5?style=flat-square&logo=readthedocs&logoColor=white" alt="Docs"></a>
+  <a href="https://sharinka0715.github.io/LIBERO-One/en/latest/variants.html"><img src="https://img.shields.io/badge/Benchmarks-11%20LIBERO%20Variants-2563EB?style=flat-square" alt="11 Benchmarks"></a>
+  <img src="https://img.shields.io/badge/Scale-96%2C290%20Rollouts-059669?style=flat-square" alt="96,290 Rollouts">
+  <img src="https://img.shields.io/badge/MuJoCo-3.3.2%20%7C%20robosuite%201.4.0-D97706?style=flat-square" alt="MuJoCo 3.3.2">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License: MIT"></a>
+</p>
+
+<p>
+  📖 <a href="https://sharinka0715.github.io/LIBERO-One"><strong>Documentation</strong></a> &nbsp;|&nbsp;
+  🌐 <a href="https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/"><strong>中文文档</strong></a> &nbsp;|&nbsp;
+  📊 <a href="https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/index.html"><strong>Benchmark Profiles</strong></a> &nbsp;|&nbsp;
+  🚀 <a href="#quick-start"><strong>Quick Start</strong></a> &nbsp;|&nbsp;
+  🇨🇳 <a href="README.zh-CN.md"><strong>中文 README</strong></a>
+</p>
+
+<p>
+  <img src="assets/teaser.png" alt="LIBERO-One Architecture and 11 Integrated Benchmarks" width="100%">
+</p>
+
+</div>
+
+---
+
+## Overview
 
 Dozens of LIBERO-derived benchmarks exist by now, but they are dozens of
 independent forks. Every one of them names its top-level package `libero`, and
@@ -34,21 +58,21 @@ This repo fixes that:
 
 | alias | benchmark | what it probes | episodes |
 |---|---|---|---:|
-| [`libero_orig`](docs/benchmarks/libero_orig.md) | LIBERO | the original four suites | 2,000 |
-| [`libero_plus`](docs/benchmarks/libero_plus.md) | LIBERO-Plus | 7 axes of static OOD robustness | 10,030 |
-| [`libero_pro`](docs/benchmarks/libero_pro.md) | LIBERO-PRO | 4 official axes of static task generalization | 8,000 |
-| [`libero_pro2`](docs/benchmarks/libero_pro2.md) | LIBERO-Pro2.0 | static + runtime perturbations (`all` / `--split test`) | 1,688 / 339 |
-| [`libero_max`](docs/benchmarks/libero_max.md) | LIBERO-MAX | events **mid-execution** (paired Base/Dynamic) | 8,000 pairs<br>= 16,000 |
-| [`libero_safe`](docs/benchmarks/libero_safe.md) | SafeLIBERO | task completion under safety constraints (Level I & II) | 1,600 |
-| [`libero_tl`](docs/benchmarks/libero_tl.md) | LIBERO-OOD | task-level OOD (`goal_ood` + `spatial_ood`) | 1,000 |
-| [`libero_para`](docs/benchmarks/libero_para.md) | LIBERO-Para | robustness to instruction paraphrase (PRIDE) | 4,092 |
-| [`libero_cf`](docs/benchmarks/libero_cf.md) | VLA-CF | faithfulness to counterfactual instructions | 3,250 |
-| [`libero_dyn`](docs/benchmarks/libero_dyn.md) | LIBERO-Dynamic | manipulation on a moving platform (`--speeds` for 3-speed grid) | 600 / 1,800 |
-| [`libero_rec`](docs/benchmarks/libero_rec.md) | LIBERO-RECOVER | recovery from failure states (open + closed gripper) | 48,030 |
+| [`libero_orig`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_orig.html) | LIBERO | the original four suites | 2,000 |
+| [`libero_plus`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_plus.html) | LIBERO-Plus | 7 axes of static OOD robustness | 10,030 |
+| [`libero_pro`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_pro.html) | LIBERO-PRO | 4 official axes of static task generalization | 8,000 |
+| [`libero_pro2`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_pro2.html) | LIBERO-Pro2.0 | static + runtime perturbations (`all` / `--split test`) | 1,688 / 339 |
+| [`libero_max`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_max.html) | LIBERO-MAX | events **mid-execution** (paired Base/Dynamic) | 8,000 pairs<br>= 16,000 |
+| [`libero_safe`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_safe.html) | SafeLIBERO | task completion under safety constraints (Level I & II) | 1,600 |
+| [`libero_tl`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_tl.html) | LIBERO-OOD | task-level OOD (`goal_ood` + `spatial_ood`) | 1,000 |
+| [`libero_para`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_para.html) | LIBERO-Para | robustness to instruction paraphrase (PRIDE) | 4,092 |
+| [`libero_cf`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_cf.html) | VLA-CF | faithfulness to counterfactual instructions | 3,250 |
+| [`libero_dyn`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_dyn.html) | LIBERO-Dynamic | manipulation on a moving platform (`--speeds` for 3-speed grid) | 600 / 1,800 |
+| [`libero_rec`](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/libero_rec.html) | LIBERO-RECOVER | recovery from failure states (open + closed gripper) | 48,030 |
 
 All 11 are evaluated **zero-shot from an original-LIBERO checkpoint** -- none
-requires extra training data. See [docs/variants.md](docs/variants.md) for the
-scale overview and [docs/benchmarks/index.md](docs/benchmarks/index.md) for
+requires extra training data. See [Integrated Variants](https://sharinka0715.github.io/LIBERO-One/en/latest/variants.html) for the
+scale overview and [Benchmark Profiles](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/index.html) for
 per-benchmark details, change records, and official paper baselines.
 
 ## Quick start
@@ -61,7 +85,7 @@ bash scripts/setup_sim_env.sh
 # 2. Clone + rename + install the 10 renamed packages + MAX overlay, then patch
 bash scripts/install_all.sh
 
-# 3. Fetch the external data (Plus ships 6.4 GB of assets; see docs/running.md)
+# 3. Fetch the external data (Plus ships 6.4 GB of assets; see the Installation guide)
 bash scripts/download_hf_data.sh
 
 # 4. Verify the whole loop with the bundled zero-action policy (use the sim env's python)
@@ -70,7 +94,7 @@ tools/local_e2e.sh libero_orig /tmp/e2e 6101 \
   -- "$LIBERO_ONE_CONDA/envs/liberofam/bin/python" -u models/client_example.py --exec-steps 10 --horizon 10
 ```
 
-Full instructions: **[docs/running.md](docs/running.md)**.
+Full instructions: **[Installation & Running Guide](https://sharinka0715.github.io/LIBERO-One/en/latest/running.html)**.
 
 ## Plugging in your own model
 
@@ -108,13 +132,15 @@ and set `--exec-steps` to **the replan_steps your model's official eval uses**.
 
 ## Documentation
 
-| doc | contents |
+Full bilingual documentation is hosted at **[https://sharinka0715.github.io/LIBERO-One](https://sharinka0715.github.io/LIBERO-One)** ([中文文档](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/)):
+
+| Page | Contents |
 |---|---|
-| [docs/running.md](docs/running.md) | Install, fetch data, run an evaluation, plug in a model, aggregate, throughput sizing |
-| [docs/variants.md](docs/variants.md) | **The 11 integrated variants** and their default suite / task / episode scale |
-| [docs/conventions.md](docs/conventions.md) | **Cross-benchmark conventions**: image orientation (`rot180` / `vflip`), instruction source, `max_steps`, per-benchmark settling, and shared packaging patches |
-| [docs/benchmarks/index.md](docs/benchmarks/index.md) | **Benchmark profiles (11 self-contained guides)**: what each benchmark tests, scale, training data, changes from vanilla LIBERO, capabilities highlighted, official paper baselines, and upstream-to-LIBERO-One change logs |
-| [docs/results.md](docs/results.md) | **Verified results**: end-to-end calibration results on `libero_orig` |
+| [Installation & Running](https://sharinka0715.github.io/LIBERO-One/en/latest/running.html) | Install, fetch data, run an evaluation, plug in a model, aggregate, throughput sizing |
+| [Integrated Variants](https://sharinka0715.github.io/LIBERO-One/en/latest/variants.html) | **The 11 integrated variants** and their default suite / task / episode scale |
+| [Cross-Benchmark Conventions](https://sharinka0715.github.io/LIBERO-One/en/latest/conventions.html) | **Cross-benchmark conventions**: image orientation (`rot180` / `vflip`), instruction source, `max_steps`, per-benchmark settling, and shared packaging patches |
+| [Benchmark Profiles](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/index.html) | **11 self-contained guides**: what each benchmark tests, scale, training data, changes from vanilla LIBERO, capabilities highlighted, official paper baselines, and upstream-to-LIBERO-One change logs |
+| [Verified Results](https://sharinka0715.github.io/LIBERO-One/en/latest/results.html) | **Verified results**: end-to-end calibration results on `libero_orig` |
 
 ## Layout
 
@@ -135,12 +161,12 @@ cloud/                         multi-node launch scripts (reference)
 
 Not shipped with the repo: the third-party repositories (`repos/`, cloned by
 `scripts/install_all.sh`), model weights, downloaded datasets, and raw
-evaluation output. Download sources are listed in
-[docs/running.md](docs/running.md#4-external-data).
+evaluation output. Download sources are listed in the
+[External Data guide](https://sharinka0715.github.io/LIBERO-One/en/latest/running.html#4-external-data).
 
 ## About the reported results
 
-[docs/results.md](docs/results.md) publishes our verified `libero_orig`
+The [Verified Results](https://sharinka0715.github.io/LIBERO-One/en/latest/results.html) page publishes our verified `libero_orig`
 reproduction numbers (π₀.₅-LIBERO `96.85%`, FastWAM `96.05%`, π₀-LIBERO
 `91.85%`) as an end-to-end calibration against openpi's official `96.85%`
 baseline. **Model client code is not in this repo.** The remaining 10
@@ -157,4 +183,4 @@ requirements.** `scripts/install_all.sh` clones them from their upstream
 repositories; this repo redistributes no full upstream repositories, weights,
 or datasets (adapted helper snippets are credited in [NOTICE](NOTICE)).
 When you use a benchmark, cite its own paper -- see [NOTICE](NOTICE) for the
-upstream list and [docs/variants.md](docs/variants.md) for the papers.
+upstream list and [Integrated Variants](https://sharinka0715.github.io/LIBERO-One/en/latest/variants.html) for the papers.

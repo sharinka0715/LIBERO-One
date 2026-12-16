@@ -11,9 +11,25 @@ sd_hide_title: true
   <span class="lo-hero__mark" aria-hidden="true">L1</span>
   <h1 class="lo-hero__title">LIBERO-One</h1>
   <p class="lo-hero__subtitle">
-    An all-in-one evaluation repo for the LIBERO benchmark family:
-    11 LIBERO-derived benchmarks in one environment, under one protocol.
+    <strong>All-in-One Unified Evaluation Suite for the LIBERO Benchmark Family</strong><br>
+    11 LIBERO benchmarks · 1 Python environment · 1 unified protocol · 96,290 default rollouts
   </p>
+  <div class="lo-hero__badges">
+    <a href="variants.html"><img src="https://img.shields.io/badge/Benchmarks-11%20LIBERO%20Variants-2563EB?style=flat-square" alt="11 Benchmarks"></a>
+    <img src="https://img.shields.io/badge/Scale-96%2C290%20Rollouts-059669?style=flat-square" alt="96,290 Rollouts">
+    <img src="https://img.shields.io/badge/MuJoCo-3.3.2%20%7C%20robosuite%201.4.0-D97706?style=flat-square" alt="MuJoCo 3.3.2">
+    <a href="https://github.com/sharinka0715/LIBERO-One/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License: MIT"></a>
+  </div>
+  <div class="lo-hero__links">
+    <a href="running.html">🚀 Quick Start</a>
+    <a href="variants.html">📦 Integrated Variants</a>
+    <a href="benchmarks/index.html">📊 Benchmark Profiles</a>
+    <a href="https://github.com/sharinka0715/LIBERO-One" target="_blank" rel="noopener">💻 GitHub</a>
+    <a href="../../zh-cn/latest/index.html">🇨🇳 中文文档</a>
+  </div>
+  <div class="lo-hero__teaser">
+    <img src="_static/teaser.png" alt="LIBERO-One Architecture and 11 Integrated Benchmarks">
+  </div>
 </div>
 ```
 

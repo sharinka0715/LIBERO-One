@@ -11,9 +11,25 @@ sd_hide_title: true
   <span class="lo-hero__mark" aria-hidden="true">L1</span>
   <h1 class="lo-hero__title">LIBERO-One</h1>
   <p class="lo-hero__subtitle">
-    LIBERO 家族的 all-in-one 评测仓库：11 个 LIBERO 衍生 benchmark
-    装在同一个环境里，用同一套协议评测。
+    <strong>LIBERO 家族一站式统一评测套件</strong><br>
+    11 个 LIBERO 基准 · 1 套 Python 环境 · 1 套统一协议 · 默认 96,290 条 Rollout
   </p>
+  <div class="lo-hero__badges">
+    <a href="variants.html"><img src="https://img.shields.io/badge/Benchmarks-11%20%E4%B8%AA%20LIBERO%20%E5%8F%98%E4%BD%93-2563EB?style=flat-square" alt="11 个变体"></a>
+    <img src="https://img.shields.io/badge/%E9%BB%98%E8%AE%A4%E8%A7%84%E6%A8%A1-96%2C290%20Rollouts-059669?style=flat-square" alt="96,290 Rollouts">
+    <img src="https://img.shields.io/badge/MuJoCo-3.3.2%20%7C%20robosuite%201.4.0-D97706?style=flat-square" alt="MuJoCo 3.3.2">
+    <a href="https://github.com/sharinka0715/LIBERO-One/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License: MIT"></a>
+  </div>
+  <div class="lo-hero__links">
+    <a href="running.html">🚀 快速开始</a>
+    <a href="variants.html">📦 接入的变体</a>
+    <a href="benchmarks/index.html">📊 逐项基准档案</a>
+    <a href="https://github.com/sharinka0715/LIBERO-One" target="_blank" rel="noopener">💻 GitHub</a>
+    <a href="../../en/latest/index.html">🌐 English Docs</a>
+  </div>
+  <div class="lo-hero__teaser">
+    <img src="_static/teaser.png" alt="LIBERO-One 整体架构与 11 个接入基准">
+  </div>
 </div>
 ```
 

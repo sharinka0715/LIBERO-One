@@ -716,9 +716,48 @@ html[data-theme="dark"] .lo-hero {
   font-size: 1.12rem;
   font-weight: 450;
   color: var(--pst-color-text-muted);
-  max-width: 40rem;
+  max-width: 44rem;
   margin: 0 auto;
   line-height: 1.6;
+}
+
+.lo-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.lo-hero__badges img {
+  height: 22px;
+  display: block;
+}
+
+.lo-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.94rem;
+  font-weight: 550;
+}
+
+.lo-hero__teaser {
+  margin: 1.25rem auto 0;
+  padding: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--lo-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+.lo-hero__teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
 }
 
 /* Hide the duplicated H1 on the landing page; the hero carries the title. */
