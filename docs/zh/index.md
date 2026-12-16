@@ -21,11 +21,9 @@ sd_hide_title: true
     <a href="https://github.com/sharinka0715/LIBERO-One/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License: MIT"></a>
   </div>
   <div class="lo-hero__links">
-    <a href="running.html">🚀 快速开始</a>
-    <a href="variants.html">📦 接入的变体</a>
-    <a href="benchmarks/index.html">📊 逐项基准档案</a>
     <a href="https://github.com/sharinka0715/LIBERO-One" target="_blank" rel="noopener">💻 GitHub</a>
-    <a href="../../en/latest/index.html">🌐 English Docs</a>
+    <a href="running.html">🚀 快速开始</a>
+    <a href="../../en/latest/index.html">🇺🇸 English</a>
   </div>
   <div class="lo-hero__teaser">
     <img src="_static/teaser.png" alt="LIBERO-One 整体架构与 11 个接入基准">

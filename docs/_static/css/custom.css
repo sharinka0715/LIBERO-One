@@ -286,9 +286,17 @@ body {
   margin-left: auto;
 }
 
+.lo-gh-link {
+  border-color: var(--lo-border-strong);
+  background: var(--lo-surface);
+  color: var(--pst-color-text-base);
+  font-weight: 550;
+}
+
 .lo-theme-toggle:hover,
 .lo-gh-link:hover {
   color: var(--pst-color-primary);
+  border-color: var(--pst-color-primary);
   background: var(--lo-nav-hover-bg);
   text-decoration: none;
 }

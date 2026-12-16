@@ -8,7 +8,7 @@
 </p>
 
 <p>
-  <a href="https://sharinka0715.github.io/LIBERO-One"><img src="https://img.shields.io/badge/Docs-LIBERO--One-4F46E5?style=flat-square&logo=readthedocs&logoColor=white" alt="Docs"></a>
+  <a href="https://sharinka0715.github.io/LIBERO-One/en/latest/"><img src="https://img.shields.io/badge/Docs-LIBERO--One-4F46E5?style=flat-square&logo=readthedocs&logoColor=white" alt="Docs"></a>
   <a href="https://sharinka0715.github.io/LIBERO-One/en/latest/variants.html"><img src="https://img.shields.io/badge/Benchmarks-11%20LIBERO%20Variants-2563EB?style=flat-square" alt="11 Benchmarks"></a>
   <img src="https://img.shields.io/badge/Scale-96%2C290%20Rollouts-059669?style=flat-square" alt="96,290 Rollouts">
   <img src="https://img.shields.io/badge/MuJoCo-3.3.2%20%7C%20robosuite%201.4.0-D97706?style=flat-square" alt="MuJoCo 3.3.2">
@@ -16,11 +16,9 @@
 </p>
 
 <p>
-  📖 <a href="https://sharinka0715.github.io/LIBERO-One"><strong>Documentation</strong></a> &nbsp;|&nbsp;
-  🌐 <a href="https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/"><strong>中文文档</strong></a> &nbsp;|&nbsp;
-  📊 <a href="https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/index.html"><strong>Benchmark Profiles</strong></a> &nbsp;|&nbsp;
+  📖 <a href="https://sharinka0715.github.io/LIBERO-One/en/latest/"><strong>Documentation</strong></a> &nbsp;|&nbsp;
   🚀 <a href="#quick-start"><strong>Quick Start</strong></a> &nbsp;|&nbsp;
-  🇨🇳 <a href="README.zh-CN.md"><strong>中文 README</strong></a>
+  🇨🇳 <a href="README.zh-CN.md"><strong>中文</strong></a>
 </p>
 
 <p>

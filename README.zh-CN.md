@@ -16,11 +16,9 @@
 </p>
 
 <p>
-  📖 <a href="https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/"><strong>中文文档站</strong></a> &nbsp;|&nbsp;
-  🌐 <a href="https://sharinka0715.github.io/LIBERO-One"><strong>English Docs</strong></a> &nbsp;|&nbsp;
-  📊 <a href="https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/benchmarks/index.html"><strong>逐项基准档案</strong></a> &nbsp;|&nbsp;
+  📖 <a href="https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/"><strong>文档</strong></a> &nbsp;|&nbsp;
   🚀 <a href="#快速开始"><strong>快速开始</strong></a> &nbsp;|&nbsp;
-  🇺🇸 <a href="README.md"><strong>English README</strong></a>
+  🇺🇸 <a href="README.md"><strong>English</strong></a>
 </p>
 
 <p>

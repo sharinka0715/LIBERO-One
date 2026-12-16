@@ -21,11 +21,9 @@ sd_hide_title: true
     <a href="https://github.com/sharinka0715/LIBERO-One/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License: MIT"></a>
   </div>
   <div class="lo-hero__links">
-    <a href="running.html">🚀 Quick Start</a>
-    <a href="variants.html">📦 Integrated Variants</a>
-    <a href="benchmarks/index.html">📊 Benchmark Profiles</a>
     <a href="https://github.com/sharinka0715/LIBERO-One" target="_blank" rel="noopener">💻 GitHub</a>
-    <a href="../../zh-cn/latest/index.html">🇨🇳 中文文档</a>
+    <a href="running.html">🚀 Quick Start</a>
+    <a href="../../zh-cn/latest/index.html">🇨🇳 中文</a>
   </div>
   <div class="lo-hero__teaser">
     <img src="_static/teaser.png" alt="LIBERO-One Architecture and 11 Integrated Benchmarks">
