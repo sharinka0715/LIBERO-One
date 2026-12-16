@@ -1,0 +1,16 @@
+{#- Full navigation tree in the primary sidebar.
+
+    The theme's own sidebar-nav-bs.html calls generate_toctree_html("sidebar"),
+    which renders only the subtree of the currently active top-level entry.
+    That assumes the usual pydata layout, where the top bar carries the
+    sections and the sidebar carries pages within one section. Our docs are
+    flat -- seven pages under three captions -- so that subtree is always
+    empty and the header is collapsed anyway.
+
+    Sphinx's own toctree() renders the whole tree, captions included, which is
+    what a single-column chrome needs. -#}
+<nav class="bd-docs-nav bd-links" aria-label="{{ _('Section Navigation') }}">
+  <div class="bd-toc-item navbar-nav">
+    {{ toctree(collapse=False, includehidden=True, titles_only=True, maxdepth=3) }}
+  </div>
+</nav>

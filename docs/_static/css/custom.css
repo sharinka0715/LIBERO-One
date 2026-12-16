@@ -1,0 +1,756 @@
+/* ===========================================================================
+   LIBERO-One docs -- flat single-column UI on top of pydata-sphinx-theme.
+
+   The theme's default three-part chrome (top navbar + left sidebar + right
+   sidebar) is reduced to one column: the header is collapsed to zero height
+   and everything it would hold is injected into the primary sidebar by
+   custom.js. Everything below is either a design token or a rule that
+   implements that layout.
+   =========================================================================== */
+
+:root,
+html[data-theme="light"] {
+  /* Theme variables the pydata theme itself consumes. */
+  --pst-color-primary: #2563eb;
+  --pst-color-secondary: #1d4ed8;
+  --pst-color-inline-code: #1e40af;
+  --pst-color-text-base: #0f172a;
+  --pst-color-text-muted: #64748b;
+  --pst-color-link: #2563eb;
+  --pst-color-link-hover: #1d4ed8;
+
+  /* Our own tokens. */
+  --lo-surface: #ffffff;
+  --lo-sidebar-bg: #fbfbfd;
+  --lo-surface-subtle: #f8fafc;
+  --lo-surface-muted: #f1f5f9;
+  --lo-border: rgba(15, 23, 42, 0.08);
+  --lo-border-strong: rgba(15, 23, 42, 0.16);
+  --lo-nav-active-bg: rgba(37, 99, 235, 0.09);
+  --lo-nav-hover-bg: rgba(15, 23, 42, 0.045);
+  --lo-row-hover: rgba(37, 99, 235, 0.03);
+  --lo-code-bg: #f8fafc;
+  --lo-inline-code-bg: rgba(37, 99, 235, 0.075);
+  --lo-radius: 10px;
+  --lo-radius-sm: 7px;
+
+  /* Admonitions. */
+  --lo-note-bg: #eff6ff;        --lo-note-fg: #2563eb;
+  --lo-tip-bg: #ecfdf5;         --lo-tip-fg: #10b981;
+  --lo-warn-bg: #fffbeb;        --lo-warn-fg: #f59e0b;
+  --lo-danger-bg: #fef2f2;      --lo-danger-fg: #ef4444;
+
+  /* Kill the top bar; the sidebar is the only chrome. */
+  --pst-header-height: 0rem;
+  --pst-sidebar-font-size: 0.84rem;
+}
+
+html[data-theme="dark"] {
+  --pst-color-primary: #60a5fa;
+  --pst-color-secondary: #93c5fd;
+  --pst-color-inline-code: #bfdbfe;
+  --pst-color-text-base: #e6edf3;
+  --pst-color-text-muted: #94a3b8;
+  --pst-color-link: #60a5fa;
+  --pst-color-link-hover: #93c5fd;
+  --pst-color-background: #0b0e14;
+  --pst-color-on-background: #121620;
+
+  --lo-surface: #121621;
+  --lo-sidebar-bg: #0e121a;
+  --lo-surface-subtle: #121823;
+  --lo-surface-muted: #1a2030;
+  --lo-border: rgba(148, 163, 184, 0.14);
+  --lo-border-strong: rgba(148, 163, 184, 0.26);
+  --lo-nav-active-bg: rgba(96, 165, 250, 0.15);
+  --lo-nav-hover-bg: rgba(148, 163, 184, 0.08);
+  --lo-row-hover: rgba(96, 165, 250, 0.05);
+  --lo-code-bg: #0f131c;
+  --lo-inline-code-bg: rgba(96, 165, 250, 0.12);
+
+  --lo-note-bg: rgba(59, 130, 246, 0.10);   --lo-note-fg: #60a5fa;
+  --lo-tip-bg: rgba(16, 185, 129, 0.10);    --lo-tip-fg: #34d399;
+  --lo-warn-bg: rgba(245, 158, 11, 0.10);   --lo-warn-fg: #fbbf24;
+  --lo-danger-bg: rgba(239, 68, 68, 0.10);  --lo-danger-fg: #f87171;
+}
+
+/* -- Typography ----------------------------------------------------------- */
+
+:root {
+  --pst-font-family-base: "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --pst-font-family-heading: var(--pst-font-family-base);
+  --pst-font-family-monospace: "JetBrains Mono", Menlo, "Cascadia Mono",
+    Consolas, "Liberation Mono", monospace;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* -- Collapse the header -------------------------------------------------- */
+
+.bd-header {
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.bd-header .bd-header__inner {
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+.bd-header .sidebar-toggle,
+.bd-header .navbar-header-items {
+  display: none;
+}
+
+/* -- Page width ----------------------------------------------------------- */
+
+.bd-page-width {
+  max-width: 98rem;
+}
+
+.bd-article-container {
+  max-width: 66rem;
+}
+
+@media (min-width: 960px) {
+  .bd-article {
+    padding-left: 2.75rem;
+    padding-right: 2.75rem;
+  }
+}
+
+/* -- Primary sidebar ------------------------------------------------------ */
+
+.bd-sidebar-primary {
+  max-width: 17.5rem;
+  padding: 0.85rem 0.75rem 1.75rem;
+  background: var(--lo-sidebar-bg);
+  border-right: 1px solid var(--lo-border);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.bd-sidebar-primary:hover {
+  scrollbar-color: var(--lo-border-strong) transparent;
+}
+
+.bd-sidebar-primary .sidebar-header-items {
+  display: none;
+}
+
+.bd-sidebar-primary .sidebar-primary-items__start {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* -- Sidebar brand -------------------------------------------------------- */
+
+.lo-sidebar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.15rem 0.3rem 0.35rem;
+  text-decoration: none;
+  color: var(--pst-color-text-base);
+}
+
+.lo-sidebar-brand:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+.lo-sidebar-brand__mark {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: var(--lo-radius-sm);
+  background: var(--pst-color-primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.lo-sidebar-brand__text {
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+/* -- Sidebar search ------------------------------------------------------- */
+
+.bd-sidebar-primary .bd-search {
+  padding: 0;
+}
+
+.bd-sidebar-primary .bd-search form {
+  position: relative;
+  background: var(--lo-surface);
+  border: 1px solid var(--lo-border);
+  border-radius: 9px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.bd-sidebar-primary .bd-search form:hover,
+.bd-sidebar-primary .bd-search form:focus-within {
+  border-color: var(--pst-color-primary);
+}
+
+.bd-sidebar-primary .bd-search form:focus-within {
+  box-shadow: 0 0 0 3px var(--lo-nav-active-bg);
+}
+
+.bd-sidebar-primary .bd-search input {
+  height: 2.05rem;
+  font-size: 0.83rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.bd-sidebar-primary .search-button__kbd-shortcut {
+  background: var(--lo-surface-muted);
+  border: 1px solid var(--lo-border);
+  border-radius: 5px;
+  font-family: var(--pst-font-family-monospace);
+  font-size: 0.62rem;
+  padding: 0.1rem 0.3rem;
+}
+
+/* -- Sidebar tool row: version / language / theme / GitHub ---------------- */
+
+.lo-sidebar-tools {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.1rem 0.2rem;
+}
+
+.lo-sidebar-tools .version-switcher__button,
+.lo-lang-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  background: var(--lo-surface);
+  border: 1px solid var(--lo-border);
+  border-radius: var(--lo-radius-sm);
+  color: var(--pst-color-text-base);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.24rem 0.52rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.lo-sidebar-tools .version-switcher__button:hover,
+.lo-lang-button:hover {
+  border-color: var(--pst-color-primary);
+  color: var(--pst-color-primary);
+}
+
+.lo-theme-toggle,
+.lo-gh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--lo-radius-sm);
+  color: var(--pst-color-text-muted);
+  font-size: 0.76rem;
+  padding: 0.24rem 0.38rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+
+.lo-theme-toggle {
+  margin-left: auto;
+}
+
+.lo-theme-toggle:hover,
+.lo-gh-link:hover {
+  color: var(--pst-color-primary);
+  background: var(--lo-nav-hover-bg);
+  text-decoration: none;
+}
+
+/* Only one of the two theme icons is ever shown. */
+html[data-theme="light"] .lo-theme-icon-dark,
+html[data-theme="dark"] .lo-theme-icon-light {
+  display: none;
+}
+
+/* Language dropdown. */
+.lo-lang-wrap {
+  position: relative;
+}
+
+.lo-lang-menu {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  min-width: 7.5rem;
+  background: var(--lo-surface);
+  border: 1px solid var(--lo-border);
+  border-radius: var(--lo-radius-sm);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+  padding: 0.25rem;
+  z-index: 1060;
+  display: none;
+}
+
+.lo-lang-wrap.is-open .lo-lang-menu {
+  display: block;
+}
+
+.lo-lang-menu a {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  color: var(--pst-color-text-base);
+  text-decoration: none;
+}
+
+.lo-lang-menu a:hover {
+  background: var(--lo-nav-hover-bg);
+  text-decoration: none;
+}
+
+.lo-lang-menu a[aria-current="true"] {
+  color: var(--pst-color-primary);
+  font-weight: 600;
+}
+
+/* -- Sidebar navigation tree --------------------------------------------- */
+
+nav.bd-docs-nav.bd-links {
+  border-top: 1px solid var(--lo-border);
+  padding-top: 0.65rem;
+  margin-top: 0.15rem;
+}
+
+.bd-links p.caption,
+.bd-links .caption-text {
+  font-size: 0.9rem;
+  font-weight: 680;
+  text-transform: none;
+  opacity: 1;
+  color: var(--pst-color-text-base);
+  margin: 1.2rem 0 0.32rem;
+}
+
+.bd-links p.caption:first-of-type {
+  margin-top: 0.3rem;
+}
+
+/* Sphinx's own toctree() emits li.toctree-lN > a.reference.internal rather
+   than the theme's .bd-sidenav, so the selectors below target that. */
+.bd-docs-nav ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 0.2rem;
+}
+
+.bd-docs-nav li {
+  margin: 0;
+}
+
+.bd-docs-nav a {
+  display: block;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 450;
+  color: var(--pst-color-text-muted);
+  padding: 0.26rem 0.5rem;
+  text-decoration: none;
+}
+
+.bd-docs-nav a:hover {
+  background: var(--lo-nav-hover-bg);
+  color: var(--pst-color-text-base);
+  text-decoration: none;
+}
+
+.bd-docs-nav a.current {
+  background: var(--lo-nav-active-bg);
+  color: var(--pst-color-primary);
+  font-weight: 580;
+  box-shadow: none;
+}
+
+/* An ancestor of the current page: bold only, no background. */
+.bd-docs-nav li.current > ul a.current {
+  background: var(--lo-nav-active-bg);
+}
+
+/* Nested subtrees get a hairline rail rather than heavy indentation. */
+.bd-docs-nav ul ul {
+  border-left: 1px solid var(--lo-border);
+  margin-left: 0.82rem;
+  padding-left: 0.25rem;
+}
+
+.bd-docs-nav ul ul a {
+  font-size: 0.815rem;
+}
+
+/* -- Secondary sidebar: on this page ------------------------------------- */
+
+.bd-sidebar-secondary {
+  max-width: 15.5rem;
+  border-left: 0;
+  padding-top: 1.5rem;
+}
+
+.bd-sidebar-secondary .onthispage {
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-transform: none;
+  color: var(--pst-color-text-base);
+}
+
+.bd-sidebar-secondary i.fa-list {
+  display: none;
+}
+
+.bd-sidebar-secondary .toc-entry {
+  font-size: 0.81rem;
+}
+
+.bd-sidebar-secondary ul.nav {
+  border-left: 1px solid var(--lo-border);
+}
+
+.toc-entry a.nav-link {
+  border-left: 2px solid transparent;
+  padding: 0.18rem 0.5rem 0.18rem 0.85rem;
+  color: var(--pst-color-text-muted);
+}
+
+.toc-entry a.nav-link:hover {
+  color: var(--pst-color-text-base);
+  background: transparent;
+}
+
+.toc-entry a.nav-link.active {
+  border-left-color: var(--pst-color-primary);
+  color: var(--pst-color-primary);
+  font-weight: 580;
+  background: transparent;
+}
+
+.toc-h3 a.nav-link { padding-left: 1.45rem; font-size: 0.78rem; }
+.toc-h4 a.nav-link { padding-left: 2rem;    font-size: 0.76rem; }
+
+/* -- Article body --------------------------------------------------------- */
+
+.bd-article {
+  font-size: 0.955rem;
+  line-height: 1.72;
+}
+
+.bd-article h1 {
+  font-size: 2.05rem;
+  font-weight: 750;
+  line-height: 1.22;
+  letter-spacing: -0.024em;
+}
+
+.bd-article h2 {
+  font-size: 1.38rem;
+  font-weight: 680;
+  letter-spacing: -0.024em;
+  margin-top: 2.85rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1.5px solid var(--lo-border);
+}
+
+.bd-article h3 { font-size: 1.12rem; font-weight: 650; letter-spacing: -0.02em; }
+.bd-article h4 { font-size: 0.98rem; font-weight: 630; }
+.bd-article h5 { font-size: 0.93rem; font-weight: 620; }
+
+/* The anchor link only appears on hover. */
+.bd-article a.headerlink {
+  opacity: 0;
+  transition: opacity 0.15s;
+  padding-left: 0.3rem;
+  text-decoration: none;
+}
+
+.bd-article h1:hover a.headerlink,
+.bd-article h2:hover a.headerlink,
+.bd-article h3:hover a.headerlink,
+.bd-article h4:hover a.headerlink {
+  opacity: 0.72;
+}
+
+/* -- Code ----------------------------------------------------------------- */
+
+.bd-article code.literal,
+.bd-article code:not(.literal-block) {
+  background: var(--lo-inline-code-bg);
+  border: 0;
+  border-radius: 4px;
+  color: var(--pst-color-inline-code);
+  font-size: 0.86em;
+  padding: 0.12em 0.34em;
+}
+
+div.highlight {
+  border-radius: var(--lo-radius);
+  background: transparent;
+}
+
+div.highlight pre {
+  background: var(--lo-code-bg);
+  border: 1px solid var(--lo-border);
+  border-radius: var(--lo-radius);
+  font-size: 0.84rem;
+  line-height: 1.62;
+  padding: 0.95rem 2.75rem 0.95rem 1.15rem;
+}
+
+/* Plain/console blocks fall back to a font with box-drawing coverage: the
+   webfont build of JetBrains Mono is missing U+2500-259F, which breaks the
+   ASCII tables used in several pages. */
+div.highlight-none pre,
+div.highlight-text pre,
+div.highlight-console pre {
+  font-family: Menlo, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+
+div.highlight button.copybtn {
+  width: 1.9em;
+  height: 1.9em;
+  top: 0.55em;
+  right: 0.55em;
+  border-radius: var(--lo-radius-sm);
+  border: 1px solid var(--lo-border);
+  background: var(--lo-surface);
+  opacity: 1;
+}
+
+div.highlight button.copybtn:hover {
+  border-color: var(--pst-color-primary);
+}
+
+/* -- Tables --------------------------------------------------------------- */
+
+.bd-article table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--lo-border);
+  border-radius: var(--lo-radius);
+  overflow: hidden;
+  font-size: 0.88rem;
+}
+
+.bd-article table thead th {
+  background: var(--lo-surface-subtle);
+  font-size: 0.8rem;
+  font-weight: 650;
+  border-bottom: 1px solid var(--lo-border);
+}
+
+.bd-article table tbody tr:hover {
+  background: var(--lo-row-hover);
+}
+
+.bd-article table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pst-scrollable-table-container {
+  border-radius: var(--lo-radius);
+}
+
+/* -- Admonitions ---------------------------------------------------------- */
+
+.bd-article div.admonition,
+.bd-article aside.admonition {
+  border-radius: var(--lo-radius);
+  border: 1px solid var(--lo-border);
+  border-left: 3px solid var(--pst-color-primary);
+  box-shadow: none;
+}
+
+.bd-article div.admonition > .admonition-title,
+.bd-article aside.admonition > .admonition-title {
+  background: transparent;
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+
+.admonition.note          { background: var(--lo-note-bg);   border-left-color: var(--lo-note-fg); }
+.admonition.tip,
+.admonition.hint          { background: var(--lo-tip-bg);    border-left-color: var(--lo-tip-fg); }
+.admonition.warning,
+.admonition.caution       { background: var(--lo-warn-bg);   border-left-color: var(--lo-warn-fg); }
+.admonition.danger,
+.admonition.error         { background: var(--lo-danger-bg); border-left-color: var(--lo-danger-fg); }
+
+/* Blockquotes carry a lot of the "watch out" content in these docs. */
+.bd-article blockquote {
+  border-left: 3px solid var(--lo-border-strong);
+  background: var(--lo-surface-subtle);
+  border-radius: 0 var(--lo-radius) var(--lo-radius) 0;
+  padding: 0.7rem 1rem;
+  margin-left: 0;
+  color: var(--pst-color-text-base);
+}
+
+.bd-article blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* -- sphinx-design cards (landing page) ---------------------------------- */
+
+.sd-card {
+  border-radius: var(--lo-radius);
+  border: 1px solid var(--lo-border);
+  box-shadow: none;
+  background: var(--lo-surface);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.sd-card:hover {
+  border-color: var(--pst-color-primary);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.sd-card-title {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.sd-card-body {
+  font-size: 0.89rem;
+  line-height: 1.6;
+}
+
+.sd-card .sd-card-text {
+  color: var(--pst-color-text-muted);
+}
+
+/* -- prev / next ---------------------------------------------------------- */
+
+.prev-next-area a.left-prev,
+.prev-next-area a.right-next {
+  border-radius: 8px;
+  border: 1px solid var(--lo-border);
+  box-shadow: none;
+  padding: 0.7rem 0.9rem;
+}
+
+.prev-next-area a.left-prev:hover,
+.prev-next-area a.right-next:hover {
+  border-color: var(--pst-color-primary);
+}
+
+/* -- Landing-page hero ---------------------------------------------------- */
+
+.lo-hero {
+  text-align: center;
+  border-radius: 16px;
+  padding: 2.2rem 1rem 1.5rem;
+  margin-bottom: 1.6rem;
+  background: radial-gradient(
+    ellipse 68% 60% at 50% 20%,
+    rgba(37, 99, 235, 0.08),
+    transparent 72%
+  );
+}
+
+html[data-theme="dark"] .lo-hero {
+  background: radial-gradient(
+    ellipse 68% 60% at 50% 20%,
+    rgba(96, 165, 250, 0.13),
+    transparent 72%
+  );
+}
+
+.lo-hero__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 14px;
+  background: var(--pst-color-primary);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.9rem;
+}
+
+.lo-hero__title {
+  font-size: 2.15rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.5rem;
+}
+
+.lo-hero__subtitle {
+  font-size: 1.12rem;
+  font-weight: 450;
+  color: var(--pst-color-text-muted);
+  max-width: 40rem;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Hide the duplicated H1 on the landing page; the hero carries the title. */
+#landing + h1,
+section#landing > h1 {
+  display: none;
+}
+
+/* -- Mobile --------------------------------------------------------------- */
+
+.lo-sidebar-toggle {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .lo-sidebar-toggle {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 8px;
+    border: 1px solid var(--lo-border);
+    background: var(--lo-surface);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    z-index: 1040;
+    cursor: pointer;
+  }
+
+  .bd-article {
+    padding-top: 3.2rem;
+  }
+}

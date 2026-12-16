@@ -1,0 +1,43 @@
+{#- Tool row: version switcher and language switcher on the left, theme
+    toggle and GitHub link pushed to the right.
+
+    Keys of html_context (conf.py) are exposed as template globals, so
+    `doc_languages` and `github_user` are referenced directly. -#}
+<div class="lo-sidebar-tools">
+  {%- if theme_switcher %}
+    {%- include "components/version-switcher.html" %}
+  {%- endif %}
+
+  {%- set langs = doc_languages | default([], true) %}
+  {%- set cur = doc_language | default("en", true) %}
+  {%- if langs %}
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>
+        {%- for l in langs %}{% if l.code == cur %}{{ l.label }}{% endif %}{% endfor -%}
+      </span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      {%- for l in langs %}
+      <a role="menuitem" data-lo-lang="{{ l.path }}"
+         {% if l.code == cur %}aria-current="true"{% endif %}
+         href="#">{{ l.label }}</a>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endif %}
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+
+  {%- if github_user and github_repo %}
+  <a class="lo-gh-link" href="https://github.com/{{ github_user }}/{{ github_repo }}"
+     target="_blank" rel="noopener" title="GitHub repository">GitHub</a>
+  {%- endif %}
+</div>

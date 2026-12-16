@@ -1,0 +1,8 @@
+# Documentation site build dependencies.
+#   pip install -r docs/requirements.txt
+sphinx==8.1.3
+myst-parser==4.0.0
+linkify-it-py==2.0.3   # for the myst "linkify" extension (bare URLs in tables)
+pydata-sphinx-theme==0.16.1
+sphinx-design==0.6.1
+sphinx-copybutton==0.5.2

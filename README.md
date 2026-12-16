@@ -1,0 +1,160 @@
+# LIBERO-One
+
+**An all-in-one evaluation repo for the LIBERO benchmark family: 11 LIBERO-derived
+benchmarks in one environment, under one protocol.**
+
+[中文版 / Chinese](README.zh-CN.md)
+
+📖 **Documentation site**: build it locally with `bash docs/build.sh` (see
+[docs/](docs/)), or read the Markdown sources directly on GitHub -- the links
+in the table below work either way.
+
+Dozens of LIBERO-derived benchmarks exist by now, but they are dozens of
+independent forks. Every one of them names its top-level package `libero`, and
+they pin mutually incompatible versions of robosuite / mujoco / numpy, so
+installing one clobbers another.
+
+The harder problem is that **their evaluation protocols disagree**: where the
+language instruction comes from, what the episode step limit is, how many
+settling steps to take after `reset()`, whether the image needs flipping --
+each repo does it differently, and several disagree with their own README.
+The result is that one checkpoint's success rates are not comparable across
+two benchmarks.
+
+This repo fixes that:
+
+| | |
+|---|---|
+| **Packages coexist** | 10 forks are renamed and installed into one Python environment (plus 1 overlay for LIBERO-MAX), sharing `robosuite==1.4.0` / `mujoco==3.3.2` / `numpy==1.26.4` |
+| **Protocol unified** | Image orientation (`rot180` / `vflip`), instruction source, `max_steps`, per-benchmark settling, observation keys and action dimension are aligned; every deliberate difference is documented |
+| **Distributed eval** | Simulation on CPU, inference on GPU; one model endpoint serves many environment workers |
+| **Model-agnostic** | Ships only a zero-action reference client; a policy implements `predict(obs, task_description)` |
+
+## The 11 integrated variants
+
+| alias | benchmark | what it probes | episodes |
+|---|---|---|---:|
+| [`libero_orig`](docs/benchmarks/libero_orig.md) | LIBERO | the original four suites | 2,000 |
+| [`libero_plus`](docs/benchmarks/libero_plus.md) | LIBERO-Plus | 7 axes of static OOD robustness | 10,030 |
+| [`libero_pro`](docs/benchmarks/libero_pro.md) | LIBERO-PRO | 4 official axes of static task generalization | 8,000 |
+| [`libero_pro2`](docs/benchmarks/libero_pro2.md) | LIBERO-Pro2.0 | static + runtime perturbations (`all` / `--split test`) | 1,688 / 339 |
+| [`libero_max`](docs/benchmarks/libero_max.md) | LIBERO-MAX | events **mid-execution** (paired Base/Dynamic) | 8,000 pairs<br>= 16,000 |
+| [`libero_safe`](docs/benchmarks/libero_safe.md) | SafeLIBERO | task completion under safety constraints (Level I & II) | 1,600 |
+| [`libero_tl`](docs/benchmarks/libero_tl.md) | LIBERO-OOD | task-level OOD (`goal_ood` + `spatial_ood`) | 1,000 |
+| [`libero_para`](docs/benchmarks/libero_para.md) | LIBERO-Para | robustness to instruction paraphrase (PRIDE) | 4,092 |
+| [`libero_cf`](docs/benchmarks/libero_cf.md) | VLA-CF | faithfulness to counterfactual instructions | 3,250 |
+| [`libero_dyn`](docs/benchmarks/libero_dyn.md) | LIBERO-Dynamic | manipulation on a moving platform (`--speeds` for 3-speed grid) | 600 / 1,800 |
+| [`libero_rec`](docs/benchmarks/libero_rec.md) | LIBERO-RECOVER | recovery from failure states (open + closed gripper) | 48,030 |
+
+All 11 are evaluated **zero-shot from an original-LIBERO checkpoint** -- none
+requires extra training data. See [docs/variants.md](docs/variants.md) for the
+scale overview and [docs/benchmarks/index.md](docs/benchmarks/index.md) for
+per-benchmark details, change records, and official paper baselines.
+
+## Quick start
+
+```bash
+# 1. Create the conda env
+export LIBERO_ONE_CONDA=$HOME/miniforge3
+bash scripts/setup_sim_env.sh
+
+# 2. Clone + rename + install the 10 renamed packages + MAX overlay, then patch
+bash scripts/install_all.sh
+
+# 3. Fetch the external data (Plus ships 6.4 GB of assets; see docs/running.md)
+bash scripts/download_hf_data.sh
+
+# 4. Verify the whole loop with the bundled zero-action policy (use the sim env's python)
+tools/local_e2e.sh libero_orig /tmp/e2e 6101 \
+  --suites libero_spatial --task-ids 0 --num-trials 1 --workers-per-node 1 \
+  -- "$LIBERO_ONE_CONDA/envs/liberofam/bin/python" -u models/client_example.py --exec-steps 10 --horizon 10
+```
+
+Full instructions: **[docs/running.md](docs/running.md)**.
+
+## Plugging in your own model
+
+A policy implements one method. Networking, dispatch, retries, resume and
+aggregation are the framework's job:
+
+```python
+class MyPolicy:
+    def predict(self, obs, task_description) -> np.ndarray:  # [T, 7], T >= exec_steps
+        img   = obs["images"]["agentview"]             # HWC uint8, already oriented per --flip
+        wrist = obs["images"]["robot0_eye_in_hand"]
+        eef   = obs["state"]["robot0_eef_pos"]         # raw proprio fields, NOT flipped
+        ...
+        return chunk   # [dx, dy, dz, rx, ry, rz, gripper] (OSC delta axis-angle, gripper -1=open/+1=close)
+```
+
+Copy `models/client_example.py` and change two things: swap the policy class,
+and set `--exec-steps` to **the replan_steps your model's official eval uses**.
+
+## Two mistakes that cost the most
+
+> **`--flip` must match the preprocessing your model was trained with.**
+> Two modes are supported: default `rot180` (`img[::-1, ::-1]`, matching
+> mainstream community LIBERO training data such as `lerobot/libero`) and
+> `vflip` (`img[::-1, :]`, upright unmirrored camera view). Getting it wrong
+> raises no error but drives success rates to nearly zero. Note that under
+> `rot180`, left/right in the image is **mirrored** relative to left/right in
+> the instruction — a policy trained on `rot180` learns that mapping, while
+> any spatial reasoning *outside* the policy must account for it.
+
+> **Do not tally `results.jsonl` yourself.** It is append-only and contains
+> duplicate keys (from `--resume` reruns), crash placeholder rows, and
+> half-written fragments from concurrent writers. Use `tools/summarize.py`;
+> skipping the dedup step can understate success by tens of points.
+
+## Documentation
+
+| doc | contents |
+|---|---|
+| [docs/running.md](docs/running.md) | Install, fetch data, run an evaluation, plug in a model, aggregate, throughput sizing |
+| [docs/variants.md](docs/variants.md) | **The 11 integrated variants** and their default suite / task / episode scale |
+| [docs/conventions.md](docs/conventions.md) | **Cross-benchmark conventions**: image orientation (`rot180` / `vflip`), instruction source, `max_steps`, per-benchmark settling, and shared packaging patches |
+| [docs/benchmarks/index.md](docs/benchmarks/index.md) | **Benchmark profiles (11 self-contained guides)**: what each benchmark tests, scale, training data, changes from vanilla LIBERO, capabilities highlighted, official paper baselines, and upstream-to-LIBERO-One change logs |
+| [docs/results.md](docs/results.md) | **Verified results**: end-to-end calibration results on `libero_orig` |
+
+## Layout
+
+```
+integration/libero_one.py      cross-benchmark unification (instruction, max_steps, settle, suite filter)
+simulation/
+  run.py                       evaluation entrypoint
+  common/                      master / worker / protocol (benchmark-agnostic)
+  environments/                env plugins: libero_bench covers 8 benchmarks;
+                               libero_recover / libero_dynamic / libero_max get their own
+models/
+  sim_client.py                model-side network loop (model-agnostic)
+  client_example.py            zero-action reference client -- copy this to plug in a model
+scripts/                       env setup, clone, rename, patch, data download
+tools/                         run evaluations, aggregate metrics, verify and audit
+cloud/                         multi-node launch scripts (reference)
+```
+
+Not shipped with the repo: the third-party repositories (`repos/`, cloned by
+`scripts/install_all.sh`), model weights, downloaded datasets, and raw
+evaluation output. Download sources are listed in
+[docs/running.md](docs/running.md#4-external-data).
+
+## About the reported results
+
+[docs/results.md](docs/results.md) publishes our verified `libero_orig`
+reproduction numbers (π₀.₅-LIBERO `96.85%`, FastWAM `96.05%`, π₀-LIBERO
+`91.85%`) as an end-to-end calibration against openpi's official `96.85%`
+baseline. **Model client code is not in this repo.** The remaining 10
+benchmarks are documented with their official baselines and protocol
+specifications, ready for evaluation under the finalized unified harness.
+
+## License and citation
+
+Everything authored here (`integration/` `simulation/` `models/` `scripts/`
+`tools/` `cloud/` and the docs) is MIT -- see [LICENSE](LICENSE).
+
+**Each of the 11 benchmarks carries its own license and citation
+requirements.** `scripts/install_all.sh` clones them from their upstream
+repositories; this repo redistributes no full upstream repositories, weights,
+or datasets (adapted helper snippets are credited in [NOTICE](NOTICE)).
+When you use a benchmark, cite its own paper -- see [NOTICE](NOTICE) for the
+upstream list and [docs/variants.md](docs/variants.md) for the papers.

@@ -1,0 +1,32 @@
+# Unified simulation-side dependencies for the LIBERO family.
+# Install with: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-sim.txt -r requirements-sim-extra.txt
+# Policy-side dependencies (transformers, jax, ...) belong in a separate env.
+mujoco==3.3.2
+robosuite==1.4.0
+numpy==1.26.4
+gymnasium==1.4.0
+bddl==1.0.1
+hydra-core==1.3.2
+# libero's benchmark/__init__.py uses torch.load to read init_states, so the
+# CPU build is enough
+torch==2.6.0+cpu
+# Distributed simulator transport and video recording
+pyzmq>=25.0.0
+msgpack>=1.0.0
+imageio>=2.31.0
+imageio-ffmpeg>=0.5.1
+# Assorted dependencies the libero packages import from setup.py or at runtime
+easydict
+einops
+thop
+matplotlib>=3.5.3
+cloudpickle>=2.0.0
+# opencv-python>=4.12 requires numpy>=2, incompatible with numpy==1.26.4
+opencv-python>=4.8.0,<4.12.0
+termcolor
+future>=0.18.2
+pyyaml
+h5py
+transforms3d
+numba
+scipy

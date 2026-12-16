@@ -1,0 +1,12 @@
+# dir	github_slug	commit	pkg_root	alias
+LIBERO	Lifelong-Robot-Learning/LIBERO	8f1084e3132a39270c3a13ebe37270a43ece2a01	.	libero_orig
+LIBERO-Plus	sylvestf/LIBERO-plus	4976dc30028e805ff8094b55501d532c48fec182	.	libero_plus
+LIBERO-PRO	Zxy-MLlab/LIBERO-PRO	eafdb809426b13153aa1e4c42d6601844217dfec	.	libero_pro
+LIBERO-Pro2.0	LIBERO-Pro-Team/LIBERO-Pro2.0	4e77e7649b9b946fe6e1c15603fc2e6b502da259	simulator-source	libero_pro2
+LIBERO-CF	yuffish/VLA-CF	8280a500a01f7f7d45efe202cb416ca362aa8c1a	.	libero_cf
+LIBERO-Dynamic	renshaojie233/LIBERO-Dynamic	fd45961603cc50debaa959be52116626bc0fda1f	.	libero_dyn
+LIBERO-Para	cau-hai-lab/LIBERO-Para	6338dd06aae4468553d736cbbf5354989de08fc4	.	libero_para
+LIBERO-OOD	QuanyiLi/pi0-text-latent	587a6cbf64f16c7b87fa5805dc0ed934192239a4	third_party/modified_libero	libero_tl
+LIBERO-RECOVER	liulin815/LIBERO-Recovery	832d54dfc43f0c9e4240bb8d92f5fda7001bb093	LIBERO	libero_rec
+SafeLIBERO	THU-RCSCT/vlsa-aegis	ce5683c069983baef4e66025aef9da30d9d67ca2	safelibero	libero_safe
+LIBERO-MAX	liberomax/LIBERO-MAX	90536fe4d505f37877dc8d967c44e7f2b529ddb4	-	-

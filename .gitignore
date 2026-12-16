@@ -1,0 +1,36 @@
+# --- Third-party repositories (each under its own license; cloned by
+#     scripts/install_all.sh)
+/repos/
+/worktrees/
+
+# --- Model weights and downloaded datasets (see docs/running.md)
+/ckpts/
+/hf_downloads/
+/.hf_cache/
+
+# --- Evaluation output (raw jsonl and videos; aggregated results are in
+#     docs/results.md)
+/evaluate_results/
+/logs/
+/libero_dynamic_logs/
+/probe_manifests/
+
+# --- Internal material: development log, ops scripts, private model clients
+/internal/
+
+# --- Platform-specific job definitions
+/jobs/
+
+# ── Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Misc
+MUJOCO_LOG.TXT
+.DS_Store
+
+# --- Documentation build output
+/docs/_build/

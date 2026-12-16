@@ -1,0 +1,22 @@
+# Modules found missing by tools/scan_missing_imports.py.
+# Two groups: hard dependencies on the simulation path (without which the import
+# itself fails), and ones used only by the lifelong training code.
+
+# --- Hard dependencies on the simulation path ---
+# Every package imports gym from env_wrapper / benchmark
+gym==0.25.2
+# Imported at the top of LIBERO-Plus's env_wrapper, for the image corruption of
+# its Sensor Noise axis. (wand needs the system library libMagickWand,
+# i.e. ImageMagick 6 or 7.)
+Wand==0.6.13
+scikit-image==0.22.0
+
+# --- Used by the lifelong training code; not needed for simulation, but
+#     installed so the import chain does not break ---
+tqdm
+robomimic==0.2.0
+torchvision==0.21.0+cpu
+transformers==4.44.0
+wandb
+huggingface_hub
+pandas

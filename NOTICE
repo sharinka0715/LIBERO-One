@@ -1,0 +1,28 @@
+LIBERO-One bundles no full upstream repositories, weights, or datasets. It
+clones, renames and patches the upstream repositories below at install time
+(see Adapted snippets at the bottom for small helper functions adapted inline).
+Each upstream project is governed by its own license -- check the upstream
+repository before redistributing anything from it.
+
+See scripts/repos.tsv for the exact pinned commits, and docs/variants.md for
+the paper to cite when you use a given benchmark.
+
+| alias | benchmark | upstream |
+|---|---|---|
+| `libero_cf` | LIBERO-CF | https://github.com/yuffish/VLA-CF |
+| `libero_dyn` | LIBERO-Dynamic | https://github.com/renshaojie233/LIBERO-Dynamic |
+| `libero_max` | LIBERO-MAX | https://github.com/liberomax/LIBERO-MAX |
+| `libero_orig` | LIBERO | https://github.com/Lifelong-Robot-Learning/LIBERO |
+| `libero_para` | LIBERO-Para | https://github.com/cau-hai-lab/LIBERO-Para |
+| `libero_plus` | LIBERO-Plus | https://github.com/sylvestf/LIBERO-plus |
+| `libero_pro` | LIBERO-PRO | https://github.com/Zxy-MLlab/LIBERO-PRO |
+| `libero_pro2` | LIBERO-Pro2.0 | https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0 |
+| `libero_rec` | LIBERO-RECOVER | https://github.com/liulin815/LIBERO-Recovery |
+| `libero_safe` | SafeLIBERO | https://github.com/THU-RCSCT/vlsa-aegis |
+| `libero_tl` | LIBERO-OOD | https://github.com/QuanyiLi/pi0-text-latent |
+
+## Adapted snippets
+
+- `simulation/environments/_cf_conditions.py` adapts `gripper_contact_root_bodies`
+  and `resolve_instance_root_body` from `yuffish/VLA-CF` (`eval/main_cf.py`) to
+  compute faithful/biased gripper grounding metrics consistently with upstream.
