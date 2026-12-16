@@ -78,11 +78,11 @@ LIBERO 的衍生 benchmark 已经有几十个，但它们是几十个独立的 f
 凸显能力、论文官方基线与 LIBERO-One 改动记录。
 :::
 
-:::{grid-item-card} 基准校验结果
+:::{grid-item-card} 评测结果
 :link: results
 :link-type: doc
 
-经严格核验的 `libero_orig` 端到端校准成绩。
+**π₀.₅**（`pi05_libero`）全套 11 个 benchmark 零样本实测成绩（共 97,490 回合）及 `libero_orig` 多模型校准结果。
 :::
 ```
 

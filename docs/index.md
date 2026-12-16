@@ -88,11 +88,12 @@ changes from vanilla LIBERO, capabilities highlighted, official paper
 baselines, and LIBERO-One change logs.
 :::
 
-:::{grid-item-card} Verified results
+:::{grid-item-card} Benchmark results
 :link: results
 :link-type: doc
 
-Verified end-to-end calibration numbers on `libero_orig`.
+Full 11-benchmark zero-shot results for **π₀.₅** (`pi05_libero`, 97,490 rollouts)
+plus multi-model calibration on `libero_orig`.
 :::
 ```
 

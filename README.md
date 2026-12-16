@@ -138,7 +138,7 @@ Full bilingual documentation is hosted at **[https://sharinka0715.github.io/LIBE
 | [Integrated Variants](https://sharinka0715.github.io/LIBERO-One/en/latest/variants.html) | **The 11 integrated variants** and their default suite / task / episode scale |
 | [Cross-Benchmark Conventions](https://sharinka0715.github.io/LIBERO-One/en/latest/conventions.html) | **Cross-benchmark conventions**: image orientation (`rot180` / `vflip`), instruction source, `max_steps`, per-benchmark settling, and shared packaging patches |
 | [Benchmark Profiles](https://sharinka0715.github.io/LIBERO-One/en/latest/benchmarks/index.html) | **11 self-contained guides**: what each benchmark tests, scale, training data, changes from vanilla LIBERO, capabilities highlighted, official paper baselines, and upstream-to-LIBERO-One change logs |
-| [Verified Results](https://sharinka0715.github.io/LIBERO-One/en/latest/results.html) | **Verified results**: end-to-end calibration results on `libero_orig` |
+| [Benchmark Results](https://sharinka0715.github.io/LIBERO-One/en/latest/results.html) | **Benchmark results**: full 11-benchmark zero-shot results for **π₀.₅** (`pi05_libero`, 97,490 rollouts) + `libero_orig` multi-model calibration |
 
 ## Layout
 
@@ -164,12 +164,17 @@ evaluation output. Download sources are listed in the
 
 ## About the reported results
 
-The [Verified Results](https://sharinka0715.github.io/LIBERO-One/en/latest/results.html) page publishes our verified `libero_orig`
-reproduction numbers (π₀.₅-LIBERO `96.85%`, FastWAM `96.05%`, π₀-LIBERO
-`91.85%`) as an end-to-end calibration against openpi's official `96.85%`
-baseline. **Model client code is not in this repo.** The remaining 10
-benchmarks are documented with their official baselines and protocol
-specifications, ready for evaluation under the finalized unified harness.
+The [Benchmark Results](https://sharinka0715.github.io/LIBERO-One/en/latest/results.html) page publishes our full 11-benchmark
+zero-shot evaluation of **π₀.₅** (`pi05_libero`, 97,490 total rollouts under the
+finalized unified harness: `libero_orig` `97.15%`, `libero_plus` `85.60%`,
+`libero_pro` `59.05%`, `libero_pro2` Base `97.50%` / Static `71.84%` / Runtime
+`68.92%`, `libero_max` Base `81.34%` → Dynamic `66.84%` (`Δ −14.50 pp`),
+`libero_safe` TSR `59.75%` / CAR `15.44%`, `libero_tl` `37.50%`, `libero_para`
+PRIDE `62.55` / SR `69.06%`, `libero_cf` G `30.65/66.86` / S `13.93/62.45`,
+`libero_dyn` `59.89%`, and `libero_rec` 4-suite `59.50%` / 5-suite `43.56%`),
+together with `libero_orig` multi-model calibration (`FastWAM` `96.05%`,
+`π₀` `91.85%`) and reference discrepancy notes. **Model client code and weights
+are not in this repo.**
 
 ## License and citation
 

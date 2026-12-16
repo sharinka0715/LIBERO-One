@@ -126,14 +126,18 @@ class MyPolicy:
 | [接入的变体](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/variants.html) | **接入的 11 个变体**与默认 suite / 任务 / episode 规模总览 |
 | [跨 bench 统一与规范](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/conventions.html) | 图像朝向（`rot180` / `vflip`）、指令来源、`max_steps`、逐 bench 沉降及共性打包兼容改动 |
 | [Benchmark 逐项介绍](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/benchmarks/index.html) | **11 篇完整档案**：每个 bench 测什么、规模、训练集、相对原版改动、凸显能力、论文官方基线及 LIBERO-One 改动记录 |
-| [基准校验结果](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/results.html) | 经严格核验的 `libero_orig` 端到端校准成绩 |
+| [评测结果](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/results.html) | **π₀.₅**（`pi05_libero`）全套 11 个 benchmark 零样本实测成绩（共 97,490 回合）及 `libero_orig` 多模型校准结果 |
 
 ## 关于结果的说明
 
-文档站[基准校验结果](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/results.html)仅保留经严格核验的 `libero_orig` 复现成绩
-（π₀.₅-LIBERO `96.85%`、FastWAM `96.05%`、π₀-LIBERO `91.85%`），用于端到端校验本仓库
-与 openpi 官方 `96.85%` 基准的一致性。**模型接入代码不在本仓库内。** 其余 10 个
-benchmark 均已整理好官方基线与最终统一协议，待按当前版本重新评测。
+文档站[评测结果](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/results.html)已发布 **π₀.₅**（`pi05_libero`）在最终统一协议下的全套 11 个
+benchmark 零样本实测成绩（共 97,490 回合，零基础设施崩溃：`libero_orig` `97.15%`、
+`libero_plus` `85.60%`、`libero_pro` `59.05%`、`libero_pro2` Base `97.50%` / Static
+`71.84%` / Runtime `68.92%`、`libero_max` Base `81.34%` → Dynamic `66.84%`（`Δ −14.50 pp`）、
+`libero_safe` TSR `59.75%` / CAR `15.44%`、`libero_tl` `37.50%`、`libero_para` PRIDE
+`62.55` / SR `69.06%`、`libero_cf` G `30.65/66.86` / S `13.93/62.45`、`libero_dyn`
+`59.89%`、`libero_rec` 4 训练内套件 `59.50%` / 含 `libero_90` `43.56%`），以及
+`libero_orig` 多模型校准成绩（FastWAM `96.05%`、π₀ `91.85%`）与逐项论文差异解析。**模型接入代码与权重不在本仓库内。**
 
 ## License 与引用
 
