@@ -113,7 +113,7 @@
 - **`[统一规范]` 沉降步数与步数上限**：采用 VLA 社区通行的 `10` 步 `[0]*6+[-1]` 沉降（原版 `lifelong/evaluate.py` 为 `5` 步全零动作），以及 `220 / 280 / 300 / 520`（`spatial / object / goal / 10`）步数上限。
 - **`[统一规范]` 默认评测面**：`--suites all` 默认排除 `libero_90`（主流零样本 VLA checkpoint 仅在 4 个主 suite 上训练，仍可通过 `--suites libero_90` 显式启用）。
 - **上游说明**：issue **#157** 记录了少量 BDDL 成功谓词边界情况；LIBERO-One 保持上游 `env.check_success()` 原样不变。
-- **在 LIBERO-One 的已验证校准成绩**：`pi05_libero` 为 **96.85%**（与 openpi 官方一致）、`FastWAM libero_uncond_2cam224` 为 **96.05%**、`pi0_libero` 为 **91.85%**，详见 [基准校验结果](../results.md)。
+- **在 LIBERO-One 的已验证校准成绩**：`pi05_libero` 为 **97.15%**（openpi 官方 `96.85%`）、`FastWAM libero_uncond_2cam224` 为 **96.30%**、`pi0_libero` 为 **91.85%**，详见 [评测结果](../results.md)。
 
 ```bash
 python -u simulation/run.py --env libero_bench --bench libero_orig --suites all \

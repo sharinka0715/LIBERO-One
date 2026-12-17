@@ -92,8 +92,8 @@ baselines, and LIBERO-One change logs.
 :link: results
 :link-type: doc
 
-Full 11-benchmark zero-shot results for **π₀.₅** (`pi05_libero`, 97,490 rollouts)
-plus multi-model calibration on `libero_orig`.
+Full 11-benchmark zero-shot results for **π₀.₅** (`pi05_libero`) and **FastWAM**
+(`libero_uncond_2cam224`, 97,490 rollouts each), plus `libero_orig` calibration.
 :::
 ```
 

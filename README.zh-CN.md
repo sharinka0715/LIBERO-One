@@ -126,18 +126,19 @@ class MyPolicy:
 | [接入的变体](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/variants.html) | **接入的 11 个变体**与默认 suite / 任务 / episode 规模总览 |
 | [跨 bench 统一与规范](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/conventions.html) | 图像朝向（`rot180` / `vflip`）、指令来源、`max_steps`、逐 bench 沉降及共性打包兼容改动 |
 | [Benchmark 逐项介绍](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/benchmarks/index.html) | **11 篇完整档案**：每个 bench 测什么、规模、训练集、相对原版改动、凸显能力、论文官方基线及 LIBERO-One 改动记录 |
-| [评测结果](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/results.html) | **π₀.₅**（`pi05_libero`）全套 11 个 benchmark 零样本实测成绩（共 97,490 回合）及 `libero_orig` 多模型校准结果 |
+| [评测结果](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/results.html) | **π₀.₅**（`pi05_libero`）与 **FastWAM**（`libero_uncond_2cam224`）全套 11 个 benchmark 零样本实测对比（各 97,490 回合）及 `libero_orig` 校准结果 |
 
 ## 关于结果的说明
 
-文档站[评测结果](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/results.html)已发布 **π₀.₅**（`pi05_libero`）在最终统一协议下的全套 11 个
-benchmark 零样本实测成绩（共 97,490 回合，零基础设施崩溃：`libero_orig` `97.15%`、
-`libero_plus` `85.60%`、`libero_pro` `59.05%`、`libero_pro2` Base `97.50%` / Static
-`71.84%` / Runtime `68.92%`、`libero_max` Base `81.34%` → Dynamic `66.84%`（`Δ −14.50 pp`）、
-`libero_safe` TSR `59.75%` / CAR `15.44%`、`libero_tl` `37.50%`、`libero_para` PRIDE
-`62.55` / SR `69.06%`、`libero_cf` G `30.65/66.86` / S `13.93/62.45`、`libero_dyn`
-`59.89%`、`libero_rec` 4 训练内套件 `59.50%` / 含 `libero_90` `43.56%`），以及
-`libero_orig` 多模型校准成绩（FastWAM `96.05%`、π₀ `91.85%`）与逐项论文差异解析。**模型接入代码与权重不在本仓库内。**
+文档站[评测结果](https://sharinka0715.github.io/LIBERO-One/zh-cn/latest/results.html)已发布 **π₀.₅**（`pi05_libero`）与 **FastWAM**（`libero_uncond_2cam224`）
+在最终统一协议下的全套 11 个 benchmark 零样本实测对比（各 97,490 回合，零基础设施崩溃）：
+`libero_orig`（`97.15%` / `96.30%`）、`libero_plus`（`85.60%` / `70.65%`）、
+`libero_pro`（`59.05%` / `44.62%`）、`libero_pro2`（`S 71.8% D 68.9%` / `S 58.5% D 61.5%`）、
+`libero_max`（`Δ −14.50 pp` / `Δ −25.80 pp`）、`libero_safe`（TSR `59.75%` / `28.88%`）、
+`libero_tl`（`37.50%` / `15.60%`）、`libero_para`（PRIDE `62.55` / `44.99`）、
+`libero_cf`（S F./B. `13.93/62.45` / `8.00/47.35`）、`libero_dyn`（`59.89%` / `33.50%`）、
+`libero_rec`（4 训练内套件 `59.50%` / `48.92%`；5 套件 `43.56%` / `34.13%`），
+以及 `libero_orig` 上 π₀（`91.85%`）的校准成绩与逐项论文差异解析。**模型接入代码与权重不在本仓库内。**
 
 ## License 与引用
 

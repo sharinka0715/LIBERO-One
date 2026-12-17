@@ -109,7 +109,7 @@ Vanilla LIBERO defines **130 language-conditioned tasks** across 5 registered su
 - **`[Convention Unification]` Settling & episode limits**: uses the VLA community standard of `10` `[0]*6+[-1]` settling steps (vs `5` zero-action steps in upstream `lifelong/evaluate.py`) and `max_steps = 220 / 280 / 300 / 520` (`spatial / object / goal / 10`).
 - **`[Convention Unification]` Default surface**: excludes `libero_90` from `--suites all` so zero-shot 4-suite checkpoints evaluate the standard 40 tasks directly (still selectable via `--suites libero_90`).
 - **Upstream notes**: issue **#157** documents BDDL success predicate edge cases; LIBERO-One preserves upstream `env.check_success()` unmodified.
-- **Verified LIBERO-One calibration**: `pi05_libero` **96.85%** (exact match with openpi), `FastWAM libero_uncond_2cam224` **96.05%**, `pi0_libero` **91.85%** — see [Verified results](../results.md).
+- **Verified LIBERO-One calibration**: `pi05_libero` **97.15%** (openpi official `96.85%`), `FastWAM libero_uncond_2cam224` **96.30%**, `pi0_libero` **91.85%** — see [Benchmark results](../results.md).
 
 ```bash
 python -u simulation/run.py --env libero_bench --bench libero_orig --suites all \

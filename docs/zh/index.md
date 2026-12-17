@@ -82,7 +82,7 @@ LIBERO 的衍生 benchmark 已经有几十个，但它们是几十个独立的 f
 :link: results
 :link-type: doc
 
-**π₀.₅**（`pi05_libero`）全套 11 个 benchmark 零样本实测成绩（共 97,490 回合）及 `libero_orig` 多模型校准结果。
+**π₀.₅**（`pi05_libero`）与 **FastWAM**（`libero_uncond_2cam224`）全套 11 个 benchmark 零样本实测对比（各 97,490 回合）及 `libero_orig` 校准结果。
 :::
 ```
 
