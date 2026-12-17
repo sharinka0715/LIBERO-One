@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>LIBERO-One documentation</title>
+<script>
+(function () {
+  var p = window.location.pathname;
+  if (!p.endsWith("/") && !p.endsWith("/index.html")) {
+    window.location.replace(p + "/" + window.location.search + window.location.hash);
+    return;
+  }
+  window.location.replace("en/latest/index.html");
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=en/latest/index.html"></noscript>
+<p><a href="en/latest/index.html">English</a> | <a href="zh-cn/latest/index.html">中文</a></p>

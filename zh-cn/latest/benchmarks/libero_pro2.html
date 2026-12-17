@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>LIBERO-Pro2.0（libero_pro2） &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=f16e1f67"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=beaddf03"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'benchmarks/libero_pro2';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="../_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="LIBERO-MAX（libero_max）" href="libero_max.html" />
+    <link rel="prev" title="LIBERO-PRO（libero_pro）" href="libero_pro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="../index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>中文</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         aria-current="true"
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="章节导航">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">快速上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../running.html">安装与运行</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../variants.html">接入的 LIBERO 变体</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">跨 bench 的统一与规范</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Benchmark 逐项介绍</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="libero_orig.html">LIBERO（<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_plus.html">LIBERO-Plus（<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro.html">LIBERO-PRO（<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>）</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LIBERO-Pro2.0（<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_max.html">LIBERO-MAX（<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_safe.html">SafeLIBERO（<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_tl.html">LIBERO-OOD（<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_para.html">LIBERO-Para（<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_cf.html">VLA-CF / LIBERO-CF（<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_dyn.html">LIBERO-Dynamic（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_rec.html">LIBERO-RECOVER（<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>）</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">结果</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../results.html">评测结果</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="libero-pro2-0-libero-pro2">
+<h1>LIBERO-Pro2.0（<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>）<a class="headerlink" href="#libero-pro2-0-libero-pro2" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>别名</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>论文</strong></p></td>
+<td><p><em>LIBERO-Pro2.0: A Benchmark for Evaluating the Robustness of Embodied Foundation Models</em>（<a class="reference external" href="https://arxiv.org/abs/2610.24587">arXiv:2610.24587</a>）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>上游仓库</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LIBERO-Pro-Team/LIBERO-Pro2.0</span></code>（锁定提交 <code class="docutils literal notranslate"><span class="pre">4e77e764</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心定位</strong></p></td>
+<td><p>覆盖 <strong>42 种扰动（22 静态 + 20 运行时）</strong> 的全谱系具身基础模型（VLA + WAM）鲁棒性基准</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>默认规模</strong></p></td>
+<td><p>全量 <code class="docutils literal notranslate"><span class="pre">all</span></code>：<strong>1,688 episodes</strong>（40 base + 863 static + 785 dynamic）；<code class="docutils literal notranslate"><span class="pre">test</span></code> 划分：<strong>339 项</strong>（配 3 组种子示例 = <strong>1,017 episodes</strong>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>训练集</strong></p></td>
+<td><p>主榜零样本；另提供<strong>可选</strong> 32 任务扰动训练集（40,470 条存储 / 37,396 条唯一特权预言机轨迹）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>核心指标</strong></p></td>
+<td><p>Static 与 Runtime 两档在全部有效 suite–扰动项上的平均 SR、6 大类别分项 SR、Base SR 及降幅 <code class="docutils literal notranslate"><span class="pre">Δ</span> <span class="pre">=</span> <span class="pre">Avg</span> <span class="pre">−</span> <span class="pre">Base</span></code>（pp）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<section id="id1">
+<h2>一、测的是什么<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p><strong>LIBERO-Pro2.0</strong> 是 LIBERO-PRO 的全面升级版，核心突破是将评测从<strong>回合开始前的静态分布偏移（Static Distribution Shifts）<strong>拓展到</strong>任务执行中途的运行时干预（Runtime Interventions）</strong>。整个基准经历了 6 轮人工审校（共审阅 19,776 条 rollout），旨在统一评估 VLA、WAM（世界-动作模型）以及鲁棒增强策略在泛化、闭环在线反馈利用与失败恢复方面的真实能力。</p>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>二、任务规模、42 种扰动与划分<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>所有评测实例由 <code class="docutils literal notranslate"><span class="pre">assets/task_manifest.json</span></code> 统一驱动（带全部 1,688 项 SHA-256 校验），跨 4 个基础套件（<code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code> 422、<code class="docutils literal notranslate"><span class="pre">libero_object</span></code> 430、<code class="docutils literal notranslate"><span class="pre">libero_goal</span></code> 408、<code class="docutils literal notranslate"><span class="pre">libero_10</span></code> 428）：</p>
+<section id="table-1-table-2">
+<h3>1. 6 大排行榜维度与 42 种扰动分组（严格对应论文 Table 1 &amp; Table 2）<a class="headerlink" href="#table-1-table-2" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>维度</p></th>
+<th class="head"><p>静态扰动（22 类，863 实例）</p></th>
+<th class="head"><p>运行时动态扰动（20 类，785 实例）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Condition</strong>（任务条件）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S01–S05,</span> <span class="pre">S07–S09</span></code>（目标/容器位姿、支撑面抬高、互换、路径挡板、功能几何、尺度、容器间隙）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D01–D06</span></code>（接近/抓取后目标瞬移、放置前障碍占据、动态遮挡屏、路径突发障碍、干扰物移动）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Environment</strong>（环境外观）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S06,</span> <span class="pre">S10–S14,</span> <span class="pre">S22</span></code>（同类资产替换、无关/相似杂物、遮挡屏、颜色纹理、对比度、桌面纹理）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D07–D09</span></code>（相机抖动/漂移、相机短暂丢帧、光照/曝光突变并恢复）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Observation</strong>（观测链路）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S15–S16,</span> <span class="pre">S19</span></code>（相机外参偏移、内参/FOV/裁剪畸变、噪声/模糊/曝光故障）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D10–D13</span></code>（帧丢弃/冻结、时间戳/状态冻结、推理延迟尖峰、动作延迟抖动）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Execution</strong>（执行链路）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S20</span></code>（固定动作延迟或受限动作窗口）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D14–D16</span></code>（控制指令丢弃/重复、过期动作块、约 6 步有界动作接管）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Robot</strong>（本体与接触）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S17–S18</span></code>（初始关节/夹爪位姿偏移、基座/TCP/关节零点标定偏差）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D17–D19</span></code>（抓取失败脱手、搬运中无碰撞掉落、碰撞诱发关节偏移）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Language</strong>（语言指令）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S21</span></code>（开局语言语义改写）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D20</span></code>（执行中途等价重述/澄清语言切换）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="train-test">
+<h3>2. 官方 Train / Test 划分与运行规模<a class="headerlink" href="#train-test" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">all</span></code>（默认全量）</strong>：40 个基础任务，共 <strong>1,688 条</strong>（40 base + 863 static + 785 dynamic）。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span></code>（官方主榜划分，<code class="docutils literal notranslate"><span class="pre">benchmark_split_v1.json</span></code>）</strong>：8 个 held-out 基础任务（每套件 2 个：Spatial <code class="docutils literal notranslate"><span class="pre">[0,8]</span></code>、Object <code class="docutils literal notranslate"><span class="pre">[1,8]</span></code>、Goal <code class="docutils literal notranslate"><span class="pre">[3,6]</span></code>、LIBERO-10 <code class="docutils literal notranslate"><span class="pre">[5,8]</span></code>），共 <strong>339 条</strong>（8 base + 172 static + 159 dynamic）。配合上游 README 的 3 组配对 <code class="docutils literal notranslate"><span class="pre">(seed,</span> <span class="pre">init_state)</span></code> = <code class="docutils literal notranslate"><span class="pre">(142,0),</span> <span class="pre">(143,1),</span> <span class="pre">(144,2)</span></code> 共运行 <strong>1,017 episodes</strong>（注：上游 <code class="docutils literal notranslate"><span class="pre">docs/remote-evaluation-guide.md</span></code> 亦另列 30-seed 示例日程）。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">train</span></code></strong>：其余 32 个基础任务，共 1,349 条。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>三、是否有额外训练集与训练协议<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>主榜协议（零样本）</strong>：榜单上全部 17 个具身基础模型均直接评测各官方公开的 LIBERO checkpoint（注意：其中 <code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT+</span></code> 使用了 LIBERO-Plus 混合数据，并非 Pro2.0 训练集；且这 8 个 held-out 任务的<em>原始</em> demo 仍在各模型原始训练集中，held-out 仅针对 Pro2.0 扰动训练集而言）。</p></li>
+<li><p><strong>可选扰动训练集</strong>：托管于 <a class="reference external" href="https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train"><code class="docutils literal notranslate"><span class="pre">zhouxueyang/LIBERO-Pro2.0-Train</span></code></a>，覆盖 32 个训练基础任务的 1,349 个实例，包含 <strong>40,470 条存储轨迹</strong>（去重声明副本后为 <strong>37,396 条唯一源轨迹</strong>），由**特权状态预言机（privileged-state oracle）**自动生成（非人类遥操作）。论文 Table 6 用其做扰动迁移微调实验。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="libero">
+<h2>四、相对于原版 LIBERO 改了什么<a class="headerlink" href="#libero" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Manifest + Schema v6 BDDL</strong>：抛弃遗留注册表，全部 BDDL 内嵌 <code class="docutils literal notranslate"><span class="pre">(:perturbation_config</span> <span class="pre">(:schema_version</span> <span class="pre">6)</span> <span class="pre">...)</span></code>，由 <code class="docutils literal notranslate"><span class="pre">task_manifest.json</span></code> 严格管控资产与哈希。</p></li>
+<li><p><strong>运行时非物理/物理干预引擎</strong>：新增 6,215 行 <code class="docutils literal notranslate"><span class="pre">nonphysical_perturbations.py</span></code>（<code class="docutils literal notranslate"><span class="pre">NonPhysicalPerturbationRuntime</span></code>），在每步 <code class="docutils literal notranslate"><span class="pre">before_simulation_step</span></code> 依据步数窗口（默认 <code class="docutils literal notranslate"><span class="pre">48–72</span></code> 步）或抓持触发条件动态注入/恢复场景变化、帧冻结、延迟抖动、脱手掉落及 <code class="docutils literal notranslate"><span class="pre">D20</span></code> 回合中途指令切换。</p></li>
+<li><p><strong>新增几何与 YCB/PRL 资产</strong>：由 HF <code class="docutils literal notranslate"><span class="pre">zhouxueyang/LIBERO-Pro2.0-Eval</span></code> 的 <code class="docutils literal notranslate"><span class="pre">assets.zip</span></code> 提供替换物体以及 <code class="docutils literal notranslate"><span class="pre">support_riser</span></code>、<code class="docutils literal notranslate"><span class="pre">barrier_panel</span></code>、<code class="docutils literal notranslate"><span class="pre">occlusion_screen</span></code> 等结构资产。</p></li>
+<li><p><strong>上游触发器边界说明（Issue #7）</strong>：上游 <code class="docutils literal notranslate"><span class="pre">nonphysical_perturbations.py</span></code> 中 <code class="docutils literal notranslate"><span class="pre">D18</span></code>、<code class="docutils literal notranslate"><span class="pre">D17</span></code> 及启用 <code class="docutils literal notranslate"><span class="pre">require_grasp_for_trigger</span></code> 的 <code class="docutils literal notranslate"><span class="pre">D03</span></code> 要求 <code class="docutils literal notranslate"><span class="pre">previous_action[-1]</span> <span class="pre">&gt;</span> <span class="pre">0.0</span></code>，而夹爪 <code class="docutils literal notranslate"><span class="pre">0</span></code> 表示保持抓持，可能导致部分保持轨迹未触发。为与论文完全一致，LIBERO-One 保留上游触发逻辑不变，并在每条结果中显式记录 <code class="docutils literal notranslate"><span class="pre">perturbation_triggered</span></code>、<code class="docutils literal notranslate"><span class="pre">perturbation_trigger_step</span></code> 与 <code class="docutils literal notranslate"><span class="pre">language_history</span></code> 供审计。</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>五、凸显模型什么能力<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>静动态鲁棒性分化与“名义排名反转”</strong>：直接揭示高名义分（Base &gt; 97%）模型在观测畸变、固定延迟和动态干预下如何剧烈掉分。</p></li>
+<li><p><strong>在线闭环反馈利用（Feedback Utilization）</strong>：区分模型遇到物体瞬移、抓空掉落或遮挡时，是机械播完旧动作块，还是真正利用最新观测重新规划。</p></li>
+<li><p><strong>时序与动作链路耐受性</strong>：<code class="docutils literal notranslate"><span class="pre">S20</span></code>（固定延迟/受限窗口）和 <code class="docutils literal notranslate"><span class="pre">D12–D15</span></code> 极强地区分具备显式时序建模/延迟鲁棒性的策略（如 <code class="docutils literal notranslate"><span class="pre">LingBot-VA</span></code>、<code class="docutils literal notranslate"><span class="pre">X-VLA</span></code>）与常规开环块执行模型。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>六、论文原始汇报的模型成功率与主要结论<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="table-1-table-2-17">
+<h3>1. 论文 Table 1 &amp; Table 2 代表性模型成绩（17 策略主榜节选，成功率 %）<a class="headerlink" href="#table-1-table-2-17" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型（类型）</p></th>
+<th class="head text-right"><p>Base</p></th>
+<th class="head text-right"><p><strong>Static Avg (Δ)</strong></p></th>
+<th class="head"><p>Static Cond/Env/Obs/Exec/Rob/Lang</p></th>
+<th class="head text-right"><p><strong>Runtime Avg (Δ)</strong></p></th>
+<th class="head"><p>Runtime Cond/Env/Obs/Exec/Rob/Lang</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>LingBot-VA</strong> (WAM)</p></td>
+<td class="text-right"><p><strong>98.5</strong></p></td>
+<td class="text-right"><p>68.7 (−29.7)</p></td>
+<td><p>52.2 / 86.1 / 35.7 / <strong>86.7</strong> / <strong>98.3</strong> / <strong>97.1</strong></p></td>
+<td class="text-right"><p><strong>81.8</strong> (−16.7)</p></td>
+<td><p><strong>77.3</strong> / 81.5 / 90.5 / <strong>96.8</strong> / 59.3 / <strong>96.7</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>MolmoAct2</strong> (VLA)</p></td>
+<td class="text-right"><p>97.2</p></td>
+<td class="text-right"><p><strong>71.2</strong> (−26.0)</p></td>
+<td><p><strong>63.8</strong> / 85.0 / 65.1 / 0.0 / 85.0 / 94.6</p></td>
+<td class="text-right"><p>76.9 (−20.3)</p></td>
+<td><p>58.6 / 74.2 / 90.3 / 90.4 / <strong>79.0</strong> / 94.2</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>π₀.₅</strong> (VLA)</p></td>
+<td class="text-right"><p>93.3</p></td>
+<td class="text-right"><p>66.7 (−26.6)</p></td>
+<td><p>60.7 / 83.9 / 43.3 / 0.8 / 85.0 / 93.3</p></td>
+<td class="text-right"><p>73.8 (−19.5)</p></td>
+<td><p>60.5 / 58.1 / 86.6 / 88.9 / 77.5 / 94.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Cosmos Policy</strong> (WAM)</p></td>
+<td class="text-right"><p>97.5</p></td>
+<td class="text-right"><p>70.8 (−26.7)</p></td>
+<td><p>56.9 / <strong>89.3</strong> / <strong>70.8</strong> / 4.2 / 82.5 / 93.3</p></td>
+<td class="text-right"><p>72.2 (−25.3)</p></td>
+<td><p>45.6 / <strong>84.7</strong> / 87.9 / 85.6 / 70.6 / 95.8</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>FastWAM</strong> (WAM)</p></td>
+<td class="text-right"><p>97.8</p></td>
+<td class="text-right"><p>55.9 (−41.8)</p></td>
+<td><p>43.8 / 84.7 / 5.2 / 2.8 / 87.5 / 90.3</p></td>
+<td class="text-right"><p>70.1 (−27.6)</p></td>
+<td><p>43.6 / 67.1 / 90.7 / 89.9 / 71.4 / 93.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>X-VLA</strong> (VLA)</p></td>
+<td class="text-right"><p>95.0</p></td>
+<td class="text-right"><p>61.2 (−33.8)</p></td>
+<td><p>42.1 / 81.7 / 49.3 / 71.7 / 61.7 / 90.8</p></td>
+<td class="text-right"><p>66.0 (−29.0)</p></td>
+<td><p>41.7 / 59.7 / <strong>93.6</strong> / 70.1 / 70.1 / 95.0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>OpenVLA-OFT</strong> (VLA)</p></td>
+<td class="text-right"><p>97.1</p></td>
+<td class="text-right"><p>58.9 (−38.2)</p></td>
+<td><p>44.1 / 82.0 / 46.3 / 0.0 / 66.5 / 94.6</p></td>
+<td class="text-right"><p>64.6 (−32.5)</p></td>
+<td><p>42.8 / 63.1 / 80.4 / 85.3 / 57.6 / 95.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GR00T N1.7</strong> (VLA)</p></td>
+<td class="text-right"><p>90.4</p></td>
+<td class="text-right"><p>60.0 (−30.4)</p></td>
+<td><p>46.6 / 79.2 / 48.5 / 0.0 / 77.9 / 88.8</p></td>
+<td class="text-right"><p>63.9 (−26.6)</p></td>
+<td><p>41.7 / 66.0 / 77.9 / 82.4 / 60.3 / 89.6</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>OpenVLA-OFT+</strong> (Plus 数据)</p></td>
+<td class="text-right"><p>92.1</p></td>
+<td class="text-right"><p>59.2 (−32.9)</p></td>
+<td><p>47.2 / 78.5 / 45.0 / 0.0 / 73.8 / 90.0</p></td>
+<td class="text-right"><p>63.8 (−28.3)</p></td>
+<td><p>41.3 / 56.9 / 79.8 / 84.2 / 64.0 / 93.8</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀</strong> (VLA)</p></td>
+<td class="text-right"><p>63.8</p></td>
+<td class="text-right"><p>38.6 (−25.1)</p></td>
+<td><p>25.0 / 53.8 / 60.0 / 5.0 / 19.2 / 46.3</p></td>
+<td class="text-right"><p>35.3 (−28.4)</p></td>
+<td><p>24.9 / 56.9 / 52.7 / 30.8 / 7.2 / 61.3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>注：论文 Table 1 / Table 2 的 <code class="docutils literal notranslate"><span class="pre">Avg</span></code> 为全部有效 suite–扰动项上的平均成功率（并非 6 个类别列的等权算术平均，因各维度所含扰动种类数不等）。</p>
+</div></blockquote>
+</section>
+<section id="id6">
+<h3>2. 论文核心结论<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>普遍存在巨大鲁棒性落差与排名反转</strong>：静态扰动使 17 个策略平均下降 25.1–41.8 pp，运行时扰动下降 16.7–32.5 pp。例如 FastWAM 名义分（97.8%）高于 π₀.₅（93.3%），但静态（55.9% vs 66.7%）与运行时（70.1% vs 73.8%）均被反超。</p></li>
+<li><p><strong>静态执行延迟（<code class="docutils literal notranslate"><span class="pre">S20</span></code>）呈极端两极分化</strong>：17 个模型中有 15 个在静态 <code class="docutils literal notranslate"><span class="pre">Execution</span></code> 维落在 <code class="docutils literal notranslate"><span class="pre">0.0%–5.0%</span></code>，仅 <code class="docutils literal notranslate"><span class="pre">LingBot-VA</span></code>（86.7%）与 <code class="docutils literal notranslate"><span class="pre">X-VLA</span></code>（71.7%）保持可用。</p></li>
+<li><p><strong>鲁棒性高度不可组合（Table 5）</strong>：即便 5 个主流模型在单项扰动 <code class="docutils literal notranslate"><span class="pre">S09</span> <span class="pre">/</span> <span class="pre">S13</span> <span class="pre">/</span> <span class="pre">D13</span> <span class="pre">/</span> <span class="pre">S22</span></code> 上均达 70%–99%，一旦组合成 <code class="docutils literal notranslate"><span class="pre">S09+S13</span></code>、<code class="docutils literal notranslate"><span class="pre">S09+D13</span></code> 或三项叠加，成功率全部集体塌陷至 <strong>9.2%–12.9%</strong>。</p></li>
+<li><p><strong>扰动数据微调可跨任务迁移（Table 6）</strong>：在 32 个训练任务上用 Pro2.0 扰动轨迹微调 π₀.₅，在 8 个 held-out 任务上的平均成功率可从 <strong>47.9%</strong> 提升至 <strong>70.1%</strong>（+22.2 pp，其中路径障碍提升 +76.5 pp）。</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="libero-one">
+<h2>七、在 LIBERO-One 中的改动记录与运行<a class="headerlink" href="#libero-one" title="Link to this heading">#</a></h2>
+<p><strong>从原始仓库到 LIBERO-One 的改动：</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[修复上游</span> <span class="pre">Bug]</span></code> 走 manifest 驱动并支持 <code class="docutils literal notranslate"><span class="pre">--split</span></code></strong>：跳过继承自 PRO 的 42 个遗留注册 suite（仅覆盖 464 项的死代码），直接以 <code class="docutils literal notranslate"><span class="pre">assets/task_manifest.json</span></code>（1,688 项：40 base + 863 static + 785 dynamic）驱动评测，并通过 <code class="docutils literal notranslate"><span class="pre">assets/benchmark_split_v1.json</span></code> 支持 <code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">{all,train,test}</span></code>；manifest 指向缺失 BDDL 时显式抛出 <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> 而非静默回退。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[修复上游</span> <span class="pre">Bug]</span></code> 沉降后启动扰动时钟、配对种子与挂起 D03</strong>：严格对齐上游 <code class="docutils literal notranslate"><span class="pre">libero_remote/environment/libero.py:107-120</span></code>，在 10 步沉降期间挂起常驻 D03 障碍物触发器，通过 <code class="docutils literal notranslate"><span class="pre">--pro2-seeds</span></code> 对 <code class="docutils literal notranslate"><span class="pre">env.seed(seed)</span></code> 与 <code class="docutils literal notranslate"><span class="pre">set_perturbation_seed(seed)</span></code> 施加配对种子（如 <code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span> <span class="pre">--pro2-seeds</span> <span class="pre">142</span> <span class="pre">143</span> <span class="pre">144</span></code> 即对应官方 1,017 ep 的 <code class="docutils literal notranslate"><span class="pre">(142,</span> <span class="pre">0)</span></code>、<code class="docutils literal notranslate"><span class="pre">(143,</span> <span class="pre">1)</span></code>、<code class="docutils literal notranslate"><span class="pre">(144,</span> <span class="pre">2)</span></code>），并调用 <code class="docutils literal notranslate"><span class="pre">begin_perturbation_rollout()</span></code>，保证策略第 1 步开始时 <code class="docutils literal notranslate"><span class="pre">_perturbation_step</span> <span class="pre">=</span> <span class="pre">0</span></code> 且动态资产按沉降后位姿布置。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[修复上游</span> <span class="pre">Bug]</span></code> + <code class="docutils literal notranslate"><span class="pre">[统一规范]</span></code> S21/D20 实时语言与 6 维分档汇总</strong>：非语言类 case 沿用文件名派生的标准训练指令；<code class="docutils literal notranslate"><span class="pre">S21</span></code> 在 reset 后读取改写后的 <code class="docutils literal notranslate"><span class="pre">env.language_instruction</span></code>，<code class="docutils literal notranslate"><span class="pre">D20</span></code> 通过 <code class="docutils literal notranslate"><span class="pre">worker.py</span></code> 在取观测的同一时刻调用 <code class="docutils literal notranslate"><span class="pre">current_task_description()</span></code> 将回合中切换的指令实时同步给策略，并记录 <code class="docutils literal notranslate"><span class="pre">language_history</span></code>、<code class="docutils literal notranslate"><span class="pre">perturbation_triggered</span></code> 与 <code class="docutils literal notranslate"><span class="pre">perturbation_trigger_step</span></code>；汇总脚本按论文 Table 1/2 将全部 42 个扰动码精确映射至 6 大维度并分档输出 Static 与 Runtime。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[打包与兼容]</span></code> 资产解压与硬编码路径修正</strong>（<code class="docutils literal notranslate"><span class="pre">scripts/download_hf_data.sh</span></code>、<code class="docutils literal notranslate"><span class="pre">scripts/fix_pro2_asset_paths.py</span> <span class="pre">--apply</span></code>）：安全解压 HF <code class="docutils literal notranslate"><span class="pre">zhouxueyang/LIBERO-Pro2.0-Eval</span></code> 的 <code class="docutils literal notranslate"><span class="pre">assets.zip</span></code>（避免双层 <code class="docutils literal notranslate"><span class="pre">assets/assets/</span></code>），保留 Git 锁定的 <code class="docutils literal notranslate"><span class="pre">task_manifest.json</span></code> 与 BDDL 并校验全部 1,688 项 SHA-256，重写 XML 中硬编码的 <code class="docutils literal notranslate"><span class="pre">libero/libero/assets/perturbation_assets/</span></code> 路径。</p></li>
+<li><p><strong>上游说明</strong>：issue <strong>#4</strong> 涉及论文 Table 6 的训练背景说明；issue <strong>#7</strong> 报告 <code class="docutils literal notranslate"><span class="pre">nonphysical_perturbations.py</span></code> 中 <code class="docutils literal notranslate"><span class="pre">D18</span></code>、<code class="docutils literal notranslate"><span class="pre">D17</span></code> 及启用 <code class="docutils literal notranslate"><span class="pre">require_grasp_for_trigger</span></code> 的 <code class="docutils literal notranslate"><span class="pre">D03</span></code> 要求 <code class="docutils literal notranslate"><span class="pre">previous_action[-1]</span> <span class="pre">&gt;</span> <span class="pre">0.0</span></code>，而 <code class="docutils literal notranslate"><span class="pre">models.py:144</span></code> 将夹爪 <code class="docutils literal notranslate"><span class="pre">0</span></code> 定义为保持，导致保持抓持轨迹可能漏触发。为保持与论文一致，LIBERO-One 刻意不改上游触发逻辑，并在每条回合记录中保存触发状态字段。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># held-out split + 3 组配对种子（339 × 3 = 1,017 episodes）</span>
+python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_bench<span class="w"> </span>--bench<span class="w"> </span>libero_pro2<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pro2-seeds<span class="w"> </span><span class="m">142</span><span class="w"> </span><span class="m">143</span><span class="w"> </span><span class="m">144</span><span class="w"> </span>--output-dir<span class="w"> </span>runs/libero_pro2_test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-port<span class="w"> </span><span class="m">6104</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+
+<span class="c1"># 或全量 40 任务单种子（1,688 episodes）</span>
+python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_bench<span class="w"> </span>--bench<span class="w"> </span>libero_pro2<span class="w"> </span>--split<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>runs/libero_pro2_all<span class="w"> </span>--model-port<span class="w"> </span><span class="m">6104</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="libero_pro.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">LIBERO-PRO（<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>）</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="libero_max.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">LIBERO-MAX（<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">一、测的是什么</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">二、任务规模、42 种扰动与划分</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#table-1-table-2">1. 6 大排行榜维度与 42 种扰动分组（严格对应论文 Table 1 &amp; Table 2）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#train-test">2. 官方 Train / Test 划分与运行规模</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">三、是否有额外训练集与训练协议</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero">四、相对于原版 LIBERO 改了什么</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">五、凸显模型什么能力</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">六、论文原始汇报的模型成功率与主要结论</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#table-1-table-2-17">1. 论文 Table 1 &amp; Table 2 代表性模型成绩（17 策略主榜节选，成功率 %）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">2. 论文核心结论</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-one">七、在 LIBERO-One 中的改动记录与运行</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

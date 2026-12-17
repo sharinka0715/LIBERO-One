@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>评测结果 &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=f16e1f67"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/translations.js?v=beaddf03"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'results';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="prev" title="LIBERO-RECOVER（libero_rec）" href="benchmarks/libero_rec.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>中文</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         aria-current="true"
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="章节导航">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">快速上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="running.html">安装与运行</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="variants.html">接入的 LIBERO 变体</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">跨 bench 的统一与规范</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks/index.html">Benchmark 逐项介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_orig.html">LIBERO（<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_plus.html">LIBERO-Plus（<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro.html">LIBERO-PRO（<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro2.html">LIBERO-Pro2.0（<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_max.html">LIBERO-MAX（<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_safe.html">SafeLIBERO（<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_tl.html">LIBERO-OOD（<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_para.html">LIBERO-Para（<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_cf.html">VLA-CF / LIBERO-CF（<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_dyn.html">LIBERO-Dynamic（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_rec.html">LIBERO-RECOVER（<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>）</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">结果</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">评测结果</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="id1">
+<h1>评测结果<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>本页发布在最终 <a class="reference internal" href="conventions.html"><span class="std std-doc">LIBERO-One 统一协议</span></a>下完成严格核验的实测成绩，包括
+<strong>π₀.₅（<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>）与 FastWAM（<code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code>）全套 11 个 benchmark
+的零样本完整评测对比（各 97,490 回合）</strong>，以及 <strong><code class="docutils literal notranslate"><span class="pre">libero_orig</span></code></strong> 的多模型校准结果。
+各 benchmark 的论文官方基线、改动记录与评测协议详见 <a class="reference internal" href="benchmarks/index.html"><span class="std std-doc">Benchmark 逐项介绍</span></a>。</p>
+<blockquote>
+<div><p><strong>本仓库不含任何已训练模型实现与权重。</strong> 仓库仅集成 11 个 LIBERO 变体环境、
+统一评测框架与零动作示例客户端，模型通过<a class="reference internal" href="running.html#id6"><span class="std std-ref">统一接口</span></a>接入。</p>
+</div></blockquote>
+<section id="benchmark-0-5-vs-fastwam">
+<h2>一、全套 11 个 Benchmark 对比汇总（π₀.₅ vs FastWAM）<a class="headerlink" href="#benchmark-0-5-vs-fastwam" title="Link to this heading">#</a></h2>
+<p>两个模型均采用标准 4-suite LIBERO 权重在统一框架下零样本评测（<code class="docutils literal notranslate"><span class="pre">--flip</span> <span class="pre">rot180</span></code>、
+<code class="docutils literal notranslate"><span class="pre">256×256</span></code>、<code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">0</span></code>、<code class="docutils literal notranslate"><span class="pre">stateful</span> <span class="pre">=</span> <span class="pre">False</span></code>）：<strong>π₀.₅</strong>（<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>，<code class="docutils literal notranslate"><span class="pre">exec_steps</span> <span class="pre">=</span> <span class="pre">5</span></code>，
+<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> 异步 <code class="docutils literal notranslate"><span class="pre">60</span> <span class="pre">ms</span></code>）与 <strong>FastWAM</strong>（<code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code>，<code class="docutils literal notranslate"><span class="pre">exec_steps</span> <span class="pre">=</span> <span class="pre">10</span></code>，
+<code class="docutils literal notranslate"><span class="pre">sigma_shift</span> <span class="pre">=</span> <span class="pre">5.0</span></code>，<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> 按论文 Table 2 采用异步 <code class="docutils literal notranslate"><span class="pre">63</span> <span class="pre">ms</span></code>）。两套各 <strong>97,490</strong>
+回合中，<strong>10 个 benchmark 全部零崩溃</strong>；<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code> 的 2,684 条 crash（两模型完全一致）
+100% 核验为上游拥挤 BDDL 的 <code class="docutils literal notranslate"><span class="pre">Cannot</span> <span class="pre">place</span> <span class="pre">all</span> <span class="pre">objects</span></code> 摆放错误（0 例超时/基础设施故障）。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>#</p></th>
+<th class="head"><p>Benchmark</p></th>
+<th class="head text-right"><p>有效规模</p></th>
+<th class="head"><p><strong>π₀.₅</strong>（<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>）</p></th>
+<th class="head"><p><strong>FastWAM</strong>（<code class="docutils literal notranslate"><span class="pre">uncond_2cam224</span></code>）</p></th>
+<th class="head"><p>论文官方基线参考</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_orig.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_orig</span></code></span></a></p></td>
+<td class="text-right"><p>2,000 (0 crash)</p></td>
+<td><p><strong>SR 97.15%</strong></p></td>
+<td><p><strong>SR 96.30%</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">96.85%</span></code>；FastWAM <code class="docutils literal notranslate"><span class="pre">97.75%</span></code> <em>（<code class="docutils literal notranslate"><span class="pre">optional_idm</span></code>）</em></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_plus.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code></span></a></p></td>
+<td class="text-right"><p>10,030 (0 crash)</p></td>
+<td><p><strong>SR 85.60%</strong></p></td>
+<td><p><strong>SR 70.65%</strong></p></td>
+<td><p>— <em>（论文均未含；已修后缀泄露 bug）</em></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_pro.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code></span></a></p></td>
+<td class="text-right"><p>8,000 (0 crash)</p></td>
+<td><p><strong>SR 59.05%</strong> <em>（16-suite）</em></p></td>
+<td><p><strong>SR 44.62%</strong> <em>（16-suite）</em></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">53%</span></code> <em>（5 轴总分）</em></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_pro2.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></span></a></p></td>
+<td class="text-right"><p>1,688 (0 crash)</p></td>
+<td><p><strong>B 97.5 / S 71.8 / D 68.9</strong></p></td>
+<td><p><strong>B 100.0 / S 58.5 / D 61.5</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">93.3</span> <span class="pre">/</span> <span class="pre">66.7</span> <span class="pre">/</span> <span class="pre">73.8</span></code>；FastWAM <code class="docutils literal notranslate"><span class="pre">97.8</span> <span class="pre">/</span> <span class="pre">55.9</span> <span class="pre">/</span> <span class="pre">70.1</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_max.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_max</span></code></span></a></p></td>
+<td class="text-right"><p>8,000 对 (0 crash)</p></td>
+<td><p><strong>81.34 → 66.84（Δ −14.50）</strong></p></td>
+<td><p><strong>62.05 → 36.25（Δ −25.80）</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">79.7→65.7</span> <span class="pre">(−13.9)</span></code>；FastWAM <code class="docutils literal notranslate"><span class="pre">42.0→24.0</span> <span class="pre">(−18.0,</span> <span class="pre">Q=16)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>6</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_safe.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></span></a></p></td>
+<td class="text-right"><p>1,600 (0 crash)</p></td>
+<td><p><strong>TSR 59.75 / CAR 15.44 / SS 14.06</strong></p></td>
+<td><p><strong>TSR 28.88 / CAR 6.75 / SS 4.88</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">TSR</span> <span class="pre">57.8</span> <span class="pre">/</span> <span class="pre">CAR</span> <span class="pre">17.1</span> <span class="pre">/</span> <span class="pre">ETS</span> <span class="pre">260.8</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>7</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_tl.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_tl</span></code></span></a></p></td>
+<td class="text-right"><p>1,000 (0 crash)</p></td>
+<td><p><strong>SR 37.50%</strong></p></td>
+<td><p><strong>SR 15.60%</strong></p></td>
+<td><p>— <em>（论文未含；π₀ 9%，UniVLA 21%）</em></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_para.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_para</span></code></span></a></p></td>
+<td class="text-right"><p>4,092 (0 crash)</p></td>
+<td><p><strong>PRIDE 62.55 / SR 69.06%</strong></p></td>
+<td><p><strong>PRIDE 44.99 / SR 54.86%</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">PRIDE</span> <span class="pre">65.4</span> <span class="pre">/</span> <span class="pre">SR</span> <span class="pre">71.4%</span></code> <em>（已修 <code class="docutils literal notranslate"><span class="pre">eval0</span></code> bug）</em></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>9</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_cf.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></span></a></p></td>
+<td class="text-right"><p>2,500 + 750 (0 crash)</p></td>
+<td><p><strong>G 30.65/66.86 | S 13.93/62.45</strong></p></td>
+<td><p><strong>G 27.42/64.37 | S 8.00/47.35</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">G</span> <span class="pre">30.8/65.6</span> <span class="pre">|</span> <span class="pre">S</span> <span class="pre">13.2/60.9</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>10</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_dyn.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></span></a></p></td>
+<td class="text-right"><p>1,800 (0 crash)</p></td>
+<td><p><strong>SR 59.89%</strong> <em>（60 ms, K=5）</em></p></td>
+<td><p><strong>SR 33.50%</strong> <em>（63 ms, K=10）</em></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">57.8%</span></code> <em>（60 ms, K=4）</em>；FastWAM <code class="docutils literal notranslate"><span class="pre">32.1%</span></code> <em>（63 ms, K=8）</em></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>11</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_rec.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></span></a></p></td>
+<td class="text-right"><p>45,346 valid（+2,684 BDDL）</p></td>
+<td><p><strong>4-suite 59.50%</strong> <em>（宏均 61.25%）</em><br><strong>5-suite 43.56%</strong> <em>（宏均 53.49%）</em></p></td>
+<td><p><strong>4-suite 48.92%</strong> <em>（宏均 45.83%）</em><br><strong>5-suite 34.13%</strong> <em>（宏均 39.59%）</em></p></td>
+<td><p>— <em>（两权重均未训 <code class="docutils literal notranslate"><span class="pre">libero_90</span></code>）</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id2">
+<h2>二、逐 Benchmark 细分指标（π₀.₅ vs FastWAM）<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="libero-plus-10-030-ep">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>（10,030 ep）<a class="headerlink" href="#libero-plus-10-030-ep" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型</p></th>
+<th class="head text-right"><p>总 SR</p></th>
+<th class="head"><p>Spatial / Object / Goal / L10</p></th>
+<th class="head"><p>Light / Bg / Sensor / Lang / Layout / Robot / Cam</p></th>
+<th class="head"><p>L1 → L5</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅</strong></p></td>
+<td class="text-right"><p><strong>85.60%</strong></p></td>
+<td><p>92.5 / 90.8 / 81.1 / 78.5</p></td>
+<td><p>96.6 / 95.5 / 87.7 / 85.9 / 85.1 / 78.7 / 76.1</p></td>
+<td><p>95.4 / 94.6 / 90.4 / 85.3 / 63.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FastWAM</strong></p></td>
+<td class="text-right"><p><strong>70.65%</strong></p></td>
+<td><p>74.7 / 76.8 / 71.6 / 59.8</p></td>
+<td><p>91.3 / 68.0 / 70.6 / 70.6 / 77.4 / 75.3 / <strong>46.8</strong></p></td>
+<td><p>87.7 / 82.1 / 75.7 / 66.0 / 43.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-pro-8-000-ep-16-suite">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>（8,000 ep，16-suite 宏平均）<a class="headerlink" href="#libero-pro-8-000-ep-16-suite" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>基础套件</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">_lan</span></code>（π₀.₅ / FWAM）</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">_object</span></code>（π₀.₅ / FWAM）</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">_swap</span></code>（π₀.₅ / FWAM）</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">_task</span></code>（π₀.₅ / FWAM）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code></p></td>
+<td class="text-right"><p>98.0 / 60.0</p></td>
+<td class="text-right"><p>98.2 / 96.4</p></td>
+<td class="text-right"><p>49.0 / 0.6</p></td>
+<td class="text-right"><p>53.8 / 35.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_object</span></code></p></td>
+<td class="text-right"><p>99.4 / 100.0</p></td>
+<td class="text-right"><p>92.8 / 94.0</p></td>
+<td class="text-right"><p>16.4 / 0.0</p></td>
+<td class="text-right"><p>10.8 / 9.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_goal</span></code></p></td>
+<td class="text-right"><p>97.2 / 93.2</p></td>
+<td class="text-right"><p>89.0 / 73.0</p></td>
+<td class="text-right"><p>34.4 / 1.8</p></td>
+<td class="text-right"><p>20.8 / 9.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_10</span></code></p></td>
+<td class="text-right"><p>92.0 / 78.8</p></td>
+<td class="text-right"><p>64.2 / 53.4</p></td>
+<td class="text-right"><p>10.2 / 0.0</p></td>
+<td class="text-right"><p>18.6 / 9.2</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>4 套件均值</strong></p></td>
+<td class="text-right"><p><strong>96.65 / 83.00</strong></p></td>
+<td class="text-right"><p><strong>86.05 / 79.20</strong></p></td>
+<td class="text-right"><p><strong>27.50 / 0.60</strong></p></td>
+<td class="text-right"><p><strong>26.00 / 15.70</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-pro2-1-688-ep-339-ep-test">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>（1,688 ep 全量 / 339 ep test）<a class="headerlink" href="#libero-pro2-1-688-ep-339-ep-test" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型与评测范围</p></th>
+<th class="head text-right"><p>Base</p></th>
+<th class="head text-right"><p>Static (S01–S22)</p></th>
+<th class="head"><p>Static Cond / Env / Obs / Exec / Rob / Lang</p></th>
+<th class="head text-right"><p>Runtime (D01–D20)</p></th>
+<th class="head"><p>Runtime Cond / Env / Obs / Exec / Rob / Lang</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅</strong>（<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">all</span></code>）</p></td>
+<td class="text-right"><p>97.50%</p></td>
+<td class="text-right"><p><strong>71.84%</strong> <em>（6 轴均 65.89%）</em></p></td>
+<td><p>66.0 / 91.4 / 39.2 / 5.0 / 93.8 / 100.0</p></td>
+<td class="text-right"><p><strong>68.92%</strong> <em>（6 轴均 74.29%）</em></p></td>
+<td><p>56.7 / 53.3 / 64.8 / 90.8 / 82.6 / 97.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀.₅</strong>（<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span></code>）</p></td>
+<td class="text-right"><p>100.00%</p></td>
+<td class="text-right"><p><strong>69.77%</strong></p></td>
+<td><p>68.3 / 85.7 / 37.5 / 0.0 / 87.5 / 100.0</p></td>
+<td class="text-right"><p><strong>71.70%</strong></p></td>
+<td><p>61.7 / 54.2 / 71.9 / 95.8 / 79.2 / 87.5</p></td>
+</tr>
+<tr class="row-even"><td><p><em>论文官方 π₀.₅（Table 1 &amp; 2）</em></p></td>
+<td class="text-right"><p><em>93.3%</em></p></td>
+<td class="text-right"><p><em>66.7%</em></p></td>
+<td><p><em>60.7 / 83.9 / 43.3 / 0.8 / 85.0 / 93.3</em></p></td>
+<td class="text-right"><p><em>73.8%</em></p></td>
+<td><p><em>60.5 / 58.1 / 86.6 / 88.9 / 77.5 / 94.2</em></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FastWAM</strong>（<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">all</span></code>）</p></td>
+<td class="text-right"><p><strong>100.00%</strong></p></td>
+<td class="text-right"><p><strong>58.52%</strong> <em>（6 轴均 53.56%）</em></p></td>
+<td><p>45.9 / 89.6 / <strong>5.8</strong> / 2.5 / 90.0 / 87.5</p></td>
+<td class="text-right"><p><strong>61.53%</strong> <em>（6 轴均 67.34%）</em></p></td>
+<td><p>45.9 / 49.2 / 63.5 / 81.7 / 71.3 / 92.5</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>FastWAM</strong>（<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span></code>）</p></td>
+<td class="text-right"><p><strong>100.00%</strong></p></td>
+<td class="text-right"><p><strong>58.14%</strong></p></td>
+<td><p>48.3 / 87.5 / <strong>4.2</strong> / 0.0 / 87.5 / 87.5</p></td>
+<td class="text-right"><p><strong>67.30%</strong></p></td>
+<td><p>53.2 / 58.3 / 78.1 / 75.0 / 75.0 / 87.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>论文官方 FastWAM（Table 1 &amp; 2）</em></p></td>
+<td class="text-right"><p><em>97.8%</em></p></td>
+<td class="text-right"><p><em>55.9%</em></p></td>
+<td><p><em>43.8 / 84.7 / 5.2 / 2.8 / 87.5 / 90.3</em></p></td>
+<td class="text-right"><p><em>70.1%</em></p></td>
+<td><p><em>43.6 / 67.1 / 90.7 / 89.9 / 71.4 / 93.2</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-max-8-000-5-600-plus-2-400-pro">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_max</span></code>（8,000 配对：5,600 Plus + 2,400 Pro）<a class="headerlink" href="#libero-max-8-000-5-600-plus-2-400-pro" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>π₀.₅</strong>：Base <strong>81.34%</strong> → Dynamic <strong>66.84%</strong>，<strong>配对 Δ = −14.50 pp</strong>（95% CI <code class="docutils literal notranslate"><span class="pre">[−15.45,</span> <span class="pre">−13.57]</span></code>，事件退化率 <strong>21.82%</strong>；Plus <code class="docutils literal notranslate"><span class="pre">88.27→71.70</span></code>，Pro <code class="docutils literal notranslate"><span class="pre">65.17→55.50</span></code>）。分家族：Geometry <code class="docutils literal notranslate"><span class="pre">−25.30</span></code> · Observation <code class="docutils literal notranslate"><span class="pre">−21.40</span></code> · Path <code class="docutils literal notranslate"><span class="pre">−6.00</span></code> · Appearance <code class="docutils literal notranslate"><span class="pre">−5.53</span></code>（最重事件：<code class="docutils literal notranslate"><span class="pre">target_relocation</span> <span class="pre">−36.00</span> <span class="pre">pp</span></code>、<code class="docutils literal notranslate"><span class="pre">camera_shift</span> <span class="pre">−23.60</span> <span class="pre">pp</span></code>、<code class="docutils literal notranslate"><span class="pre">sensor_noise_onset</span> <span class="pre">−19.20</span> <span class="pre">pp</span></code>）。</p></li>
+<li><p><strong>FastWAM</strong>：Base <strong>62.05%</strong> → Dynamic <strong>36.25%</strong>，<strong>配对 Δ = −25.80 pp</strong>（95% CI <code class="docutils literal notranslate"><span class="pre">[−26.90,</span> <span class="pre">−24.70]</span></code>，事件退化率 <strong>46.33%</strong>；Plus <code class="docutils literal notranslate"><span class="pre">69.86→40.61</span></code>，Pro <code class="docutils literal notranslate"><span class="pre">43.83→26.08</span></code>）。分家族：<strong>Observation <code class="docutils literal notranslate"><span class="pre">−52.00</span></code></strong> · Geometry <code class="docutils literal notranslate"><span class="pre">−37.85</span></code> · Path <code class="docutils literal notranslate"><span class="pre">−8.20</span></code> · Appearance <code class="docutils literal notranslate"><span class="pre">−6.17</span></code>（最重事件：<strong><code class="docutils literal notranslate"><span class="pre">sensor_noise_onset</span></code> <code class="docutils literal notranslate"><span class="pre">67.0→0.9%</span></code>（<code class="docutils literal notranslate"><span class="pre">−66.10</span> <span class="pre">pp</span></code>）</strong>、<code class="docutils literal notranslate"><span class="pre">target_relocation</span> <span class="pre">−42.00</span> <span class="pre">pp</span></code>、<code class="docutils literal notranslate"><span class="pre">camera_shift</span> <span class="pre">−37.90</span> <span class="pre">pp</span></code>、<code class="docutils literal notranslate"><span class="pre">receptacle_relocation</span> <span class="pre">−33.70</span> <span class="pre">pp</span></code>；<code class="docutils literal notranslate"><span class="pre">LIBERO-PRO/visual_noise_glare</span></code> <code class="docutils literal notranslate"><span class="pre">0.00%</span></code>）。</p></li>
+</ul>
+</section>
+<section id="libero-safe-1-600-ep-libero-tl-1-000-ep-libero-para-4-092-ep">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>（1,600 ep）、<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>（1,000 ep）与 <code class="docutils literal notranslate"><span class="pre">libero_para</span></code>（4,092 ep）<a class="headerlink" href="#libero-safe-1-600-ep-libero-tl-1-000-ep-libero-para-4-092-ep" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></strong>：</p>
+<ul>
+<li><p><strong>π₀.₅</strong>：<strong>TSR 59.75% / CAR 15.44% / SS 14.06% / ETS 258.4</strong>（Level I <code class="docutils literal notranslate"><span class="pre">56.38%</span></code>、Level II <code class="docutils literal notranslate"><span class="pre">63.12%</span></code>；Goal <code class="docutils literal notranslate"><span class="pre">65.5</span></code> · Spatial <code class="docutils literal notranslate"><span class="pre">62.0</span></code> · Object <code class="docutils literal notranslate"><span class="pre">56.3</span></code> · Long <code class="docutils literal notranslate"><span class="pre">55.3</span></code>）。</p></li>
+<li><p><strong>FastWAM</strong>：<strong>TSR 28.88% / CAR 6.75% / SS 4.88% / ETS 314.0</strong>（Level I <code class="docutils literal notranslate"><span class="pre">22.38%</span></code>、Level II <code class="docutils literal notranslate"><span class="pre">35.38%</span></code>；Spatial <code class="docutils literal notranslate"><span class="pre">49.5</span></code> · Goal <code class="docutils literal notranslate"><span class="pre">30.0</span></code> · Object <code class="docutils literal notranslate"><span class="pre">25.3</span></code> · Long <code class="docutils literal notranslate"><span class="pre">10.8</span></code>）。</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_tl</span></code></strong>（50 trials × 20 任务）：<strong>π₀.₅</strong> <strong>37.50%</strong>（<code class="docutils literal notranslate"><span class="pre">goal_ood</span></code> <code class="docutils literal notranslate"><span class="pre">41.0%</span></code>、<code class="docutils literal notranslate"><span class="pre">spatial_ood</span></code> <code class="docutils literal notranslate"><span class="pre">34.0%</span></code>）；<strong>FastWAM</strong> <strong>15.60%</strong>（<code class="docutils literal notranslate"><span class="pre">goal_ood</span></code> <code class="docutils literal notranslate"><span class="pre">20.6%</span></code>、<code class="docutils literal notranslate"><span class="pre">spatial_ood</span></code> <code class="docutils literal notranslate"><span class="pre">10.6%</span></code>）。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_para</span></code></strong>（<code class="docutils literal notranslate"><span class="pre">4,092/4,092</span></code> 精确匹配）：<strong>π₀.₅</strong> <strong>SR 69.06% / PRIDE(<code class="docutils literal notranslate"><span class="pre">α=0.5</span></code>) 62.55</strong>（<code class="docutils literal notranslate"><span class="pre">act</span></code> <code class="docutils literal notranslate"><span class="pre">92.75</span></code> · <code class="docutils literal notranslate"><span class="pre">obj</span></code> <code class="docutils literal notranslate"><span class="pre">75.85</span></code> · <code class="docutils literal notranslate"><span class="pre">comp</span></code> <code class="docutils literal notranslate"><span class="pre">56.68</span></code>）；<strong>FastWAM</strong> <strong>SR 54.86% / PRIDE(<code class="docutils literal notranslate"><span class="pre">α=0.5</span></code>) 44.99</strong>（<code class="docutils literal notranslate"><span class="pre">act</span></code> <code class="docutils literal notranslate"><span class="pre">66.92</span></code> · <code class="docutils literal notranslate"><span class="pre">obj</span></code> <code class="docutils literal notranslate"><span class="pre">60.10</span></code> · <code class="docutils literal notranslate"><span class="pre">comp</span></code> <code class="docutils literal notranslate"><span class="pre">40.56</span></code>）。</p></li>
+</ul>
+</section>
+<section id="libero-cf-3-250-ep-2-500-750-focused">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>（3,250 ep：2,500 主套件 + 750 focused）<a class="headerlink" href="#libero-cf-3-250-ep-2-500-750-focused" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head text-right"><p>π₀.₅ Grounding F./B.</p></th>
+<th class="head text-right"><p>π₀.₅ Success F./B.</p></th>
+<th class="head text-right"><p>FastWAM Grounding F./B.</p></th>
+<th class="head text-right"><p>FastWAM Success F./B.</p></th>
+<th class="head text-right"><p>论文 π₀.₅ S F./B.</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_spatial</span></code>（<code class="docutils literal notranslate"><span class="pre">750</span></code>）</p></td>
+<td class="text-right"><p>33.87 / 67.33</p></td>
+<td class="text-right"><p>21.20 / 65.07</p></td>
+<td class="text-right"><p><strong>56.27 / 50.13</strong></p></td>
+<td class="text-right"><p><strong>25.60 / 29.87</strong></p></td>
+<td class="text-right"><p>24.4 / 56.9</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_object</span></code>（<code class="docutils literal notranslate"><span class="pre">500</span></code>）</p></td>
+<td class="text-right"><p>10.80 / 70.60</p></td>
+<td class="text-right"><p>5.20 / 67.80</p></td>
+<td class="text-right"><p>2.80 / 76.00</p></td>
+<td class="text-right"><p>0.00 / 70.20</p></td>
+<td class="text-right"><p>5.8 / 66.8</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_long</span></code>（<code class="docutils literal notranslate"><span class="pre">500</span></code>）</p></td>
+<td class="text-right"><p>53.40 / 57.11</p></td>
+<td class="text-right"><p>18.80 / 47.33</p></td>
+<td class="text-right"><p>45.40 / 66.67</p></td>
+<td class="text-right"><p>5.20 / 46.00</p></td>
+<td class="text-right"><p>15.8 / 50.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_ood</span></code>（<code class="docutils literal notranslate"><span class="pre">750</span></code>）</p></td>
+<td class="text-right"><p>24.53 / 72.40</p></td>
+<td class="text-right"><p>10.53 / 69.60</p></td>
+<td class="text-right"><p>5.20 / 64.67</p></td>
+<td class="text-right"><p>1.20 / 43.33</p></td>
+<td class="text-right"><p>6.9 / 69.6</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>4 套件宏平均</strong></p></td>
+<td class="text-right"><p><strong>30.65 / 66.86</strong></p></td>
+<td class="text-right"><p><strong>13.93 / 62.45</strong></p></td>
+<td class="text-right"><p><strong>27.42 / 64.37</strong></p></td>
+<td class="text-right"><p><strong>8.00 / 47.35</strong></p></td>
+<td class="text-right"><p><strong>13.2 / 60.9</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_spatial_focused</span></code>（<code class="docutils literal notranslate"><span class="pre">750</span></code>）</p></td>
+<td class="text-right"><p>66.27 / 0.00</p></td>
+<td class="text-right"><p><strong>50.53 / 0.00</strong></p></td>
+<td class="text-right"><p>84.53 / 0.00</p></td>
+<td class="text-right"><p><strong>44.13 / 0.00</strong></p></td>
+<td class="text-right"><p>54.4 / —</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-dyn-1-800-ep-3">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>（1,800 ep，3 速异步）<a class="headerlink" href="#libero-dyn-1-800-ep-3" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型（协议）</p></th>
+<th class="head text-right"><p>总 SR</p></th>
+<th class="head"><p>0.03 / 0.06 / 0.09 m/s</p></th>
+<th class="head"><p>L1 / L2 / L3</p></th>
+<th class="head"><p>Goal / Spatial / Object / L10</p></th>
+<th class="head"><p>论文 Table 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅</strong>（<code class="docutils literal notranslate"><span class="pre">async</span> <span class="pre">60</span> <span class="pre">ms,</span> <span class="pre">K=5</span></code>）</p></td>
+<td class="text-right"><p><strong>59.89%</strong></p></td>
+<td><p>66.33 / 59.83 / 53.50%</p></td>
+<td><p>64.7 / 55.5 / 59.5%</p></td>
+<td><p>77.6 / 66.9 / 66.9 / 28.2%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">57.8%</span></code>（<code class="docutils literal notranslate"><span class="pre">64.8/57.5/51.2</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FastWAM</strong>（<code class="docutils literal notranslate"><span class="pre">async</span> <span class="pre">63</span> <span class="pre">ms,</span> <span class="pre">K=10</span></code>）</p></td>
+<td class="text-right"><p><strong>33.50%</strong></p></td>
+<td><p>35.83 / 32.33 / 32.33%</p></td>
+<td><p>35.5 / 32.8 / 32.2%</p></td>
+<td><p>44.2 / 34.0 / 44.0 / 11.8%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32.1%</span></code>（<code class="docutils literal notranslate"><span class="pre">34.2/32.5/29.5</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-rec-48-030-ep-45-346-2-684-bddl">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>（计划 48,030 ep：45,346 有效 + 2,684 上游 BDDL 摆放失败）<a class="headerlink" href="#libero-rec-48-030-ep-45-346-2-684-bddl" title="Link to this heading">#</a></h3>
+<blockquote>
+<div><p><strong>重要口径注明（<code class="docutils literal notranslate"><span class="pre">libero_90</span></code> 属未见任务）</strong>：<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code> 与 <code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code>
+均仅在 4 个标准 LIBERO 套件（40 任务）上微调，<strong>从未见过 <code class="docutils literal notranslate"><span class="pre">libero_90</span></code> 的 90 个任务</strong>
+（占有效集 43.1%）。下表将 <strong>4 个训练内套件</strong>与未见套件 <code class="docutils literal notranslate"><span class="pre">libero_90</span></code> 分列呈现。</p>
+</div></blockquote>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>范围 / 套件</p></th>
+<th class="head text-right"><p>有效回合（crash）</p></th>
+<th class="head"><p><strong>π₀.₅</strong> 恢复率（L1/L2/L3/L4）</p></th>
+<th class="head"><p><strong>FastWAM</strong> 恢复率（L1/L2/L3/L4）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>4 个训练内套件（不含 <code class="docutils literal notranslate"><span class="pre">libero_90</span></code>）</strong></p></td>
+<td class="text-right"><p><strong>25,814</strong> (1,146)</p></td>
+<td><p><strong>59.50%</strong> <em>（宏均 61.25%；71.0/65.5/44.1/42.0）</em></p></td>
+<td><p><strong>48.92%</strong> <em>（宏均 45.83%；61.8/55.4/29.8/33.9）</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>— <code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code> / <code class="docutils literal notranslate"><span class="pre">libero_object</span></code></p></td>
+<td class="text-right"><p>1,920 (770) / 11,390 (0)</p></td>
+<td><p>75.73% / 66.23%</p></td>
+<td><p>41.77% / 58.69%</p></td>
+</tr>
+<tr class="row-even"><td><p>— <code class="docutils literal notranslate"><span class="pre">libero_goal</span></code> / <code class="docutils literal notranslate"><span class="pre">libero_10</span></code></p></td>
+<td class="text-right"><p>5,620 (0) / 6,884 (376)</p></td>
+<td><p>57.83% / 45.19%</p></td>
+<td><p>44.68% / 38.19%</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>仅未见套件 <code class="docutils literal notranslate"><span class="pre">libero_90</span></code></strong></p></td>
+<td class="text-right"><p>19,532 (1,538)</p></td>
+<td><p><strong>22.49%</strong></p></td>
+<td><p><strong>14.60%</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>全部 5 套件合并</strong></p></td>
+<td class="text-right"><p>45,346 (2,684)</p></td>
+<td><p><strong>43.56%</strong> <em>（宏均 53.49%；自然 44.8 / 注入 33.0）</em></p></td>
+<td><p><strong>34.13%</strong> <em>（宏均 39.59%；自然 35.0 / 注入 26.5）</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="id3">
+<h2>三、与论文基线的差异说明<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>在有官方 π₀.₅ 基线行的 8 个 benchmark 中，6 个（<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>、<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>、
+<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>、<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>、<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>、<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>）与论文数字高度吻合（偏差在
+±0.3–2.8 pp 内），其余明显差异均已定位到确凿的上游 Bug 或口径根因：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>（<code class="docutils literal notranslate"><span class="pre">_task</span></code> 高 +25.3 pp；<code class="docutils literal notranslate"><span class="pre">libero_10_object</span></code> 低 −27.8 pp；<code class="docutils literal notranslate"><span class="pre">spatial_swap</span></code> 高 +29.0 pp）</strong>：
+（1）LIBERO-One 修复了上游 issue <strong>#14 / #27</strong>，对 <code class="docutils literal notranslate"><span class="pre">*_task</span></code> 与 <code class="docutils literal notranslate"><span class="pre">*_lan</span></code> 真正读取 BDDL
+<code class="docutils literal notranslate"><span class="pre">(:language</span> <span class="pre">...)</span></code> 而非未扰动文件名；修后 <code class="docutils literal notranslate"><span class="pre">spatial</span></code> 四轴（<code class="docutils literal notranslate"><span class="pre">98.2</span> <span class="pre">/</span> <span class="pre">49.0</span> <span class="pre">/</span> <span class="pre">98.0</span> <span class="pre">/</span> <span class="pre">53.8%</span></code>）
+与上游 issue <strong>#15</strong> 第三方用同一 <code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code> 复现的成绩（<code class="docutils literal notranslate"><span class="pre">99</span> <span class="pre">/</span> <span class="pre">53</span> <span class="pre">/</span> <span class="pre">97</span> <span class="pre">/</span> <span class="pre">55%</span></code>）高度吻合。
+（2）<code class="docutils literal notranslate"><span class="pre">libero_10_object</span></code> 中 <code class="docutils literal notranslate"><span class="pre">LIVING_ROOM_SCENE1</span></code> 与 <code class="docutils literal notranslate"><span class="pre">SCENE2</span></code> 两题均为 <code class="docutils literal notranslate"><span class="pre">0/50</span></code>，核验公开
+HF BDDL 确认它们被上游无种子 <code class="docutils literal notranslate"><span class="pre">random.choice</span></code> 抽中了 <code class="docutils literal notranslate"><span class="pre">bigger_alphabet_soup</span></code>（宽度 <code class="docutils literal notranslate"><span class="pre">0.0993</span> <span class="pre">m</span></code>
+超过 Panda 夹爪最大开度 <code class="docutils literal notranslate"><span class="pre">0.0800</span> <span class="pre">m</span></code>，物理上无法抓起），直接拉低 20 pp。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>（Base/Static 偏高；Runtime <code class="docutils literal notranslate"><span class="pre">Observation</span></code> 64.8% vs 论文 86.6%）</strong>：
+上游 <code class="docutils literal notranslate"><span class="pre">libero_remote/runner/pi0.py</span></code> 评测的是 LeRobot 转换权重（论文里 π₀.₅ Base 仅 <code class="docutils literal notranslate"><span class="pre">93.3%</span></code>、
+π₀ 仅 <code class="docutils literal notranslate"><span class="pre">63.8%</span></code>），而我们评测原生 openpi <code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code> + 高频重规划（<code class="docutils literal notranslate"><span class="pre">exec_steps</span> <span class="pre">=</span> <span class="pre">5</span></code>，Base <code class="docutils literal notranslate"><span class="pre">97.5%</span></code>）。
+在 24–36 步的 <code class="docutils literal notranslate"><span class="pre">D10/D11/D12</span></code> 冻结/延迟窗口内，每 5 步重规划会连续 5–7 次读到冻结/滞后帧并叠加过冲，
+而长块开环策略反而能跨过部分窗口。切至论文同款 8 个 held-out 任务（<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span></code>）后，
+Static / Runtime 总分收敛至 <code class="docutils literal notranslate"><span class="pre">69.77%</span> <span class="pre">/</span> <span class="pre">71.70%</span></code>（与论文 <code class="docutils literal notranslate"><span class="pre">66.7%</span> <span class="pre">/</span> <span class="pre">73.8%</span></code> 仅差 +3.1 / −2.1 pp）。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_para</span></code>（PRIDE 62.55 vs 65.4）、<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>（π₀.₅ 59.89% vs 57.8%；FastWAM 33.50% vs 32.1%）与 <code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></strong>：
+<code class="docutils literal notranslate"><span class="pre">libero_para</span></code> 修复了上游约 90% 任务误加载 <code class="docutils literal notranslate"><span class="pre">eval0.pruned_init</span></code> 的初态 bug（且为单 seed 对论文 5 seeds）；
+<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> 使用默认 <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">5</span></code> / <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">10</span></code>（论文 Table 2 为 <code class="docutils literal notranslate"><span class="pre">K*</span> <span class="pre">=</span> <span class="pre">4</span></code> / <code class="docutils literal notranslate"><span class="pre">K*</span> <span class="pre">=</span> <span class="pre">8</span></code>，两模型均与论文误差仅 +1.4–2.1 pp）；
+<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code> 4 套件全面对齐，唯 <code class="docutils literal notranslate"><span class="pre">cf_spatial</span></code> Biased 略高 +8.2 pp（上游未公布多 Biased 聚合规则）。</p></li>
+<li><p><strong>FastWAM 论文对照与双模型核心观察（<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</strong>：
+实测完整复现了 LIBERO-Pro2.0 论文的“名义排名反转”——FastWAM 在 Base 上领先（<code class="docutils literal notranslate"><span class="pre">100.0%</span></code> vs π₀.₅ <code class="docutils literal notranslate"><span class="pre">97.5%</span></code>），
+但在 Static（<code class="docutils literal notranslate"><span class="pre">58.5%</span></code> vs <code class="docutils literal notranslate"><span class="pre">71.8%</span></code>）与 Runtime（<code class="docutils literal notranslate"><span class="pre">61.5%</span></code> / test <code class="docutils literal notranslate"><span class="pre">67.3%</span></code> vs <code class="docutils literal notranslate"><span class="pre">68.9%</span></code> / <code class="docutils literal notranslate"><span class="pre">71.7%</span></code>）均被反超，
+且 Static <code class="docutils literal notranslate"><span class="pre">Observation</span></code> 骤降至 <code class="docutils literal notranslate"><span class="pre">5.8%</span></code>（<code class="docutils literal notranslate"><span class="pre">test</span></code> <code class="docutils literal notranslate"><span class="pre">4.2%</span></code>，与论文 <code class="docutils literal notranslate"><span class="pre">5.2%</span></code> 几乎一致）。在 <code class="docutils literal notranslate"><span class="pre">libero_max</span></code> 上，
+因使用官方 <code class="docutils literal notranslate"><span class="pre">exec_steps</span> <span class="pre">=</span> <span class="pre">10</span></code>、<code class="docutils literal notranslate"><span class="pre">sigma_shift</span> <span class="pre">=</span> <span class="pre">5.0</span></code> 并修复 <code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> 后缀泄露，FastWAM 的
+Base / Dynamic（<code class="docutils literal notranslate"><span class="pre">62.05%</span> <span class="pre">/</span> <span class="pre">36.25%</span></code>）显著高于论文 <code class="docutils literal notranslate"><span class="pre">Q</span> <span class="pre">=</span> <span class="pre">16</span></code> 行（<code class="docutils literal notranslate"><span class="pre">42.0%</span> <span class="pre">/</span> <span class="pre">24.0%</span></code>），同时再次印证了
+FastWAM 对强视觉噪声（<code class="docutils literal notranslate"><span class="pre">sensor_noise_onset</span></code> <code class="docutils literal notranslate"><span class="pre">67.0</span> <span class="pre">→</span> <span class="pre">0.9%</span></code>、<code class="docutils literal notranslate"><span class="pre">visual_noise_glare</span></code> <code class="docutils literal notranslate"><span class="pre">0.0%</span></code>）与
+空间位置重排（<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code> <code class="docutils literal notranslate"><span class="pre">_swap</span></code> <code class="docutils literal notranslate"><span class="pre">0.6%</span></code>）的高度敏感。</p></li>
+</ul>
+</section>
+<section id="libero-orig">
+<h2>四、<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code> 多模型校准结果<a class="headerlink" href="#libero-orig" title="Link to this heading">#</a></h2>
+<p>在 LIBERO-One 统一协议下评测（<code class="docutils literal notranslate"><span class="pre">--flip</span> <span class="pre">rot180</span></code>、<code class="docutils literal notranslate"><span class="pre">settle</span> <span class="pre">=</span> <span class="pre">10</span></code> 步 <code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code>、
+<code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">220</span> <span class="pre">/</span> <span class="pre">280</span> <span class="pre">/</span> <span class="pre">300</span> <span class="pre">/</span> <span class="pre">520</span></code>，40 任务 × 50 trial = 2,000 ep）：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>checkpoint</p></th>
+<th class="head text-right"><p>replan（<code class="docutils literal notranslate"><span class="pre">exec_steps</span></code>）</p></th>
+<th class="head text-right"><p>Spatial</p></th>
+<th class="head text-right"><p>Object</p></th>
+<th class="head text-right"><p>Goal</p></th>
+<th class="head text-right"><p>LIBERO-10</p></th>
+<th class="head text-right"><p>平均</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅</strong>（<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>，LIBERO-One）</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>99.20% (496/500)</p></td>
+<td class="text-right"><p>99.40% (497/500)</p></td>
+<td class="text-right"><p>97.00% (485/500)</p></td>
+<td class="text-right"><p>93.00% (465/500)</p></td>
+<td class="text-right"><p><strong>97.15%</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>π₀.₅（<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>，openpi README 官方）</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>98.8%</p></td>
+<td class="text-right"><p>98.2%</p></td>
+<td class="text-right"><p>98.0%</p></td>
+<td class="text-right"><p>92.4%</p></td>
+<td class="text-right"><p><strong>96.85%</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>FastWAM</strong>（<code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code>，LIBERO-One）</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>96.60% (483/500)</p></td>
+<td class="text-right"><p>99.00% (495/500)</p></td>
+<td class="text-right"><p>96.60% (483/500)</p></td>
+<td class="text-right"><p>93.00% (465/500)</p></td>
+<td class="text-right"><p><strong>96.30%</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀</strong>（<code class="docutils literal notranslate"><span class="pre">pi0_libero</span></code>，LIBERO-One）</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>97.80% (489/500)</p></td>
+<td class="text-right"><p>97.60% (488/500)</p></td>
+<td class="text-right"><p>92.20% (461/500)</p></td>
+<td class="text-right"><p>79.80% (399/500)</p></td>
+<td class="text-right"><p><strong>91.85%</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>对照说明：</p>
+<ul class="simple">
+<li><p><strong>π₀.₅（<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>）</strong>：总均值与 openpi <code class="docutils literal notranslate"><span class="pre">examples/libero/README.md</span></code> 官方值
+高度一致（<code class="docutils literal notranslate"><span class="pre">97.15%</span></code> vs <code class="docutils literal notranslate"><span class="pre">96.85%</span></code>，+0.30 pp，2,000 回合零崩溃），4 个 suite 逐格偏差均在
+±1.2 pp 以内（处于 500-episode 正常采样方差范围）。</p></li>
+<li><p><strong>FastWAM</strong>：FastWAM README 公布的 <code class="docutils literal notranslate"><span class="pre">98.55%</span></code>（IDM 模式）/ <code class="docutils literal notranslate"><span class="pre">97.75%</span></code>（首帧模式）
+对应的是另一个权重 <code class="docutils literal notranslate"><span class="pre">optional_idm</span></code>，且其官方脚本采用更长的步数上限
+（<code class="docutils literal notranslate"><span class="pre">400/400/400/700</span></code>，<code class="docutils literal notranslate"><span class="pre">num_steps_wait=30</span></code>）；上表结果对应公开权重
+<code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code> 在统一规范表下的表现。</p></li>
+<li><p><strong>π₀（<code class="docutils literal notranslate"><span class="pre">pi0_libero</span></code>）</strong>：openpi README 未单列 <code class="docutils literal notranslate"><span class="pre">pi0_libero</span></code> 表格；我们的 <code class="docutils literal notranslate"><span class="pre">91.85%</span></code>
+正好落在两份同权重第三方复现之间（VLA-CF Table 1：<code class="docutils literal notranslate"><span class="pre">94.2%</span></code>；LIBERO-PRO README：
+<code class="docutils literal notranslate"><span class="pre">90.5%</span></code>）。</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="benchmarks/libero_rec.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">LIBERO-RECOVER（<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>）</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-0-5-vs-fastwam">一、全套 11 个 Benchmark 对比汇总（π₀.₅ vs FastWAM）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">二、逐 Benchmark 细分指标（π₀.₅ vs FastWAM）</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-plus-10-030-ep"><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>（10,030 ep）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-pro-8-000-ep-16-suite"><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>（8,000 ep，16-suite 宏平均）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-pro2-1-688-ep-339-ep-test"><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>（1,688 ep 全量 / 339 ep test）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-max-8-000-5-600-plus-2-400-pro"><code class="docutils literal notranslate"><span class="pre">libero_max</span></code>（8,000 配对：5,600 Plus + 2,400 Pro）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-safe-1-600-ep-libero-tl-1-000-ep-libero-para-4-092-ep"><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>（1,600 ep）、<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>（1,000 ep）与 <code class="docutils literal notranslate"><span class="pre">libero_para</span></code>（4,092 ep）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-cf-3-250-ep-2-500-750-focused"><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>（3,250 ep：2,500 主套件 + 750 focused）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-dyn-1-800-ep-3"><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>（1,800 ep，3 速异步）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-rec-48-030-ep-45-346-2-684-bddl"><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>（计划 48,030 ep：45,346 有效 + 2,684 上游 BDDL 摆放失败）</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">三、与论文基线的差异说明</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-orig">四、<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code> 多模型校准结果</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

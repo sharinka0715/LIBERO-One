@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>LIBERO-Dynamic (libero_dyn) &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=91d07486"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'benchmarks/libero_dyn';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="../_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LIBERO-RECOVER (libero_rec)" href="libero_rec.html" />
+    <link rel="prev" title="VLA-CF / LIBERO-CF (libero_cf)" href="libero_cf.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="../index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>English</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         aria-current="true"
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../running.html">Install and run</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../variants.html">Integrated LIBERO variants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Cross-benchmark conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Benchmark Profiles</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="libero_orig.html">LIBERO (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_plus.html">LIBERO-Plus (<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro.html">LIBERO-PRO (<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro2.html">LIBERO-Pro2.0 (<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_max.html">LIBERO-MAX (<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_safe.html">SafeLIBERO (<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_tl.html">LIBERO-OOD (<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_para.html">LIBERO-Para (<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_cf.html">VLA-CF / LIBERO-CF (<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LIBERO-Dynamic (<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_rec.html">LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../results.html">Benchmark results</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="libero-dynamic-libero-dyn">
+<h1>LIBERO-Dynamic (<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)<a class="headerlink" href="#libero-dynamic-libero-dyn" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Alias</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Paper</strong></p></td>
+<td><p><em>LIBERO-Dynamic: Benchmarking Robotic Manipulation in Dynamic Environments</em> (<a class="reference external" href="https://arxiv.org/abs/2610.24579">arXiv:2610.24579</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Upstream repo</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">renshaojie233/LIBERO-Dynamic</span></code> (pinned <code class="docutils literal notranslate"><span class="pre">fd459616</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Focus</strong></p></td>
+<td><p><strong>Contact-driven continuously moving targets</strong> + <strong>calibrated inference latency</strong> + <strong>sync/async execution scheduling</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default scale</strong></p></td>
+<td><p>40 tasks × 3 motion families × 5 trajectories = <strong>600 configs</strong> (upstream native per-config speeds, e.g. <code class="docutils literal notranslate"><span class="pre">0.06</span></code>/<code class="docutils literal notranslate"><span class="pre">0.055</span></code>/<code class="docutils literal notranslate"><span class="pre">0.035</span></code>/<code class="docutils literal notranslate"><span class="pre">0.03</span> <span class="pre">m/s</span></code> or <code class="docutils literal notranslate"><span class="pre">0.18–0.21</span> <span class="pre">rad/s</span></code>); <code class="docutils literal notranslate"><span class="pre">--speeds</span> <span class="pre">0.03</span> <span class="pre">0.06</span> <span class="pre">0.09</span></code> expands linear configs to the full <strong>1,800 episodes</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Training data</strong></p></td>
+<td><p>Primary protocol is zero-shot; optional strict non-benchmark dynamic set (1,800 demos, HF <code class="docutils literal notranslate"><span class="pre">rsj2003/libero-dynamic-strict-nonbenchmark-1800</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Core metrics</strong></p></td>
+<td><p>SR (%) across speeds (<code class="docutils literal notranslate"><span class="pre">0.03</span> <span class="pre">/</span> <span class="pre">0.06</span> <span class="pre">/</span> <span class="pre">0.09</span> <span class="pre">m/s</span></code>) × motion families × execution modes, plus time/path/inference efficiency (<code class="docutils literal notranslate"><span class="pre">E_T</span> <span class="pre">/</span> <span class="pre">E_P</span> <span class="pre">/</span> <span class="pre">E_I</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<section id="what-it-tests">
+<h2>1. What It Tests<a class="headerlink" href="#what-it-tests" title="Link to this heading">#</a></h2>
+<p><strong>LIBERO-Dynamic</strong> removes two unrealistic assumptions shared by static benchmarks: that <strong>objects remain stationary</strong> and that <strong>policy inference takes zero time</strong>. All 40 vanilla LIBERO tasks are placed into a continuously moving physical world where hidden carriers move targets via genuine MuJoCo contact friction (or articulated/fixture motion) while calibrated model inference latency <code class="docutils literal notranslate"><span class="pre">τ</span></code> advances the world in real time.</p>
+</section>
+<hr class="docutils" />
+<section id="scale-motion-families-and-execution-protocols">
+<h2>2. Scale, Motion Families, and Execution Protocols<a class="headerlink" href="#scale-motion-families-and-execution-protocols" title="Link to this heading">#</a></h2>
+<section id="evaluation-grid-600-configs-3-speeds-1-800-episodes">
+<h3>Evaluation grid (600 configs × 3 speeds = 1,800 episodes)<a class="headerlink" href="#evaluation-grid-600-configs-3-speeds-1-800-episodes" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Base tasks</strong>: all <strong>40</strong> vanilla LIBERO tasks (<code class="docutils literal notranslate"><span class="pre">spatial</span> <span class="pre">/</span> <span class="pre">object</span> <span class="pre">/</span> <span class="pre">goal</span> <span class="pre">/</span> <span class="pre">10</span></code>).</p></li>
+<li><p><strong>3 motion families (not speed levels)</strong>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">l1</span></code>: <strong>Linear ping-pong</strong> (200 configs)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">l2</span></code>: <strong>Catmull-Rom spline</strong> (200 configs)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">l3</span></code>: <strong>Multi-waypoint zigzag</strong> (200 configs)</p></li>
+</ul>
+</li>
+<li><p><strong>Trajectories &amp; speeds</strong>: 5 human-reviewed trajectories (<code class="docutils literal notranslate"><span class="pre">traj00</span></code>–<code class="docutils literal notranslate"><span class="pre">traj04</span></code>) per <code class="docutils literal notranslate"><span class="pre">(task,</span> <span class="pre">family)</span></code> = <strong>600 configs</strong> × <strong>3 speeds</strong> (<code class="docutils literal notranslate"><span class="pre">0.03</span></code>, <code class="docutils literal notranslate"><span class="pre">0.06</span></code>, <code class="docutils literal notranslate"><span class="pre">0.09</span> <span class="pre">m/s</span></code>) = <strong>1,800 shared episodes</strong> (<code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">600</span></code>).</p></li>
+</ul>
+</section>
+<section id="three-official-execution-protocols-realtime-eval-runtime-py">
+<h3>Three official execution protocols (<code class="docutils literal notranslate"><span class="pre">realtime_eval/runtime.py</span></code>)<a class="headerlink" href="#three-official-execution-protocols-realtime-eval-runtime-py" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Protocol</p></th>
+<th class="head"><p>Physics &amp; robot behavior</p></th>
+<th class="head"><p>LIBERO-One CLI flags</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. Sync Zero-Latency</strong></p></td>
+<td><p>Inference latency <code class="docutils literal notranslate"><span class="pre">τ</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">ms</span></code>; instantaneous replanning upon queue exhaustion (idealized upper bound)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">sync</span> <span class="pre">--latency-ms</span> <span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Sync Calibrated Latency (Sync Hold)</strong></p></td>
+<td><p>Robot joints hold fixed while world &amp; moving carriers advance continuously for calibrated latency <code class="docutils literal notranslate"><span class="pre">τ</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">sync</span> <span class="pre">--latency-ms</span> <span class="pre">&lt;ms&gt;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. Async Action Queue</strong></p></td>
+<td><p>Overlaps inference with action execution; triggers prefetch at <code class="docutils literal notranslate"><span class="pre">ceil(K</span> <span class="pre">×</span> <span class="pre">threshold)</span></code>, blends overlapping actions (<code class="docutils literal notranslate"><span class="pre">0.3/0.7</span></code>), freezes robot on underflow</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">async</span> <span class="pre">--latency-ms</span> <span class="pre">&lt;ms&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>The paper additionally compares server-side delay-aware <code class="docutils literal notranslate"><span class="pre">RTC</span></code> and the latency-aware reference model <code class="docutils literal notranslate"><span class="pre">VLASH</span></code>.</p>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="training-data-and-protocol">
+<h2>3. Training Data and Protocol<a class="headerlink" href="#training-data-and-protocol" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Primary protocol (zero-shot)</strong>: all 6 cross-model baselines (<code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code>, <code class="docutils literal notranslate"><span class="pre">FastWAM-Joint</span></code>, <code class="docutils literal notranslate"><span class="pre">VLA-JEPA</span></code>, <code class="docutils literal notranslate"><span class="pre">FastWAM</span></code>, <code class="docutils literal notranslate"><span class="pre">π₀</span></code>, <code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code>) run <strong>static pretrained checkpoints without dynamic training</strong>.</p></li>
+<li><p><strong>Optional dynamic training set</strong>: 9,000 phase-diverse dynamic demos generated by target-compensated static replay and screened by 6 strict physical checks (Table 3); excluding the evaluation phase yields a compact <strong>1,800-episode / 284,502-frame</strong> strict non-benchmark training split on HF <a class="reference external" href="https://huggingface.co/datasets/rsj2003/libero-dynamic-strict-nonbenchmark-1800"><code class="docutils literal notranslate"><span class="pre">rsj2003/libero-dynamic-strict-nonbenchmark-1800</span></code></a> (plus fine-tuned checkpoints at <code class="docutils literal notranslate"><span class="pre">rsj2003/libero-dynamic-paper-models</span></code>).</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="what-changed-relative-to-vanilla-libero">
+<h2>4. What Changed Relative to Vanilla LIBERO<a class="headerlink" href="#what-changed-relative-to-vanilla-libero" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Contact-driven physical carriers (no teleporting)</strong>: keeps all 40 vanilla BDDLs and init states; injects per-target hidden physical carriers (<code class="docutils literal notranslate"><span class="pre">physical_conveyor_patch</span></code>) updated at <strong>500 Hz (0.002 s substeps)</strong> on <strong>570</strong> preview carrier items (<code class="docutils literal notranslate"><span class="pre">zigzag_waypoints</span></code>, <code class="docutils literal notranslate"><span class="pre">polynomial_spline</span></code>), and applies smooth fixture-body kinematic trajectories through the <code class="docutils literal notranslate"><span class="pre">env_wrapper</span></code> path on <strong>30</strong> <code class="docutils literal notranslate"><span class="pre">carrier='none'</span></code> items (15 translation scenes using <code class="docutils literal notranslate"><span class="pre">body_translation_zigzag_waypoints</span></code> / <code class="docutils literal notranslate"><span class="pre">body_translation_polynomial_spline</span></code>, and 15 angular yaw scenes using <code class="docutils literal notranslate"><span class="pre">body_yaw_pingpong</span></code> / <code class="docutils literal notranslate"><span class="pre">body_yaw_polynomial_spline</span></code> / <code class="docutils literal notranslate"><span class="pre">body_yaw_zigzag_waypoints</span></code> driven by <code class="docutils literal notranslate"><span class="pre">alpha_yaw_rad_per_s</span></code>).</p></li>
+<li><p><strong>Formal physics profile</strong>: matches <code class="docutils literal notranslate"><span class="pre">apply_reviewed_old_physics_profile</span></code>—the 570 preview carrier items run <code class="docutils literal notranslate"><span class="pre">SETTLE_STEPS</span> <span class="pre">=</span> <span class="pre">80</span></code>, <code class="docutils literal notranslate"><span class="pre">PLATFORM_SETTLE_STEPS</span> <span class="pre">=</span> <span class="pre">40</span></code>, <code class="docutils literal notranslate"><span class="pre">WARMUP_STEPS</span> <span class="pre">=</span> <span class="pre">10</span></code> (held platform, zero actions), and <code class="docutils literal notranslate"><span class="pre">PRE_POLICY_DYNAMIC_STEPS</span> <span class="pre">=</span> <span class="pre">40</span></code> (<strong>4.500 s</strong> MuJoCo elapsed time after reset), while the 30 <code class="docutils literal notranslate"><span class="pre">carrier='none'</span></code> wrapper items skip extra carrier phases and run warmup + 40 pre-policy steps (<strong>2.500 s</strong>), before up to <strong>600</strong> 20 Hz control steps.</p></li>
+<li><p><strong>Decoupled Realtime Runtime V2</strong>: decouples 500 Hz physics, 20 Hz control, and frozen calibrated latency <code class="docutils literal notranslate"><span class="pre">τ</span></code> (measured on idle RTX 5090), logging queue underflow rate, EEF acceleration, action smoothness, and efficiency metrics.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="capabilities-highlighted">
+<h2>5. Capabilities Highlighted<a class="headerlink" href="#capabilities-highlighted" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Closed-loop tracking &amp; motion anticipation</strong>: open-loop chunk execution misses targets that have moved away during rollout.</p></li>
+<li><p><strong>Latency–horizon (<code class="docutils literal notranslate"><span class="pre">τ</span></code> vs. <code class="docutils literal notranslate"><span class="pre">K*</span></code>) coupling</strong>: slower inference forces larger minimum underflow-free chunk sizes <code class="docutils literal notranslate"><span class="pre">K*</span></code>, compounding observation staleness.</p></li>
+<li><p><strong>Value of temporal history</strong>: single-frame models cannot infer object velocity; multi-frame + action-history conditioning enables predictive interception.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="paper-reported-results-and-key-conclusions">
+<h2>6. Paper-Reported Results and Key Conclusions<a class="headerlink" href="#paper-reported-results-and-key-conclusions" title="Link to this heading">#</a></h2>
+<section id="paper-tables-2-4-6-static-checkpoints-under-async-execution-1-800-ep-best-measured-k">
+<h3>Paper Tables 2 &amp; 4: 6 static checkpoints under async execution (1,800 ep, best measured <code class="docutils literal notranslate"><span class="pre">K*</span></code>)<a class="headerlink" href="#paper-tables-2-4-6-static-checkpoints-under-async-execution-1-800-ep-best-measured-k" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head text-right"><p>Calib. <code class="docutils literal notranslate"><span class="pre">τ</span></code> (ms)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">K*</span></code></p></th>
+<th class="head text-right"><p>Static SR (%)</p></th>
+<th class="head text-right"><p><strong>0.03 m/s</strong></p></th>
+<th class="head text-right"><p><strong>0.06 m/s</strong></p></th>
+<th class="head text-right"><p><strong>0.09 m/s</strong></p></th>
+<th class="head text-right"><p><strong>All SR (%)</strong></p></th>
+<th class="head text-right"><p>Retention (%)</p></th>
+<th class="head"><p>L1 / L2 / L3 (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅ (JAX)</strong></p></td>
+<td class="text-right"><p>60</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>96.9</p></td>
+<td class="text-right"><p><strong>64.8</strong></p></td>
+<td class="text-right"><p><strong>57.5</strong></p></td>
+<td class="text-right"><p><strong>51.2</strong></p></td>
+<td class="text-right"><p><strong>57.8</strong></p></td>
+<td class="text-right"><p><strong>59.6%</strong></p></td>
+<td><p>62.7 / 51.2 / 59.7</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FastWAM-Joint</strong></p></td>
+<td class="text-right"><p>64</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>98.5</p></td>
+<td class="text-right"><p>49.3</p></td>
+<td class="text-right"><p>39.5</p></td>
+<td class="text-right"><p>33.0</p></td>
+<td class="text-right"><p><strong>40.6</strong></p></td>
+<td class="text-right"><p>41.2%</p></td>
+<td><p>45.2 / 36.3 / 40.3</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>VLA-JEPA</strong></p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>97.2</p></td>
+<td class="text-right"><p>41.0</p></td>
+<td class="text-right"><p>37.5</p></td>
+<td class="text-right"><p>28.7</p></td>
+<td class="text-right"><p><strong>35.7</strong></p></td>
+<td class="text-right"><p>36.7%</p></td>
+<td><p>39.3 / 33.3 / 34.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FastWAM</strong></p></td>
+<td class="text-right"><p>63</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>97.6</p></td>
+<td class="text-right"><p>34.2</p></td>
+<td class="text-right"><p>32.5</p></td>
+<td class="text-right"><p>29.5</p></td>
+<td class="text-right"><p><strong>32.1</strong></p></td>
+<td class="text-right"><p>32.9%</p></td>
+<td><p>34.8 / 29.8 / 31.5</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>π₀ (JAX)</strong></p></td>
+<td class="text-right"><p>57</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>94.2</p></td>
+<td class="text-right"><p>36.2</p></td>
+<td class="text-right"><p>32.7</p></td>
+<td class="text-right"><p>25.7</p></td>
+<td class="text-right"><p><strong>31.5</strong></p></td>
+<td class="text-right"><p>33.4%</p></td>
+<td><p>37.5 / 27.5 / 29.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>OpenVLA-OFT</strong></p></td>
+<td class="text-right"><p>93</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>97.1</p></td>
+<td class="text-right"><p>34.3</p></td>
+<td class="text-right"><p>26.8</p></td>
+<td class="text-right"><p>20.7</p></td>
+<td class="text-right"><p><strong>27.3</strong></p></td>
+<td class="text-right"><p>28.1%</p></td>
+<td><p>30.8 / 25.0 / 26.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="paper-table-5-execution-strategies-fixed-0-5-pytorch-1-800-ep-vlash-is-an-independent-latency-aware-reference">
+<h3>Paper Table 5: Execution strategies (fixed <code class="docutils literal notranslate"><span class="pre">π₀.₅</span> <span class="pre">PyTorch</span></code>, 1,800 ep; VLASH is an independent latency-aware reference)<a class="headerlink" href="#paper-table-5-execution-strategies-fixed-0-5-pytorch-1-800-ep-vlash-is-an-independent-latency-aware-reference" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Strategy</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">τ</span></code> (ms)</p></th>
+<th class="head text-right"><p>Best <code class="docutils literal notranslate"><span class="pre">K</span></code></p></th>
+<th class="head text-right"><p>0.03 m/s</p></th>
+<th class="head text-right"><p>0.06 m/s</p></th>
+<th class="head text-right"><p>0.09 m/s</p></th>
+<th class="head text-right"><p><strong>All SR (%)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VLASH (latency-aware ref)</p></td>
+<td class="text-right"><p>104</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>65.7</p></td>
+<td class="text-right"><p>54.7</p></td>
+<td class="text-right"><p>46.0</p></td>
+<td class="text-right"><p><strong>55.4</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Sync Hold (zero-latency)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>57.7</p></td>
+<td class="text-right"><p>49.8</p></td>
+<td class="text-right"><p>43.7</p></td>
+<td class="text-right"><p><strong>50.4</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Async Queue</strong></p></td>
+<td class="text-right"><p>147</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>55.7</p></td>
+<td class="text-right"><p>45.2</p></td>
+<td class="text-right"><p>44.3</p></td>
+<td class="text-right"><p><strong>48.4</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Sync Hold (calibrated)</strong></p></td>
+<td class="text-right"><p>147</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>48.7</p></td>
+<td class="text-right"><p>42.5</p></td>
+<td class="text-right"><p>38.0</p></td>
+<td class="text-right"><p><strong>43.1</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>RTC (<code class="docutils literal notranslate"><span class="pre">fixed=10</span></code>)</p></td>
+<td class="text-right"><p>170</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p>44.7</p></td>
+<td class="text-right"><p>38.3</p></td>
+<td class="text-right"><p>30.5</p></td>
+<td class="text-right"><p><strong>37.8</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="paper-table-8-dynamic-fine-tuning-history-gains-async-1-800-ep">
+<h3>Paper Table 8: Dynamic fine-tuning &amp; history gains (async, 1,800 ep)<a class="headerlink" href="#paper-table-8-dynamic-fine-tuning-history-gains-async-1-800-ep" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>π₀.₅ (JAX)</strong>: Static <code class="docutils literal notranslate"><span class="pre">57.8%</span></code> → Dynamic-only <code class="docutils literal notranslate"><span class="pre">59.6%</span></code> (1.5k steps) → <strong>Dynamic + static <code class="docutils literal notranslate"><span class="pre">69.3%</span></code></strong> (3k steps);</p></li>
+<li><p><strong>History FastWAM-Joint (5 frames + 16 action prefix)</strong>: Static <code class="docutils literal notranslate"><span class="pre">45.4%</span></code> → <strong>Dynamic-only <code class="docutils literal notranslate"><span class="pre">67.1%</span></code></strong> (+21.7 pp, with matching gains on real-robot pursuit &amp; conveyor tasks).</p></li>
+</ul>
+</section>
+<section id="key-paper-conclusions">
+<h3>Key paper conclusions<a class="headerlink" href="#key-paper-conclusions" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Severe dynamic drop across all static baselines</strong>: policies at 94%–98.5% static SR drop to <strong>27.3%–57.8%</strong>, degrading monotonically from <code class="docutils literal notranslate"><span class="pre">0.03</span></code> to <code class="docutils literal notranslate"><span class="pre">0.09</span> <span class="pre">m/s</span></code> (curved <code class="docutils literal notranslate"><span class="pre">l2</span></code> splines are consistently hardest).</p></li>
+<li><p><strong>Async beats sync under real latency, governed by critical horizon <code class="docutils literal notranslate"><span class="pre">K*</span></code></strong>: at 147 ms latency, Async (<code class="docutils literal notranslate"><span class="pre">48.4%</span></code>) outperforms Sync Hold (<code class="docutils literal notranslate"><span class="pre">43.1%</span></code>) and approaches zero-latency Sync (<code class="docutils literal notranslate"><span class="pre">50.4%</span></code>); below <code class="docutils literal notranslate"><span class="pre">K*</span></code>, queue underflow collapses SR (<code class="docutils literal notranslate"><span class="pre">2.67%</span></code> at <code class="docutils literal notranslate"><span class="pre">K=1</span></code>), while above <code class="docutils literal notranslate"><span class="pre">K*</span></code>, smaller <code class="docutils literal notranslate"><span class="pre">K</span></code> wins via fresher feedback.</p></li>
+<li><p><strong>History + dynamic fine-tuning unlocks predictive tracking</strong>: lifting <code class="docutils literal notranslate"><span class="pre">FastWAM-Joint</span></code> from <code class="docutils literal notranslate"><span class="pre">40.6%</span></code> (single-frame static) to <code class="docutils literal notranslate"><span class="pre">67.1%</span></code> (history + dynamic FT).</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="changes-from-upstream-to-libero-one-and-usage">
+<h2>7. Changes from Upstream to LIBERO-One and Usage<a class="headerlink" href="#changes-from-upstream-to-libero-one-and-usage" title="Link to this heading">#</a></h2>
+<p><strong>Upstream → LIBERO-One changes:</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Upstream</span> <span class="pre">Bug</span> <span class="pre">Fix]</span></code> Formal physics profile &amp; physical stepping</strong> (<code class="docutils literal notranslate"><span class="pre">scripts/eval_dynamic_libero_style.py</span></code>): matches upstream <code class="docutils literal notranslate"><span class="pre">apply_reviewed_old_physics_profile</span></code> with <code class="docutils literal notranslate"><span class="pre">preview_compatible_eval=True</span></code>, <code class="docutils literal notranslate"><span class="pre">preview_compatible_scope=&quot;all&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">keep_static_support_contact=True</span></code>, <code class="docutils literal notranslate"><span class="pre">static_support_clearance_m=0.001</span></code>, <code class="docutils literal notranslate"><span class="pre">SETTLE_STEPS=80</span></code>, <code class="docutils literal notranslate"><span class="pre">PLATFORM_SETTLE_STEPS=40</span></code>, <code class="docutils literal notranslate"><span class="pre">WARMUP_STEPS=10</span></code> (action <code class="docutils literal notranslate"><span class="pre">np.zeros(7)</span></code> via <code class="docutils literal notranslate"><span class="pre">step_with_platform_hold</span></code>), <code class="docutils literal notranslate"><span class="pre">PRE_POLICY_DYNAMIC_STEPS=40</span></code>, and <code class="docutils literal notranslate"><span class="pre">control_freq=20</span></code>; drives moving platforms via <code class="docutils literal notranslate"><span class="pre">step_with_physical_dynamic</span></code> and per-step state updates.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Upstream</span> <span class="pre">Bug</span> <span class="pre">Fix]</span></code> Routing &amp; wrapper hooks for 30 <code class="docutils literal notranslate"><span class="pre">carrier='none'</span></code> scenes</strong>: delegates to upstream <code class="docutils literal notranslate"><span class="pre">should_use_preview_compatible_eval()</span></code> so the 30 <code class="docutils literal notranslate"><span class="pre">carrier='none'</span></code> items execute via <code class="docutils literal notranslate"><span class="pre">env_wrapper</span></code> (with platform-parking and fixture-supported passenger hooks) without preview carrier crashes, isolates <code class="docutils literal notranslate"><span class="pre">LIBERO_DYNAMIC_CONFIG</span></code> on preview paths, and records linear speeds (<code class="docutils literal notranslate"><span class="pre">configured_speeds_mps</span></code>), angular yaw speeds (<code class="docutils literal notranslate"><span class="pre">configured_angular_speeds_rad_s</span></code>), requested latency, and actual physical MuJoCo latency separately.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Convention</span> <span class="pre">Unification]</span></code> True 3-speed grid, all 3 official execution modes &amp; <code class="docutils literal notranslate"><span class="pre">max_steps</span></code></strong>: sets <code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">600</span></code> (<code class="docutils literal notranslate"><span class="pre">eval_dynamic_libero_style.py:1101</span></code>); <code class="docutils literal notranslate"><span class="pre">--speeds</span> <span class="pre">0.03</span> <span class="pre">0.06</span> <span class="pre">0.09</span></code> patches <code class="docutils literal notranslate"><span class="pre">alpha_mps</span></code> on both deep-copied <code class="docutils literal notranslate"><span class="pre">item[&quot;task_cfg&quot;]</span></code> (570 preview scenes) and wrapper temp YAMLs (30 wrapper scenes, with colliding native logging disabled). Supports all 3 official execution modes aligned with upstream <code class="docutils literal notranslate"><span class="pre">realtime_eval/runtime.py</span></code>: (1) sync zero latency (<code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">sync</span> <span class="pre">--latency-ms</span> <span class="pre">0</span></code>), (2) sync calibrated physical latency (<code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">sync</span> <span class="pre">--latency-ms</span> <span class="pre">&lt;S&gt;</span></code>), and (3) async action queue (<code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">async</span> <span class="pre">--latency-ms</span> <span class="pre">&lt;S&gt;</span></code>, with <code class="docutils literal notranslate"><span class="pre">ceil(K*threshold)</span></code> refill boundary, <code class="docutils literal notranslate"><span class="pre">0.3/0.7</span></code> overlap blending, and <code class="docutils literal notranslate"><span class="pre">freeze_robot_on_underflow</span></code>), grouped cleanly in <code class="docutils literal notranslate"><span class="pre">tools/summarize.py</span></code> and <code class="docutils literal notranslate"><span class="pre">tools/final_table.py</span></code>.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_dynamic<span class="w"> </span>--speeds<span class="w"> </span><span class="m">0</span>.03<span class="w"> </span><span class="m">0</span>.06<span class="w"> </span><span class="m">0</span>.09<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exec-mode<span class="w"> </span>async<span class="w"> </span>--latency-ms<span class="w"> </span><span class="m">60</span><span class="w"> </span>--output-dir<span class="w"> </span>runs/libero_dyn_async60<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-port<span class="w"> </span><span class="m">6110</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="libero_cf.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">VLA-CF / LIBERO-CF (<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="libero_rec.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-tests">1. What It Tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scale-motion-families-and-execution-protocols">2. Scale, Motion Families, and Execution Protocols</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluation-grid-600-configs-3-speeds-1-800-episodes">Evaluation grid (600 configs × 3 speeds = 1,800 episodes)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#three-official-execution-protocols-realtime-eval-runtime-py">Three official execution protocols (<code class="docutils literal notranslate"><span class="pre">realtime_eval/runtime.py</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-data-and-protocol">3. Training Data and Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changed-relative-to-vanilla-libero">4. What Changed Relative to Vanilla LIBERO</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capabilities-highlighted">5. Capabilities Highlighted</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-reported-results-and-key-conclusions">6. Paper-Reported Results and Key Conclusions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-tables-2-4-6-static-checkpoints-under-async-execution-1-800-ep-best-measured-k">Paper Tables 2 &amp; 4: 6 static checkpoints under async execution (1,800 ep, best measured <code class="docutils literal notranslate"><span class="pre">K*</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-table-5-execution-strategies-fixed-0-5-pytorch-1-800-ep-vlash-is-an-independent-latency-aware-reference">Paper Table 5: Execution strategies (fixed <code class="docutils literal notranslate"><span class="pre">π₀.₅</span> <span class="pre">PyTorch</span></code>, 1,800 ep; VLASH is an independent latency-aware reference)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-table-8-dynamic-fine-tuning-history-gains-async-1-800-ep">Paper Table 8: Dynamic fine-tuning &amp; history gains (async, 1,800 ep)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-paper-conclusions">Key paper conclusions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changes-from-upstream-to-libero-one-and-usage">7. Changes from Upstream to LIBERO-One and Usage</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

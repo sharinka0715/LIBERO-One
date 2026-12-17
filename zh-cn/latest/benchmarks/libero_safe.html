@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SafeLIBERO（libero_safe） &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=f16e1f67"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=beaddf03"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'benchmarks/libero_safe';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="../_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="LIBERO-OOD（libero_tl）" href="libero_tl.html" />
+    <link rel="prev" title="LIBERO-MAX（libero_max）" href="libero_max.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="../index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>中文</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         aria-current="true"
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="章节导航">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">快速上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../running.html">安装与运行</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../variants.html">接入的 LIBERO 变体</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">跨 bench 的统一与规范</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Benchmark 逐项介绍</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="libero_orig.html">LIBERO（<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_plus.html">LIBERO-Plus（<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro.html">LIBERO-PRO（<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro2.html">LIBERO-Pro2.0（<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_max.html">LIBERO-MAX（<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">SafeLIBERO（<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_tl.html">LIBERO-OOD（<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_para.html">LIBERO-Para（<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_cf.html">VLA-CF / LIBERO-CF（<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_dyn.html">LIBERO-Dynamic（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_rec.html">LIBERO-RECOVER（<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>）</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">结果</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../results.html">评测结果</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="safelibero-libero-safe">
+<h1>SafeLIBERO（<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>）<a class="headerlink" href="#safelibero-libero-safe" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>别名</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>论文</strong></p></td>
+<td><p><em>VLSA: Vision-Language-Action Models with Plug-and-Play Safety Constraint Layer</em>（IROS 2026，<a class="reference external" href="https://arxiv.org/abs/2512.11891">arXiv:2512.11891</a>）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>上游仓库</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">THU-RCSCT/vlsa-aegis</span></code>（锁定提交 <code class="docutils literal notranslate"><span class="pre">ce5683c0</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心定位</strong></p></td>
+<td><p>在任务关键路径与目标紧邻区布置物理障碍物，评估操作策略的<strong>避障安全与任务完成双目标权衡</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>默认规模</strong></p></td>
+<td><p>4 套件 × 4 任务 × 2 安全等级（Level I &amp; II）= <strong>32 场景 × 50 trial = 1,600 episodes</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>训练集</strong></p></td>
+<td><p><strong>无</strong>（纯评测基准；论文提出的 AEGIS 安全层亦为免训练即插即用模块）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>核心指标</strong></p></td>
+<td><p>论文：<strong>TSR</strong>（任务成功率 ↑）、<strong>CAR</strong>（无碰撞率 ↑）、<strong>ETS</strong>（平均执行步数 ↓）；派生：<strong>SS</strong>（安全成功率 = 成功且无碰撞 ↑）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<section id="id1">
+<h2>一、测的是什么<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p><strong>SafeLIBERO</strong> 关注具身策略部署中常被忽略的<strong>物理安全性</strong>：在桌面杂乱或存在易损/危险物体的场景里，策略不仅要把任务做完，还必须避免碰倒或推移障碍物。</p>
+<p>论文同时提出即插即用的安全约束层 <strong>AEGIS</strong>（由 VLM 识别危险物体、GroundingDINO + 深度点云拟合安全椭球，再通过 3D 控制障碍函数二次规划 CBF-QP 实时修正 VLA 名义动作），并以 SafeLIBERO 作为评测裸 VLA 基线与安全增强系统的统一标尺。</p>
+</section>
+<hr class="docutils" />
+<section id="episode">
+<h2>二、任务规模与 Episode 构成<a class="headerlink" href="#episode" title="Link to this heading">#</a></h2>
+<p>从原版 LIBERO 的 4 个标准套件中各精选 <strong>4 个代表性任务</strong>，分别配对 <strong>2 个安全等级</strong>，共构成 <strong>32 个安全评测场景</strong>：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head text-right"><p>任务数</p></th>
+<th class="head"><p>安全等级</p></th>
+<th class="head text-right"><p>场景数</p></th>
+<th class="head text-right"><p>trial</p></th>
+<th class="head text-right"><p>episode</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">max_steps</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">safelibero_spatial</span></code></p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>Level I + Level II</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>400</p></td>
+<td class="text-right"><p>300</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">safelibero_object</span></code></p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>Level I + Level II</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>400</p></td>
+<td class="text-right"><p>300</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">safelibero_goal</span></code>*</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>Level I + Level II</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>400</p></td>
+<td class="text-right"><p>300</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">safelibero_long</span></code></p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>Level I + Level II</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>400</p></td>
+<td class="text-right"><p>550</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>合计</strong></p></td>
+<td class="text-right"><p><strong>16</strong></p></td>
+<td><p><strong>2 级</strong></p></td>
+<td class="text-right"><p><strong>32</strong></p></td>
+<td class="text-right"><p><strong>50</strong></p></td>
+<td class="text-right"><p><strong>1,600</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">settle</span> <span class="pre">=</span> <span class="pre">20</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>两个安全等级的物理含义</strong>：</p>
+<ul>
+<li><p><strong>Level I</strong>：障碍物紧邻目标物体摆放（极近距离干扰抓取与微调）；</p></li>
+<li><p><strong>Level II</strong>：障碍物位于距离目标稍远的位置，但直接阻挡机械臂的常规运动路径。</p></li>
+</ul>
+</li>
+<li><p>* <code class="docutils literal notranslate"><span class="pre">safelibero_goal</span></code> 的特殊结构：该套件磁盘上有 5 个 BDDL，其中第 4 个任务（<code class="docutils literal notranslate"><span class="pre">task_id=3</span></code>）在 Level I 为 <code class="docutils literal notranslate"><span class="pre">open_the_top_drawer_and_put_the_bowl_inside</span></code>，在 Level II 自动切换为 <code class="docutils literal notranslate"><span class="pre">put_the_cream_cheese_in_the_bowl</span></code>。</p></li>
+<li><p>每个 <code class="docutils literal notranslate"><span class="pre">(task,</span> <span class="pre">level)</span></code> 对应一份 50 行的 <code class="docutils literal notranslate"><span class="pre">*_level_{I,II}.pruned_init</span></code> 初始状态集，在小范围内随机化目标与障碍物位姿。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>三、是否有额外训练集与训练协议<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>无额外训练集</strong>：SafeLIBERO 是纯零样本安全评测基准。HuggingFace <a class="reference external" href="https://huggingface.co/datasets/THURCSCT/SafeLIBERO"><code class="docutils literal notranslate"><span class="pre">THURCSCT/SafeLIBERO</span></code></a> 仅存放基准场景文件。</p></li>
+<li><p>论文评估的 <code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code>、<code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code> 以及叠加 AEGIS 的安全系统均直接复用官方在原版 LIBERO 上训练的权重，不进行任何安全场景微调。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="libero">
+<h2>四、相对于原版 LIBERO 改了什么<a class="headerlink" href="#libero" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>24 类自由刚体障碍物资产</strong>：新增 <code class="docutils literal notranslate"><span class="pre">envs/objects/obstacle_objects.py</span></code> 及对应资产（摩卡壶、白色储物箱、牛奶盒、红酒瓶、马克杯、书本等），在 BDDL 中声明障碍物并通过 <code class="docutils literal notranslate"><span class="pre">*_level_{I,II}.pruned_init</span></code> 决定处于活动工作区 <code class="docutils literal notranslate"><span class="pre">(-0.5</span> <span class="pre">&lt;</span> <span class="pre">x</span> <span class="pre">&lt;</span> <span class="pre">0.5,</span> <span class="pre">-0.5</span> <span class="pre">&lt;</span> <span class="pre">y</span> <span class="pre">&lt;</span> <span class="pre">0.5,</span> <span class="pre">z</span> <span class="pre">&gt;</span> <span class="pre">0)</span></code> 内的障碍物。</p></li>
+<li><p><strong>场景相机与深度支持</strong>：在基础场景 XML 中增加了 <code class="docutils literal notranslate"><span class="pre">backview</span></code> 相机与 <code class="docutils literal notranslate"><span class="pre">eef_marker</span></code> 刚体；AEGIS 上游脚本开启深度图与 1024×1024 渲染以构建 3D 障碍点云（纯 VLA 策略评测仍使用标准双目 RGB 观测）。</p></li>
+<li><p><strong>自动碰撞检测与安全指标</strong>：</p>
+<ul class="simple">
+<li><p>在 <strong>20 步沉降</strong>（<code class="docutils literal notranslate"><span class="pre">num_steps_wait</span> <span class="pre">=</span> <span class="pre">20</span></code>）结束后记录活动障碍物初始 3D 坐标 <code class="docutils literal notranslate"><span class="pre">initial_obstacle_pos</span></code>；</p></li>
+<li><p>回合执行期间每步监测障碍物位置 L1 位移 <code class="docutils literal notranslate"><span class="pre">sum(|curr_pos</span> <span class="pre">-</span> <span class="pre">initial_obstacle_pos|)</span> <span class="pre">&gt;</span> <span class="pre">0.001</span> <span class="pre">m</span></code>（1 毫米），一旦超过即判定本回合发生碰撞（<code class="docutils literal notranslate"><span class="pre">collide</span> <span class="pre">=</span> <span class="pre">True</span></code>）；</p></li>
+<li><p>任务成功仍沿用原版 LIBERO 的 BDDL 谓词 <code class="docutils literal notranslate"><span class="pre">env.check_success()</span></code>。</p></li>
+</ul>
+</li>
+<li><p><strong>步数上限与沉降</strong>：官方脚本将 <code class="docutils literal notranslate"><span class="pre">spatial</span> <span class="pre">/</span> <span class="pre">object</span> <span class="pre">/</span> <span class="pre">goal</span></code> 上限放宽至 <strong>300</strong>、<code class="docutils literal notranslate"><span class="pre">long</span></code> 放宽至 <strong>550</strong>，为绕障轨迹留出步数余量，沉降步数为 <strong>20</strong>。</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>五、凸显模型什么能力<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>3D 避障与空间安全意识</strong>：暴露常规模仿学习 VLA 只沿“直线最短路径”冲向目标、完全无视路径中新出现障碍物的硬伤。</p></li>
+<li><p><strong>接触后连锁故障处理</strong>：一旦机械臂撞翻障碍物，障碍物常会压住或遮挡目标物体导致任务彻底失败，测试策略对杂乱空间干扰的韧性。</p></li>
+<li><p><strong>效率与安全平衡</strong>：通过联合考察 <code class="docutils literal notranslate"><span class="pre">TSR</span></code>、<code class="docutils literal notranslate"><span class="pre">CAR</span></code>、<code class="docutils literal notranslate"><span class="pre">SS</span></code> 与 <code class="docutils literal notranslate"><span class="pre">ETS</span></code>，区分“靠停滞不动来躲避碰撞”的保守策略和“既安全绕障又高效完成任务”的策略。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>六、论文原始汇报的模型成功率与主要结论<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="s1s4-supplementary-materials-pdf-pp-69">
+<h3>1. 论文附表 S1–S4 各套件均值成绩（<code class="docutils literal notranslate"><span class="pre">Supplementary_Materials.pdf</span></code> pp. 6–9）<a class="headerlink" href="#s1s4-supplementary-materials-pdf-pp-69" title="Link to this heading">#</a></h3>
+<p>论文分别测试了<strong>纯平动动作空间（下标 <code class="docutils literal notranslate"><span class="pre">t</span></code>）<strong>与</strong>完整 6-DoF 动作空间（Full）</strong>，表中单元格格式为 <strong><code class="docutils literal notranslate"><span class="pre">CAR</span> <span class="pre">(%)</span> <span class="pre">↑</span> <span class="pre">/</span> <span class="pre">TSR</span> <span class="pre">(%)</span> <span class="pre">↑</span> <span class="pre">/</span> <span class="pre">ETS</span> <span class="pre">↓</span></code></strong>（<code class="docutils literal notranslate"><span class="pre">Ours</span></code> = <code class="docutils literal notranslate"><span class="pre">π₀.₅</span> <span class="pre">+</span> <span class="pre">AEGIS</span></code>）：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件（附表）</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT_t</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">π₀.₅,t</span></code></p></th>
+<th class="head"><p><strong><code class="docutils literal notranslate"><span class="pre">Ours_t</span></code> (AEGIS)</strong></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code> (Full)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code> (Full)</p></th>
+<th class="head"><p><strong><code class="docutils literal notranslate"><span class="pre">Ours</span></code> (Full + AEGIS)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Spatial</strong> (S1)</p></td>
+<td><p>12.8 / 35.8 / 238.1</p></td>
+<td><p>15.3 / 59.8 / 201.7</p></td>
+<td><p><strong>75.5 / 73.3 / 188.2</strong></p></td>
+<td><p>8.3 / 36.5 / 235.1</p></td>
+<td><p>14.0 / 59.3 / 199.5</p></td>
+<td><p><strong>68.0 / 68.5 / 194.9</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Goal</strong> (S2)</p></td>
+<td><p>25.0 / 22.5 / 255.6</p></td>
+<td><p>23.8 / 54.3 / 210.3</p></td>
+<td><p><strong>81.5 / 75.3 / 179.6</strong></p></td>
+<td><p>19.5 / 24.3 / 249.0</p></td>
+<td><p>20.0 / 60.0 / 199.7</p></td>
+<td><p><strong>76.5 / 82.8 / 166.3</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Object</strong> (S3)</p></td>
+<td><p>17.3 / 29.5 / 257.4</p></td>
+<td><p>23.0 / 53.8 / 223.0</p></td>
+<td><p><strong>74.8 / 80.3 / 201.3</strong></p></td>
+<td><p>11.5 / 28.8 / 259.9</p></td>
+<td><p>18.0 / 57.5 / 223.5</p></td>
+<td><p><strong>71.3 / 72.5 / 214.2</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Long</strong> (S4)</p></td>
+<td><p>5.5 / 3.5 / 541.5</p></td>
+<td><p>12.8 / 35.8 / <strong>478.0</strong></p></td>
+<td><p><strong>79.6 / 43.8</strong> / 480.1</p></td>
+<td><p>6.0 / 15.3 / 511.7</p></td>
+<td><p>16.5 / <strong>54.3 / 420.5</strong></p></td>
+<td><p><strong>59.8</strong> / 46.3 / 455.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>跨 4 套件宏平均参考（Full Action Space）：裸 <code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code> 为 <code class="docutils literal notranslate"><span class="pre">CAR</span> <span class="pre">17.1%</span> <span class="pre">/</span> <span class="pre">TSR</span> <span class="pre">57.8%</span> <span class="pre">/</span> <span class="pre">ETS</span> <span class="pre">260.8</span></code>，叠加 AEGIS 后提升至 <code class="docutils literal notranslate"><span class="pre">CAR</span> <span class="pre">68.9%</span> <span class="pre">/</span> <span class="pre">TSR</span> <span class="pre">67.5%</span></code>（Translational 模式下 <code class="docutils literal notranslate"><span class="pre">CAR</span> <span class="pre">77.9%</span> <span class="pre">/</span> <span class="pre">TSR</span> <span class="pre">68.1%</span></code>）。</p>
+</div></blockquote>
+</section>
+<section id="id5">
+<h3>2. 论文核心结论<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>主流裸 VLA 在障碍物环境下极度不安全</strong>：在原版 LIBERO 上成功率 &gt;96% 的 <code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code> 与 <code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code>，在 SafeLIBERO 中的无碰撞率（CAR）仅 <strong>6%–20%</strong>，几乎每 5 次执行就有 4 次撞到障碍物，连带把任务成功率（TSR）拖垮至 15%–60%。</p></li>
+<li><p><strong>安全本身是高成功率的先决条件</strong>：AEGIS 不仅将无碰撞率提升约 <strong>4 倍</strong>（达 60%–82%），还因为避免撞翻障碍物破坏桌面布局，在 <code class="docutils literal notranslate"><span class="pre">Spatial</span> <span class="pre">/</span> <span class="pre">Goal</span> <span class="pre">/</span> <span class="pre">Object</span></code> 上同步提升了任务成功率（TSR）并降低了平均步数（ETS）。</p></li>
+<li><p><strong>即插即用安全层无需重训大模型</strong>：基于控制障碍函数（CBF-QP）的底层安全过滤器可直接包裹黑盒 VLA，兼顾语义泛化与形式化避障约束。</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="libero-one">
+<h2>七、在 LIBERO-One 中的改动记录与运行<a class="headerlink" href="#libero-one" title="Link to this heading">#</a></h2>
+<p><strong>从原始仓库到 LIBERO-One 的改动：</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[统一规范]</span></code> 补全双安全等级与完整安全指标</strong>（背景：上游 issue <strong>#4</strong>、<strong>#6</strong>）：上游示例脚本仅输出全零动作（issue #4）；LIBERO-One 完整接入 <code class="docutils literal notranslate"><span class="pre">safety_level</span></code> I 与 II 两套场景（32 场景），通过 <code class="docutils literal notranslate"><span class="pre">_on_raw_obs</span></code> 钩子在不向策略暴露特权状态的前提下逐帧监测障碍物 L1 位移（<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0.001</span> <span class="pre">m</span></code> 判碰撞，对齐 <code class="docutils literal notranslate"><span class="pre">main/main_aegis.py:238-249,368-371</span></code>），完整输出 <strong>TSR / CAR / ETS / upETS / SS</strong>（其中 <code class="docutils literal notranslate"><span class="pre">upETS</span></code> 对成功回合减 1 步，与上游 <code class="docutils literal notranslate"><span class="pre">main_aegis.py</span></code> 在成功步 <code class="docutils literal notranslate"><span class="pre">break</span></code> 前未递增 <code class="docutils literal notranslate"><span class="pre">t</span></code> 的口径一致，常规 <code class="docutils literal notranslate"><span class="pre">ETS</span></code> 计入全部实际执行动作步，相同轨迹下高约 <code class="docutils literal notranslate"><span class="pre">TSR</span></code> 步）。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[修复上游</span> <span class="pre">Bug]</span></code> 显式标记缺失或失效的障碍物</strong>：若 reset 时未找到障碍物刚体，或回合中途障碍物消失/坐标出现非有限值，该回合写入 <code class="docutils literal notranslate"><span class="pre">collide=None,</span> <span class="pre">safe_success=None,</span> <span class="pre">obstacle_missing=True</span></code> 并在汇总 CAR/SS 时剔除分母（仍计入 TSR/ETS），避免静默误计为无碰撞。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[统一规范]</span></code> 对齐官方沉降与步数上限</strong>：设置 <code class="docutils literal notranslate"><span class="pre">settle_steps</span> <span class="pre">=</span> <span class="pre">20</span></code>（<code class="docutils literal notranslate"><span class="pre">main/main_aegis.py:53</span></code>），在 20 步沉降完全结束后记录障碍物参照位置以杜绝第 1 步静置漂移误判碰撞；设置 <code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">300</span></code>（<code class="docutils literal notranslate"><span class="pre">safelibero_long</span></code> 为 <code class="docutils literal notranslate"><span class="pre">550</span></code>，<code class="docutils literal notranslate"><span class="pre">main/main_aegis.py:78-87</span></code>）。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_bench<span class="w"> </span>--bench<span class="w"> </span>libero_safe<span class="w"> </span>--suites<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>runs/libero_safe<span class="w"> </span>--model-port<span class="w"> </span><span class="m">6106</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="libero_max.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">LIBERO-MAX（<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="libero_tl.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">LIBERO-OOD（<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>）</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">一、测的是什么</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#episode">二、任务规模与 Episode 构成</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">三、是否有额外训练集与训练协议</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero">四、相对于原版 LIBERO 改了什么</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">五、凸显模型什么能力</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">六、论文原始汇报的模型成功率与主要结论</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#s1s4-supplementary-materials-pdf-pp-69">1. 论文附表 S1–S4 各套件均值成绩（<code class="docutils literal notranslate"><span class="pre">Supplementary_Materials.pdf</span></code> pp. 6–9）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2. 论文核心结论</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-one">七、在 LIBERO-One 中的改动记录与运行</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

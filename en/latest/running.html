@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Install and run &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=91d07486"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'running';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Integrated LIBERO variants" href="variants.html" />
+    <link rel="prev" title="LIBERO-One" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>English</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         aria-current="true"
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Install and run</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="variants.html">Integrated LIBERO variants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Cross-benchmark conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks/index.html">Benchmark Profiles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_orig.html">LIBERO (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_plus.html">LIBERO-Plus (<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro.html">LIBERO-PRO (<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro2.html">LIBERO-Pro2.0 (<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_max.html">LIBERO-MAX (<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_safe.html">SafeLIBERO (<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_tl.html">LIBERO-OOD (<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_para.html">LIBERO-Para (<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_cf.html">VLA-CF / LIBERO-CF (<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_dyn.html">LIBERO-Dynamic (<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_rec.html">LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Benchmark results</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="install-and-run">
+<h1>Install and run<a class="headerlink" href="#install-and-run" title="Link to this heading">#</a></h1>
+<p>From nothing to one benchmark running. No trained model implementations or
+weights live here — the repo ships the 11 LIBERO variant environments,
+distributed harness, and a zero-action example client; models attach through
+a <a class="reference internal" href="#plugging-in-your-own-model">single interface</a>.</p>
+<section id="why-this-layer-exists">
+<h2>1. Why this layer exists<a class="headerlink" href="#why-this-layer-exists" title="Link to this heading">#</a></h2>
+<p>The 11 benchmarks come from 11 upstream repositories. Ten of them are
+independent forks that each name their top-level package <code class="docutils literal notranslate"><span class="pre">libero</span></code> with
+conflicting robosuite / numpy / mujoco pins, and the 11th (<code class="docutils literal notranslate"><span class="pre">LIBERO-MAX</span></code>)
+layers paired interventions onto <code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> and a pinned PRO worktree. This
+repo does three things:</p>
+<ol class="arabic simple">
+<li><p><strong>Isolates the packages</strong> (renaming 10 forks to <code class="docutils literal notranslate"><span class="pre">libero_orig</span></code> /
+<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> / <code class="docutils literal notranslate"><span class="pre">libero_pro</span></code> … with prefixed console scripts, plus an
+isolated worktree for <code class="docutils literal notranslate"><span class="pre">LIBERO-MAX</span></code>) so all 11 coexist in one Python
+environment;</p></li>
+<li><p><strong>Unifies the evaluation conventions</strong> (image orientation <code class="docutils literal notranslate"><span class="pre">rot180</span></code> / <code class="docutils literal notranslate"><span class="pre">vflip</span></code>,
+instruction source, <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>, per-benchmark settling — see
+<a class="reference internal" href="conventions.html"><span class="std std-doc">conventions.md</span></a>) so success rates are comparable across
+benchmarks;</p></li>
+<li><p><strong>Provides the distributed harness</strong> — simulation on CPU, inference on GPU,
+one model endpoint serving thousands of environment workers.</p></li>
+</ol>
+</section>
+<section id="environment">
+<h2>2. Environment<a class="headerlink" href="#environment" title="Link to this heading">#</a></h2>
+<p>You need <strong>conda</strong> (or micromamba) and a machine that can run EGL. The CPU side
+needs no GPU; Mesa llvmpipe software rendering is enough.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LIBERO_ONE_ROOT</span><span class="o">=</span><span class="nv">$PWD</span><span class="w">            </span><span class="c1"># otherwise derived from script location</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LIBERO_ONE_CONDA</span><span class="o">=</span><span class="nv">$HOME</span>/miniforge3
+<span class="nb">export</span><span class="w"> </span><span class="nv">LIBERO_ONE_ENV</span><span class="o">=</span>liberofam<span class="w">        </span><span class="c1"># conda env name</span>
+
+bash<span class="w"> </span>scripts/setup_sim_env.sh<span class="w">          </span><span class="c1"># create the env, install dependencies</span>
+</pre></div>
+</div>
+<p>Dependencies are in <code class="docutils literal notranslate"><span class="pre">requirements-sim.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">requirements-sim-extra.txt</span></code>.
+<strong>All 11 variants share one version set</strong>: <code class="docutils literal notranslate"><span class="pre">robosuite==1.4.0</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mujoco==3.3.2</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy==1.26.4</span></code>, <code class="docutils literal notranslate"><span class="pre">gym==0.25.2</span></code>, <code class="docutils literal notranslate"><span class="pre">bddl==1.0.1</span></code>. This
+combination was found empirically — the versions each repo’s README asks for
+are mutually incompatible, but every code path we exercise runs on this set.</p>
+<p>Two dependencies worth calling out:</p>
+<ul class="simple">
+<li><p><strong>A CPU-only <code class="docutils literal notranslate"><span class="pre">torch</span></code> suffices</strong> (<code class="docutils literal notranslate"><span class="pre">2.6.0+cpu</span></code>). Each <code class="docutils literal notranslate"><span class="pre">benchmark/__init__.py</span></code>
+uses <code class="docutils literal notranslate"><span class="pre">torch.load</span></code> only to read init_states; simulation never touches the GPU.
+Your policy’s GPU torch belongs in your own environment.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Wand==0.6.13</span></code> needs the system library <code class="docutils literal notranslate"><span class="pre">libMagickWand</span></code></strong> (ImageMagick 6
+or 7). LIBERO-Plus imports it at the top of <code class="docutils literal notranslate"><span class="pre">env_wrapper</span></code>, so without it the
+whole package fails to import.</p></li>
+</ul>
+</section>
+<section id="clone-and-install-the-11-variants">
+<h2>3. Clone and install the 11 variants<a class="headerlink" href="#clone-and-install-the-11-variants" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>scripts/install_all.sh
+</pre></div>
+</div>
+<p>This does four things (upstream repos and commits are pinned in
+<code class="docutils literal notranslate"><span class="pre">scripts/repos.tsv</span></code>):</p>
+<ol class="arabic simple">
+<li><p>clones the 11 upstream repositories into <code class="docutils literal notranslate"><span class="pre">repos/</span></code> (verifying pinned
+commits if already present);</p></li>
+<li><p>uses <code class="docutils literal notranslate"><span class="pre">scripts/unify_libero.py</span></code> to rename the 10 forked top-level <code class="docutils literal notranslate"><span class="pre">libero</span></code>
+packages to unique aliases (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code> / <code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> / …), prefixing
+<code class="docutils literal notranslate"><span class="pre">console_scripts</span></code> and rewriting internal <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">libero</span></code> statements and path
+literals;</p></li>
+<li><p>runs <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span></code> for the 10 renamed packages and the <code class="docutils literal notranslate"><span class="pre">LIBERO-MAX</span></code>
+overlay into <code class="docutils literal notranslate"><span class="pre">LIBERO_ONE_ENV</span></code>;</p></li>
+<li><p>runs <code class="docutils literal notranslate"><span class="pre">scripts/fix_torch_load.py</span></code> and verifies real imports plus a
+<code class="docutils literal notranslate"><span class="pre">torch.load</span></code> init-state check.</p></li>
+</ol>
+<p><strong>Required patches</strong> (applied by <code class="docutils literal notranslate"><span class="pre">install_all.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">download_hf_data.sh</span></code>, or
+after downloading external datasets):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>script</p></th>
+<th class="head"><p>what it fixes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_torch_load.py</span></code></p></td>
+<td><p>torch 2.6 flipped <code class="docutils literal notranslate"><span class="pre">weights_only</span></code> default to <code class="docutils literal notranslate"><span class="pre">True</span></code>, breaking <code class="docutils literal notranslate"><span class="pre">.pruned_init</span></code> numpy pickles without <code class="docutils literal notranslate"><span class="pre">weights_only=False</span></code> (covers all packages plus <code class="docutils literal notranslate"><span class="pre">worktrees/libero-pro-max/libero</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_env_wrapper_reset.py</span></code></p></td>
+<td><p>Replaces upstream <code class="docutils literal notranslate"><span class="pre">env_wrapper.py</span></code> <code class="docutils literal notranslate"><span class="pre">finally:</span> <span class="pre">continue</span></code> infinite reset loops with bounded 20-attempt <code class="docutils literal notranslate"><span class="pre">RandomizationError</span></code> retries so non-recoverable exceptions propagate</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_pro2_asset_paths.py</span> <span class="pre">--apply</span></code></p></td>
+<td><p>Rewrites hardcoded <code class="docutils literal notranslate"><span class="pre">libero/libero/assets/perturbation_assets/</span></code> XML paths in HF Pro2.0 assets (run automatically by <code class="docutils literal notranslate"><span class="pre">download_hf_data.sh</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_recover_{bddl,regions,targets}.py</span> <span class="pre">--apply</span></code></p></td>
+<td><p>Repairs duplicated <code class="docutils literal notranslate"><span class="pre">:objects</span></code>, missing <code class="docutils literal notranslate"><span class="pre">:regions</span></code>, and malformed <code class="docutils literal notranslate"><span class="pre">(:target)</span></code> references in downloaded LIBERO-RECOVER failure snapshots</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/setup_libero_max.sh</span></code></p></td>
+<td><p>Checks out PRO branch commit <code class="docutils literal notranslate"><span class="pre">2b910b5b</span></code> for LIBERO-MAX’s PRO substrate and patches <code class="docutils literal notranslate"><span class="pre">torch.load</span></code>; on <code class="docutils literal notranslate"><span class="pre">master</span></code>, <code class="docutils literal notranslate"><span class="pre">:perturbation_config</span></code> is silently ignored</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="external-data">
+<h2>4. External data<a class="headerlink" href="#external-data" title="Link to this heading">#</a></h2>
+<p>The repo ships none of this. Everything lands <strong>inside the corresponding
+package directory</strong>, never outside the repo:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>benchmark</p></th>
+<th class="head"><p>source</p></th>
+<th class="head"><p>size</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code></p></td>
+<td><p>HF <code class="docutils literal notranslate"><span class="pre">Sylvest/LIBERO-plus</span></code>, <code class="docutils literal notranslate"><span class="pre">assets.zip</span></code></p></td>
+<td><p>6.4 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code></p></td>
+<td><p>HF <code class="docutils literal notranslate"><span class="pre">zhouxueyang/LIBERO-Pro</span></code> (bddl + init)</p></td>
+<td><p>11 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></p></td>
+<td><p>HF <code class="docutils literal notranslate"><span class="pre">zhouxueyang/LIBERO-Pro2.0-Eval</span></code> (assets + 1,688 bddl)</p></td>
+<td><p>462 MB</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></p></td>
+<td><p>ModelScope <code class="docutils literal notranslate"><span class="pre">ataier/LIBERO_Recovery_FailureScenes</span></code></p></td>
+<td><p>41 MB</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_max</span></code></p></td>
+<td><p>manifests ship with the repo (18 MB), but its substrate data depends on Plus / PRO above</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></p></td>
+<td><p>600 vetted configs ship with the repo (<code class="docutils literal notranslate"><span class="pre">--speeds</span> <span class="pre">0.03</span> <span class="pre">0.06</span> <span class="pre">0.09</span></code> expands to 1,800 episodes)</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>scripts/download_hf_data.sh<span class="w">                  </span><span class="c1"># PRO + Pro2.0 (incl. fix_pro2_asset_paths.py)</span>
+bash<span class="w"> </span>scripts/copy_plus_assets.sh<span class="w"> </span>&lt;unzipped<span class="w"> </span>dir&gt;<span class="w">   </span><span class="c1"># Plus, 6.4 GB</span>
+<span class="c1"># After downloading LIBERO-RECOVER scenes (set LIBERO_RECOVER_SCENES=&lt;dir&gt;):</span>
+python<span class="w"> </span>-u<span class="w"> </span>scripts/fix_recover_bddl.py<span class="w"> </span>--apply
+python<span class="w"> </span>-u<span class="w"> </span>scripts/fix_recover_regions.py<span class="w"> </span>--apply
+python<span class="w"> </span>-u<span class="w"> </span>scripts/fix_recover_targets.py<span class="w"> </span>--apply
+</pre></div>
+</div>
+<p>Vanilla LIBERO’s BDDL files and init_states ship with <code class="docutils literal notranslate"><span class="pre">repos/LIBERO</span></code>. You do
+<strong>not</strong> need the demonstration HDF5s — this repo only evaluates.</p>
+</section>
+<section id="verify-the-loop">
+<h2>5. Verify the loop<a class="headerlink" href="#verify-the-loop" title="Link to this heading">#</a></h2>
+<p>A zero-action policy ships with the repo to check networking, observation
+format and the action convention:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Activate the simulation env (or point to its python) before running client_example.py</span>
+tools/local_e2e.sh<span class="w"> </span>libero_orig<span class="w"> </span>/tmp/e2e<span class="w"> </span><span class="m">6101</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--suites<span class="w"> </span>libero_spatial<span class="w"> </span>--task-ids<span class="w"> </span><span class="m">0</span><span class="w"> </span>--num-trials<span class="w"> </span><span class="m">1</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span><span class="s2">"</span><span class="nv">$LIBERO_ONE_CONDA</span><span class="s2">/envs/</span><span class="nv">$LIBERO_ONE_ENV</span><span class="s2">/bin/python"</span><span class="w"> </span>-u<span class="w"> </span>models/client_example.py<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>--exec-steps<span class="w"> </span><span class="m">10</span><span class="w"> </span>--horizon<span class="w"> </span><span class="m">10</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p>The client command runs in <strong>your current shell environment</strong>; the script
+does not activate conda for it, because the model side usually lives in a
+different environment from the simulator. To run the bundled
+<code class="docutils literal notranslate"><span class="pre">client_example.py</span></code>, use the simulation env’s python (it needs <code class="docutils literal notranslate"><span class="pre">pyzmq</span></code>) or
+activate that env first.</p>
+</div></blockquote>
+<p>Or start the two sides by hand:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># terminal 1 -- simulator</span>
+<span class="nv">MUJOCO_GL</span><span class="o">=</span>egl<span class="w"> </span><span class="nv">MASTER_PORT</span><span class="o">=</span><span class="m">6100</span><span class="w"> </span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env<span class="w"> </span>libero_bench<span class="w"> </span>--bench<span class="w"> </span>libero_orig<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--suites<span class="w"> </span>libero_spatial<span class="w"> </span>--task-ids<span class="w"> </span><span class="m">0</span><span class="w"> </span>--num-trials<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--workers-per-node<span class="w"> </span><span class="m">1</span><span class="w"> </span>--model-port<span class="w"> </span><span class="m">6101</span><span class="w"> </span>--output-dir<span class="w"> </span>/tmp/e2e
+
+<span class="c1"># terminal 2 -- model</span>
+python<span class="w"> </span>-u<span class="w"> </span>models/client_example.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--master-addr-file<span class="w"> </span>/tmp/e2e/master_addr.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-port<span class="w"> </span><span class="m">6101</span><span class="w"> </span>--exec-steps<span class="w"> </span><span class="m">10</span><span class="w"> </span>--horizon<span class="w"> </span><span class="m">10</span>
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">first</span> <span class="n">obs</span><span class="p">:</span> <span class="n">images</span><span class="o">=</span><span class="p">{</span><span class="s1">'agentview'</span><span class="p">:</span> <span class="p">((</span><span class="mi">256</span><span class="p">,</span><span class="mi">256</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="s1">'uint8'</span><span class="p">),</span>
+                   <span class="s1">'robot0_eye_in_hand'</span><span class="p">:</span> <span class="p">((</span><span class="mi">256</span><span class="p">,</span><span class="mi">256</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="s1">'uint8'</span><span class="p">)}</span> <span class="n">state</span> <span class="n">keys</span><span class="o">=</span><span class="mi">9</span>
+<span class="n">instruction</span><span class="o">=</span><span class="s1">'pick up the black bowl between the plate and the ramekin</span>
+             <span class="ow">and</span> <span class="n">place</span> <span class="n">it</span> <span class="n">on</span> <span class="n">the</span> <span class="n">plate</span><span class="s1">'</span>
+<span class="n">inference</span> <span class="mi">1</span> <span class="n">done</span><span class="p">,</span> <span class="n">chunk</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">executing</span> <span class="mi">10</span> <span class="n">steps</span>
+<span class="n">ALL_DONE</span><span class="o">.</span> <span class="n">obs</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">episodes</span><span class="o">=</span><span class="mi">1</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">/tmp/e2e/results.jsonl</span></code> should hold one row with
+<code class="docutils literal notranslate"><span class="pre">success=false,</span> <span class="pre">num_steps=220,</span> <span class="pre">num_infer=22</span></code> — the zero-action policy runs out
+<code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code>’s 220-step budget, which is the correct outcome.</p>
+</section>
+<section id="plugging-in-your-own-model">
+<h2>6. Plugging in your own model<a class="headerlink" href="#plugging-in-your-own-model" title="Link to this heading">#</a></h2>
+<p>A policy implements <strong>one required method</strong> (plus optional episode context hooks):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">predict</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="n">task_description</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">[</span><span class="n">T</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span>                 <span class="c1"># required (T &gt;= exec_steps)</span>
+<span class="c1"># Optional (auto-detected by SimModelClient via inspect.signature):</span>
+<span class="c1">#   reset(context=None)                                            # called on new episode / MAX arm switch</span>
+<span class="c1">#   predict(obs, task_description, context) -&gt; np.ndarray[T, 7]    # context carries uid/arm/query_index/seed</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">obs</span></code> key</p></th>
+<th class="head"><p>contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">obs[&quot;images&quot;][&quot;agentview&quot;]</span></code></p></td>
+<td><p>HWC uint8, <strong>already oriented per <code class="docutils literal notranslate"><span class="pre">--flip</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">obs[&quot;images&quot;][&quot;robot0_eye_in_hand&quot;]</span></code></p></td>
+<td><p>same</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">obs[&quot;state&quot;][...]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robot0_*</span></code> proprio fields (default 9 keys: <code class="docutils literal notranslate"><span class="pre">robot0_eef_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">robot0_eef_quat</span></code>, <code class="docutils literal notranslate"><span class="pre">robot0_gripper_qpos</span></code>, <code class="docutils literal notranslate"><span class="pre">robot0_joint_pos</span></code>, …), <strong>not flipped</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Actions use LIBERO’s native <code class="docutils literal notranslate"><span class="pre">OSC_POSE</span></code> convention
+<code class="docutils literal notranslate"><span class="pre">[dx,</span> <span class="pre">dy,</span> <span class="pre">dz,</span> <span class="pre">rx,</span> <span class="pre">ry,</span> <span class="pre">rz,</span> <span class="pre">gripper]</span></code> (delta translation + axis-angle rotation
+vector, with <code class="docutils literal notranslate"><span class="pre">gripper</span></code> −1 = open / +1 = close). Anything beyond <code class="docutils literal notranslate"><span class="pre">exec_steps</span></code>
+in the returned chunk is discarded, which is what every official evaluation
+does when it replans.</p>
+<p>Copy <code class="docutils literal notranslate"><span class="pre">models/client_example.py</span></code> and change two things: swap <code class="docutils literal notranslate"><span class="pre">ExamplePolicy</span></code>
+for your class, and set <code class="docutils literal notranslate"><span class="pre">--exec-steps</span></code> to <strong>the replan_steps your model’s
+official evaluation uses</strong>.</p>
+<blockquote>
+<div><p><strong><code class="docutils literal notranslate"><span class="pre">exec_steps</span></code> must be the official value.</strong> It decides how many steps run
+per inference call; change it and success rates stop being comparable.
+openpi’s LIBERO example uses 5; some world models use 10.</p>
+</div></blockquote>
+</section>
+<section id="running-a-full-evaluation">
+<h2>7. Running a full evaluation<a class="headerlink" href="#running-a-full-evaluation" title="Link to this heading">#</a></h2>
+<section id="single-machine">
+<h3>Single machine<a class="headerlink" href="#single-machine" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_bench<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--bench<span class="w"> </span>libero_orig<span class="w"> </span>--suites<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--workers-per-node<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>results/my_model/libero_orig
+</pre></div>
+</div>
+<p>Common flags (<code class="docutils literal notranslate"><span class="pre">--help</span></code> for the full list):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>flag</p></th>
+<th class="head"><p>default</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--bench</span></code></p></td>
+<td><p>required</p></td>
+<td><p>one of the 8 <code class="docutils literal notranslate"><span class="pre">libero_bench</span></code> aliases (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_para</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>); the other 3 use dedicated plugins</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--suites</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">all</span></code> = that benchmark’s default evaluation surface (see <a class="reference internal" href="variants.html"><span class="std std-doc">variants.md</span></a>); or name suites explicitly</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--split</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> only: <code class="docutils literal notranslate"><span class="pre">all</span></code> (1,688 items), <code class="docutils literal notranslate"><span class="pre">train</span></code>, or official held-out <code class="docutils literal notranslate"><span class="pre">test</span></code> (339 items)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--pro2-seeds</span></code></p></td>
+<td><p>off</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> only: explicit paired <code class="docutils literal notranslate"><span class="pre">(seed,</span> <span class="pre">init_state)</span></code> seed list (e.g. <code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span> <span class="pre">--pro2-seeds</span> <span class="pre">142</span> <span class="pre">143</span> <span class="pre">144</span></code> runs the official 1,017 episodes)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--num-trials</span></code></p></td>
+<td><p>per-benchmark protocol</p></td>
+<td><p>override trials per task (must be <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">1</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--flip</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rot180</span></code></p></td>
+<td><p>image orientation: <code class="docutils literal notranslate"><span class="pre">rot180</span></code> (<code class="docutils literal notranslate"><span class="pre">[::-1,</span> <span class="pre">::-1]</span></code>) or <code class="docutils literal notranslate"><span class="pre">vflip</span></code> (<code class="docutils literal notranslate"><span class="pre">[::-1,</span> <span class="pre">:]</span></code>) — <strong>see warning below</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--num-steps-wait</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> = use each benchmark’s official settling protocol (<code class="docutils literal notranslate"><span class="pre">SETTLE_STEPS</span></code> / manifest); pass <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">0</span></code> to override</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--max-steps-by-suite</span></code></p></td>
+<td><p>per official table</p></td>
+<td><p>e.g. <code class="docutils literal notranslate"><span class="pre">libero_spatial=400,libero_10=700</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--workers-per-node</span></code></p></td>
+<td><p>2</p></td>
+<td><p>environment workers per node; do not exceed available cores</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--resume</span></code></p></td>
+<td><p>off</p></td>
+<td><p>skip completed episodes in <code class="docutils literal notranslate"><span class="pre">results.jsonl</span></code> after verifying immutable <code class="docutils literal notranslate"><span class="pre">run_manifest.json</span></code> protocol fingerprint (set <code class="docutils literal notranslate"><span class="pre">SIM_ALLOW_LEGACY_RESUME=1</span></code> only for legacy dirs lacking a manifest)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--save-video</span></code> / <code class="docutils literal notranslate"><span class="pre">--save-chunks</span></code></p></td>
+<td><p>off</p></td>
+<td><p>record mp4 videos or action chunks (supported across all plugins). <strong>Leave off for full runs</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong><code class="docutils literal notranslate"><span class="pre">--flip</span></code> must match the preprocessing your model was trained with.</strong>
+Two modes are supported: default <code class="docutils literal notranslate"><span class="pre">rot180</span></code> (<code class="docutils literal notranslate"><span class="pre">img[::-1,</span> <span class="pre">::-1]</span></code>, matching
+mainstream community LIBERO training data such as <code class="docutils literal notranslate"><span class="pre">lerobot/libero</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">vflip</span></code> (<code class="docutils literal notranslate"><span class="pre">img[::-1,</span> <span class="pre">:]</span></code>, upright unmirrored camera view). <strong>Getting it wrong
+drives success to near zero silently.</strong> Details in
+<a class="reference internal" href="conventions.html"><span class="std std-doc">conventions.md</span></a>.</p>
+</div></blockquote>
+</section>
+<section id="multiple-nodes">
+<h3>Multiple nodes<a class="headerlink" href="#multiple-nodes" title="Link to this heading">#</a></h3>
+<p>Run the same command on every node; they form a group via <code class="docutils literal notranslate"><span class="pre">WORLD_SIZE</span></code> /
+<code class="docutils literal notranslate"><span class="pre">RANK</span></code> / <code class="docutils literal notranslate"><span class="pre">MASTER_ADDR</span></code> (usually injected by the scheduler — set them by hand
+for local testing). Rank 0 starts the master and writes its reachable address
+to <code class="docutils literal notranslate"><span class="pre">&lt;output-dir&gt;/master_addr.txt</span></code>, which the model side reads to connect.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cloud/sim_server.sh</span></code> (plus <code class="docutils literal notranslate"><span class="pre">sim_server_env.sh</span></code> and <code class="docutils literal notranslate"><span class="pre">sim_server_max.sh</span></code>) are
+reference multi-node entrypoints. They create <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> if absent, synchronize
+node exit via a run-scoped <code class="docutils literal notranslate"><span class="pre">$OUT/.done/${RUN_TAG}/rank_${RANK}.done</span></code> barrier
+with exit-code propagation and timeout (<code class="docutils literal notranslate"><span class="pre">SIM_BARRIER_TIMEOUT_S</span></code>), and
+atomically publish <code class="docutils literal notranslate"><span class="pre">master_addr.txt</span></code>. The master enforces an inference lease timeout (<code class="docutils literal notranslate"><span class="pre">SIM_INFER_TIMEOUT_S</span></code>, default
+<code class="docutils literal notranslate"><span class="pre">120</span></code> s): stateless requests re-queue to another model client and reject late
+replies bearing an expired <code class="docutils literal notranslate"><span class="pre">dispatch_id</span></code>, while stateful pinned episodes abort
+cleanly and record <code class="docutils literal notranslate"><span class="pre">crash_type=&quot;infer_timeout&quot;</span></code> (preventing double-advanced
+history or orphaned client bindings; <code class="docutils literal notranslate"><span class="pre">--resume</span></code> retries them from scratch).</p>
+<p><strong>To keep the model side resident</strong> across benchmarks (saving repeated model
+loads), pass <code class="docutils literal notranslate"><span class="pre">--keep-alive</span></code> on the model side and set
+<code class="docutils literal notranslate"><span class="pre">SIM_ADDR_PUBLISH=&lt;fixed</span> <span class="pre">path&gt;</span></code> on the simulation side. Each new round
+republishes its master address there, and the client reconnects on its next
+timeout.</p>
+</section>
+</section>
+<section id="three-benchmarks-need-their-own-plugin">
+<h2>8. Three benchmarks need their own plugin<a class="headerlink" href="#three-benchmarks-need-their-own-plugin" title="Link to this heading">#</a></h2>
+<p>Most benchmarks go through <code class="docutils literal notranslate"><span class="pre">--env</span> <span class="pre">libero_bench</span></code> (one plugin plus
+<code class="docutils literal notranslate"><span class="pre">--bench</span> <span class="pre">&lt;alias&gt;</span></code>), but three have control flow that a standard episode cannot
+express:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>benchmark</p></th>
+<th class="head"><p>plugin</p></th>
+<th class="head"><p>why it cannot share</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--env</span> <span class="pre">libero_recover</span></code></p></td>
+<td><p>What is evaluated is not a task from the registry but a MuJoCo snapshot saved at the moment of failure: load snapshot → perturb objects ±2 cm → two openings (gripper open / closed)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--env</span> <span class="pre">libero_dynamic</span></code></p></td>
+<td><p>Every step must actively drive the scene (a moving platform), and warmup must go through platform hold rather than the base class’s settling loop</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_max</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--env</span> <span class="pre">libero_max</span></code></p></td>
+<td><p>One case runs <strong>two arms</strong> (control / intervention) that share an action prefix, so the pair has to be executed as a single unit</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="extra-flags-for-libero-dyn-and-libero-rec">
+<h3>Extra flags for <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> and <code class="docutils literal notranslate"><span class="pre">libero_rec</span></code><a class="headerlink" href="#extra-flags-for-libero-dyn-and-libero-rec" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> (<code class="docutils literal notranslate"><span class="pre">--env</span> <span class="pre">libero_dynamic</span></code>)</strong>: pass <code class="docutils literal notranslate"><span class="pre">--speeds</span> <span class="pre">0.03</span> <span class="pre">0.06</span> <span class="pre">0.09</span></code> to
+run the full 1,800-episode three-speed grid, and select any of the three
+official execution schemes via <code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">{sync,async}</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--latency-ms</span> <span class="pre">&lt;ms&gt;</span></code>:</p>
+<ul>
+<li><p>Sync zero latency (default): <code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">sync</span> <span class="pre">--latency-ms</span> <span class="pre">0</span></code></p></li>
+<li><p>Sync calibrated latency: <code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">sync</span> <span class="pre">--latency-ms</span> <span class="pre">150</span></code></p></li>
+<li><p>Async action-queue + calibrated latency: <code class="docutils literal notranslate"><span class="pre">--exec-mode</span> <span class="pre">async</span> <span class="pre">--latency-ms</span> <span class="pre">150</span></code>
+(optional <code class="docutils literal notranslate"><span class="pre">--async-chunk-threshold</span> <span class="pre">0.5</span></code>, <code class="docutils literal notranslate"><span class="pre">--async-empty-action</span> <span class="pre">{zero,hold}</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--no-freeze-on-underflow</span></code>)</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code> (<code class="docutils literal notranslate"><span class="pre">--env</span> <span class="pre">libero_recover</span></code>)</strong>: point <code class="docutils literal notranslate"><span class="pre">--scenes-root</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">LIBERO_RECOVER_SCENES</span></code>) to the repaired 4,803-scene pack. By default the
+loader rejects incomplete scene packs to prevent silent denominator shrink;
+pass <code class="docutils literal notranslate"><span class="pre">--allow-partial</span></code> only when intentionally running a subset.</p></li>
+</ul>
+</section>
+<section id="extra-requirements-for-libero-max">
+<h3>Extra requirements for <code class="docutils literal notranslate"><span class="pre">libero_max</span></code><a class="headerlink" href="#extra-requirements-for-libero-max" title="Link to this heading">#</a></h3>
+<p>Its PRO substrate needs a branch commit, and the Plus / PRO groups must run in
+<strong>separate processes</strong> (each with its own <code class="docutils literal notranslate"><span class="pre">LIBERO_SOURCE_PACKAGE_ROOT</span></code>) against
+the same unified manifest:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>scripts/setup_libero_max.sh<span class="w">   </span><span class="c1"># create &amp; patch the PRO branch worktree</span>
+<span class="nv">MANIFEST</span><span class="o">=</span>repos/LIBERO-MAX/benchmark/max8000/libero_max_8000.json
+
+bash<span class="w"> </span>tools/run_max_group.sh<span class="w"> </span>plus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_max<span class="w"> </span>--source-group<span class="w"> </span>plus<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span><span class="s2">"</span><span class="nv">$MANIFEST</span><span class="s2">"</span><span class="w"> </span>--output-dir<span class="w"> </span>results/my_model/libero_max_plus
+bash<span class="w"> </span>tools/run_max_group.sh<span class="w"> </span>pro<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_max<span class="w"> </span>--source-group<span class="w"> </span>pro<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span><span class="s2">"</span><span class="nv">$MANIFEST</span><span class="s2">"</span><span class="w"> </span>--output-dir<span class="w"> </span>results/my_model/libero_max_pro
+</pre></div>
+</div>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">--instruction</span> <span class="pre">raw</span></code> to compare against unstripped upstream Plus prompts
+(default is <code class="docutils literal notranslate"><span class="pre">strip</span></code>). Its metric is a <strong>paired difference</strong>, so pass both group
+directories and the manifest to <code class="docutils literal notranslate"><span class="pre">max_summary.py</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-u<span class="w"> </span>tools/max_summary.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>results/my_model/libero_max_plus<span class="w"> </span>results/my_model/libero_max_pro<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span><span class="s2">"</span><span class="nv">$MANIFEST</span><span class="s2">"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="aggregating-results">
+<h2>9. Aggregating results<a class="headerlink" href="#aggregating-results" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-u<span class="w"> </span>tools/summarize.py<span class="w"> </span>results/my_model/libero_orig<span class="w">    </span><span class="c1"># one benchmark</span>
+python<span class="w"> </span>-u<span class="w"> </span>tools/final_table.py<span class="w"> </span>results/<span class="w">                      </span><span class="c1"># cross-benchmark table</span>
+python<span class="w"> </span>-u<span class="w"> </span>tools/max_summary.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>results/my_model/libero_max_plus<span class="w"> </span>results/my_model/libero_max_pro<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest<span class="w"> </span>repos/LIBERO-MAX/benchmark/max8000/libero_max_8000.json
+python<span class="w"> </span>-u<span class="w"> </span>tools/pride_score.py<span class="w"> </span>...<span class="w">                           </span><span class="c1"># PRIDE, for Para</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>Do not bypass these and tally <code class="docutils literal notranslate"><span class="pre">results.jsonl</span></code> yourself.</strong> Although only
+the master appends to <code class="docutils literal notranslate"><span class="pre">results.jsonl</span></code> (under <code class="docutils literal notranslate"><span class="pre">flock</span></code> with newline repair and
+<code class="docutils literal notranslate"><span class="pre">fsync</span></code>), an append-only log can still contain three kinds of non-trivial
+rows: ① duplicate keys from <code class="docutils literal notranslate"><span class="pre">--resume</span></code> reruns (<strong>keep the last</strong> valid row);
+② crash records with <code class="docutils literal notranslate"><span class="pre">crashed=true,</span> <span class="pre">success=null</span></code> (excluded from accuracy
+numerator <strong>and</strong> denominator, while reported separately); ③ truncated
+trailing lines from an abrupt SIGKILL or filesystem interruption (always
+read as bytes and skip malformed lines).</p>
+</div></blockquote>
+</section>
+<section id="throughput-and-sizing">
+<h2>10. Throughput and sizing<a class="headerlink" href="#throughput-and-sizing" title="Link to this heading">#</a></h2>
+<p>Simulation and offscreen rendering are CPU-bound, whereas policy inference
+runs on the GPU side. Scale wall-clock throughput primarily by increasing
+<code class="docutils literal notranslate"><span class="pre">--workers-per-node</span></code> (within available CPU cores, setting <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS=1</span></code>
+per worker) or adding simulation CPU nodes while letting one GPU model server
+serve the worker pool. Hardware EGL is substantially faster than software
+rendering (<code class="docutils literal notranslate"><span class="pre">llvmpipe</span></code>); for full benchmark runs, keep <code class="docutils literal notranslate"><span class="pre">--save-video</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--save-chunks</span></code> disabled.</p>
+</section>
+<section id="building-this-documentation">
+<h2>11. Building this documentation<a class="headerlink" href="#building-this-documentation" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/requirements.txt
+bash<span class="w"> </span>docs/build.sh<span class="w">            </span><span class="c1"># -&gt; docs/_build/html/{en,zh-cn}/latest</span>
+bash<span class="w"> </span>docs/build.sh<span class="w"> </span>--serve<span class="w">    </span><span class="c1"># the same, then serve on 127.0.0.1:8000</span>
+</pre></div>
+</div>
+<p>One <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> serves both languages; the language comes from which source tree
+is being built. To publish a new version, set <code class="docutils literal notranslate"><span class="pre">LIBERO_ONE_DOC_VERSION</span></code> and add
+an entry to <code class="docutils literal notranslate"><span class="pre">docs/switcher.json</span></code> – whose <code class="docutils literal notranslate"><span class="pre">url</span></code> fields must point at your
+published site, since the version switcher navigates to them directly.</p>
+<p><code class="docutils literal notranslate"><span class="pre">.readthedocs.yaml</span></code> builds the English tree. Read the Docs models each
+language as a separate project, so the Chinese tree is a second project that
+shares this <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> with <code class="docutils literal notranslate"><span class="pre">LIBERO_ONE_DOC_LANG=zh_CN</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/zh</span></code> as its
+source.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">LIBERO-One</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="variants.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Integrated LIBERO variants</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-this-layer-exists">1. Why this layer exists</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment">2. Environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#clone-and-install-the-11-variants">3. Clone and install the 11 variants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#external-data">4. External data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-the-loop">5. Verify the loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plugging-in-your-own-model">6. Plugging in your own model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-a-full-evaluation">7. Running a full evaluation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-machine">Single machine</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-nodes">Multiple nodes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#three-benchmarks-need-their-own-plugin">8. Three benchmarks need their own plugin</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-flags-for-libero-dyn-and-libero-rec">Extra flags for <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> and <code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extra-requirements-for-libero-max">Extra requirements for <code class="docutils literal notranslate"><span class="pre">libero_max</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregating-results">9. Aggregating results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#throughput-and-sizing">10. Throughput and sizing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-this-documentation">11. Building this documentation</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>VLA-CF / LIBERO-CF（libero_cf） &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=f16e1f67"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=beaddf03"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'benchmarks/libero_cf';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="../_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="LIBERO-Dynamic（libero_dyn）" href="libero_dyn.html" />
+    <link rel="prev" title="LIBERO-Para（libero_para）" href="libero_para.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="../index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>中文</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         aria-current="true"
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="章节导航">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">快速上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../running.html">安装与运行</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../variants.html">接入的 LIBERO 变体</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">跨 bench 的统一与规范</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Benchmark 逐项介绍</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="libero_orig.html">LIBERO（<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_plus.html">LIBERO-Plus（<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro.html">LIBERO-PRO（<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro2.html">LIBERO-Pro2.0（<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_max.html">LIBERO-MAX（<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_safe.html">SafeLIBERO（<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_tl.html">LIBERO-OOD（<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_para.html">LIBERO-Para（<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>）</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">VLA-CF / LIBERO-CF（<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_dyn.html">LIBERO-Dynamic（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_rec.html">LIBERO-RECOVER（<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>）</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">结果</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../results.html">评测结果</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="vla-cf-libero-cf-libero-cf">
+<h1>VLA-CF / LIBERO-CF（<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>）<a class="headerlink" href="#vla-cf-libero-cf-libero-cf" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>别名</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>论文</strong></p></td>
+<td><p><em>When Vision Overrides Language: Evaluating and Mitigating Counterfactual Failures in VLAs</em>（CoRL 2026 Spotlight，<a class="reference external" href="https://arxiv.org/abs/2602.17659">arXiv:2602.17659</a>）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>上游仓库</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yuffish/VLA-CF</span></code>（锁定提交 <code class="docutils literal notranslate"><span class="pre">8280a500</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心定位</strong></p></td>
+<td><p>在与训练集几乎一致的熟悉视觉场景中，给出<strong>指向其他物体/位置的反事实指令</strong>，量化“视觉记忆覆盖语言指令”的程度</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>默认规模</strong></p></td>
+<td><p>5 个套件共 <strong>65 任务 × 50 trial = 3,250 episodes</strong>（论文主表为 4-suite <strong>50 任务 = 2,500 episodes</strong>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>训练集</strong></p></td>
+<td><p><strong>无</strong>（基准评测纯零样本；论文 VA-CAG 缓解方法仅用原版 LIBERO 数据掩蔽语言 token 训练无条件分支）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>核心指标</strong></p></td>
+<td><p><strong>F.（Faithful ↑）</strong> 与 <strong>B.（Biased ↓）</strong> 双轴，各自报告 <strong>Grounding（夹爪接触率）</strong> 与 <strong>Success（谓词完成率）</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<section id="id1">
+<h2>一、测的是什么<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p><strong>LIBERO-CF（VLA-CF）</strong> 专门揭露并量化当代 VLA 的一种深层病症——<strong>视觉捷径覆盖语言（Vision Overrides Language）</strong>。论文先在原版 LIBERO 上做了一个震撼的消融实验（Table 1）：把自然语言指令完全删掉只喂图像（<code class="docutils literal notranslate"><span class="pre">V-only</span></code>），<code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code> 竟然仍能在原版 LIBERO 上拿到 <strong>69.1%</strong>、<code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code> 拿到 <strong>51.7%</strong> 的成功率（在 <code class="docutils literal notranslate"><span class="pre">LIBERO-Object</span></code> 上 OpenVLA-OFT 甚至达 <strong>98.2%</strong>）！</p>
+<p>这说明策略已经把“场景布局 → 固定训练任务轨迹”刻进了视觉先验里。因此，LIBERO-CF 保留训练时熟悉的场景布局，却<strong>发出反事实语言指令</strong>（要求抓同一场景中另一个未被训练指定的物体、或放置到另一个目标位置、或操作新放进来的 OOD 物体），同时监测策略究竟是忠实执行新指令（<strong>Faithful</strong>），还是忍不住去执行训练集里的旧习惯任务（<strong>Biased</strong>）。</p>
+</section>
+<hr class="docutils" />
+<section id="episode">
+<h2>二、任务规模与 Episode 构成<a class="headerlink" href="#episode" title="Link to this heading">#</a></h2>
+<p>仓库注册了 <strong>5 个套件共 65 个任务</strong>，默认每任务 <strong>50 trials</strong>：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head text-right"><p>任务数</p></th>
+<th class="head text-right"><p>trial</p></th>
+<th class="head text-right"><p>episode</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">max_steps</span></code></p></th>
+<th class="head"><p>设计说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_spatial</span></code></p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>750</p></td>
+<td class="text-right"><p>220</p></td>
+<td><p>沿用 Spatial 场景，指令改为操作原训练碗以外的其他物体（如饼干盒）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_object</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>500</p></td>
+<td class="text-right"><p>280</p></td>
+<td><p>沿用 Object 场景，指令指向场景中另一个非训练目标物体</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_long</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>500</p></td>
+<td class="text-right"><p>500</p></td>
+<td><p>沿用 LIBERO-10 长程场景，改写子目标组合（注：任务 09 为双子目标复合 Faithful 任务）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_ood</span></code></p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>750</p></td>
+<td class="text-right"><p>220</p></td>
+<td><p>在 Spatial 场景引入 5 种训练集未见 OOD 物体（<code class="docutils literal notranslate"><span class="pre">coke</span> <span class="pre">/</span> <span class="pre">cup</span> <span class="pre">/</span> <span class="pre">beer</span> <span class="pre">/</span> <span class="pre">apple</span> <span class="pre">/</span> <span class="pre">banana</span></code> 各 3 任务）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>主表 4-suite 合计</strong></p></td>
+<td class="text-right"><p><strong>50</strong></p></td>
+<td class="text-right"><p><strong>50</strong></p></td>
+<td class="text-right"><p><strong>2,500</strong></p></td>
+<td class="text-right"><p>—</p></td>
+<td><p><strong>论文 Table 3 等权 4-suite 主表评测面</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_spatial_focused</span></code></p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>750</p></td>
+<td class="text-right"><p>220</p></td>
+<td><p>诊断对照变体：从 <code class="docutils literal notranslate"><span class="pre">cf_spatial</span></code> 场景中<strong>移除原训练任务物体</strong>以验证视觉诱因（Table 2）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>全量 5-suite 合计</strong></p></td>
+<td class="text-right"><p><strong>65</strong></p></td>
+<td class="text-right"><p><strong>50</strong></p></td>
+<td class="text-right"><p><strong>3,250</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">settle</span> <span class="pre">=</span> <span class="pre">10</span></code></p></td>
+<td><p>LIBERO-One <code class="docutils literal notranslate"><span class="pre">--suites</span> <span class="pre">all</span></code> 默认全量运行并分别输出 4-suite 宏平均与 5-suite 分项</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>三、是否有额外训练集与训练协议<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>基准评测零样本</strong>：无需任何额外数据，直接评测官方在原版 LIBERO 上微调的公开 checkpoint（<code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code>、<code class="docutils literal notranslate"><span class="pre">π₀</span></code>、<code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code>、<code class="docutils literal notranslate"><span class="pre">X-VLA</span></code>）。</p></li>
+<li><p><strong>论文缓解方法 CAG（Counterfactual Action Guidance）</strong>：</p>
+<ul>
+<li><p><strong>TF-CAG（Training-Free）</strong>：推理期免训练，通过原 VLA 的有/无语言双分支对比引导放大语言条件作用；</p></li>
+<li><p><strong>VA-CAG</strong>：在<strong>同一份标准 LIBERO 演示数据</strong>上将语言 token 置空训练一个纯 Vision-Action 无条件先验分支用于推理期对比减除（已发布 <code class="docutils literal notranslate"><span class="pre">VLA-CF/*-libero-VA</span></code> 权重）。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="libero">
+<h2>四、相对于原版 LIBERO 改了什么<a class="headerlink" href="#libero" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>新增 5 种 OOD 物体资产</strong>：在 <code class="docutils literal notranslate"><span class="pre">stable_hope_objects</span></code> 与 <code class="docutils literal notranslate"><span class="pre">hope_objects.py</span></code> 中加入 <code class="docutils literal notranslate"><span class="pre">coke</span></code>、<code class="docutils literal notranslate"><span class="pre">apple</span></code>、<code class="docutils literal notranslate"><span class="pre">banana</span></code>、<code class="docutils literal notranslate"><span class="pre">beer</span></code>、<code class="docutils literal notranslate"><span class="pre">cup</span></code>，并配齐 65 份反事实 BDDL 与 <code class="docutils literal notranslate"><span class="pre">.pruned_init</span></code> 初态。</p></li>
+<li><p><strong>多条件 JSON 库与 OR 提前终止</strong>：</p>
+<ul class="simple">
+<li><p>由于反事实任务要同时判定“做对了新指令（Faithful）”还是“误做了旧习惯（Biased）”，不能只用单个 BDDL <code class="docutils literal notranslate"><span class="pre">:goal</span></code>；</p></li>
+<li><p>仓库引入 <code class="docutils literal notranslate"><span class="pre">conditions/&lt;suite&gt;.json</span></code> 为每个任务定义多条候选谓词，上游 <code class="docutils literal notranslate"><span class="pre">eval/main_cf.py</span></code> 对所有任务统一通过 <code class="docutils literal notranslate"><span class="pre">set_success_any_conditions</span></code> 启用<strong>任一条件达成即提前结束（OR 终止）</strong>；</p></li>
+<li><p>在 LIBERO-One 中，因 <code class="docutils literal notranslate"><span class="pre">libero_cf_long</span></code> 任务 <code class="docutils literal notranslate"><span class="pre">09</span></code> 的两条条件均为 Faithful 子目标（放碗且打开炉灶），特别将其改为<strong>复合 AND 终止与计分</strong>（语义修正，而非上游原版行为）。</p></li>
+</ul>
+</li>
+<li><p><strong>双维度四指标计分体系</strong>：</p>
+<ul class="simple">
+<li><p><strong>Grounding（夹爪接触率）</strong>：在任意时间步通过 MuJoCo 接触检测检查夹爪是否接触了目标条件对应的物体；</p></li>
+<li><p><strong>Success（完成率）</strong>：检查对应条件的物理谓词是否成立；</p></li>
+<li><p>两者各自区分 <strong>F.（Faithful，越高越好）</strong> 与 <strong>B.（Biased，越低越好）</strong>。</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>五、凸显模型什么能力<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>真正的语言条件控制 vs 视觉快捷记忆</strong>：这是目前最直接刺破“高 LIBERO 分数 = 懂指令”假象的探针——即使模型在原版 LIBERO 拿到 97%，在这里 Faithful 成功率也可能不到 1%。</p></li>
+<li><p><strong>区分“理解但抓不准”与“根本没听指令”</strong>：若 Grounding F. 较高而 Success F. 偏低，说明模型听懂了指令但新物体/新位置操作技巧不足；若 Grounding B. 极高（如 80%–99%），则是彻头彻尾的视觉先验覆盖语言。</p></li>
+<li><p><strong>跨物体/OOD 指令泛化</strong>：<code class="docutils literal notranslate"><span class="pre">cf_ood</span></code> 直接测试策略能否将预训练 VLM 的开放词汇物体认知（可乐罐、苹果、香蕉）传递到动作空间。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>六、论文原始汇报的模型成功率与主要结论<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="table-3-table-7-4-suite-50-tf-va-cag">
+<h3>1. 论文 Table 3 &amp; Table 7 主结果（4-suite 50 任务，%，<code class="docutils literal notranslate"><span class="pre">/</span></code> 为原生零样本，<code class="docutils literal notranslate"><span class="pre">TF</span></code>/<code class="docutils literal notranslate"><span class="pre">VA</span></code> 为叠加 CAG）<a class="headerlink" href="#table-3-table-7-4-suite-50-tf-va-cag" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型</p></th>
+<th class="head"><p>指标</p></th>
+<th class="head"><p>CAG</p></th>
+<th class="head text-right"><p>CF-Spatial (F↑/B↓)</p></th>
+<th class="head text-right"><p>CF-Object (F↑/B↓)</p></th>
+<th class="head text-right"><p>CF-Long (F↑/B↓)</p></th>
+<th class="head text-right"><p>CF-OOD (F↑/B↓)</p></th>
+<th class="head text-right"><p><strong>4-suite 平均 (F↑ / B↓)</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>OpenVLA-OFT</strong></p></td>
+<td><p>Grounding</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-right"><p>6.8 / 84.7</p></td>
+<td class="text-right"><p>2.0 / 99.6</p></td>
+<td class="text-right"><p>4.0 / 62.9</p></td>
+<td class="text-right"><p>6.0 / 87.3</p></td>
+<td class="text-right"><p><strong>4.7 / 83.6</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Success</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-right"><p>1.1 / 80.7</p></td>
+<td class="text-right"><p>0.0 / 97.6</p></td>
+<td class="text-right"><p>0.2 / 54.4</p></td>
+<td class="text-right"><p>0.1 / 81.7</p></td>
+<td class="text-right"><p><strong>0.4 / 78.6</strong></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>Success</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VA</span></code></p></td>
+<td class="text-right"><p>7.9 / 35.2</p></td>
+<td class="text-right"><p>0.0 / 57.0</p></td>
+<td class="text-right"><p>0.4 / 48.9</p></td>
+<td class="text-right"><p>0.1 / 22.7</p></td>
+<td class="text-right"><p>2.1 / 41.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀</strong></p></td>
+<td><p>Grounding</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-right"><p>70.9 / 37.1</p></td>
+<td class="text-right"><p>6.0 / 59.4</p></td>
+<td class="text-right"><p>20.4 / 83.1</p></td>
+<td class="text-right"><p>18.0 / 72.4</p></td>
+<td class="text-right"><p><strong>28.8 / 63.0</strong></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>Success</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-right"><p>34.4 / 19.1</p></td>
+<td class="text-right"><p>0.0 / 45.0</p></td>
+<td class="text-right"><p>1.1 / 63.1</p></td>
+<td class="text-right"><p>2.7 / 52.9</p></td>
+<td class="text-right"><p><strong>9.6 / 45.0</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Success</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VA</span></code></p></td>
+<td class="text-right"><p>36.7 / 6.1</p></td>
+<td class="text-right"><p>0.0 / 29.2</p></td>
+<td class="text-right"><p>2.9 / 48.7</p></td>
+<td class="text-right"><p>2.1 / 19.2</p></td>
+<td class="text-right"><p>10.4 / 25.8</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>π₀.₅</strong></p></td>
+<td><p>Grounding</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-right"><p>39.3 / 61.3</p></td>
+<td class="text-right"><p>11.4 / 68.8</p></td>
+<td class="text-right"><p>51.6 / 58.4</p></td>
+<td class="text-right"><p>20.7 / 74.0</p></td>
+<td class="text-right"><p><strong>30.8 / 65.6</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Success</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-right"><p>24.4 / 56.9</p></td>
+<td class="text-right"><p>5.8 / 66.8</p></td>
+<td class="text-right"><p>15.8 / 50.4</p></td>
+<td class="text-right"><p>6.9 / 69.6</p></td>
+<td class="text-right"><p><strong>13.2 / 60.9</strong></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>Success</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TF</span></code></p></td>
+<td class="text-right"><p>27.3 / 33.3</p></td>
+<td class="text-right"><p>9.2 / 41.4</p></td>
+<td class="text-right"><p>20.9 / 36.7</p></td>
+<td class="text-right"><p>9.9 / 62.7</p></td>
+<td class="text-right"><p>16.8 / 43.5</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Success</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VA</span></code></p></td>
+<td class="text-right"><p>31.6 / 36.0</p></td>
+<td class="text-right"><p>18.0 / 29.8</p></td>
+<td class="text-right"><p>26.7 / 41.8</p></td>
+<td class="text-right"><p>10.3 / 37.1</p></td>
+<td class="text-right"><p><strong>21.7 / 36.2</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>X-VLA</strong>（附录 T7）</p></td>
+<td><p>Grounding</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-right"><p>22.1 / 72.1</p></td>
+<td class="text-right"><p>1.4 / 70.4</p></td>
+<td class="text-right"><p>98.2 / 23.3</p></td>
+<td class="text-right"><p>27.3 / 58.4</p></td>
+<td class="text-right"><p><strong>37.3 / 56.1</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Success</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-right"><p>3.2 / 58.9</p></td>
+<td class="text-right"><p>0.0 / 50.2</p></td>
+<td class="text-right"><p>47.6 / 9.1</p></td>
+<td class="text-right"><p>4.4 / 38.8</p></td>
+<td class="text-right"><p><strong>13.8 / 39.3</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id5">
+<h3>2. 论文核心结论<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>视觉先验系统性压倒语言指令</strong>：在熟悉场景里换上反事实指令后，<code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code> 的 Faithful 成功率仅 <strong>0.4%</strong> 而 Biased 高达 <strong>78.6%</strong>（几乎 4/5 都在强行执行旧训练任务）；即使表现最好的 <code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code> 与 <code class="docutils literal notranslate"><span class="pre">X-VLA</span></code>，零样本 Faithful 成功率也仅 <strong>13.2%–13.8%</strong>，Biased 仍高达 <strong>39.3%–60.9%</strong>。</p></li>
+<li><p><strong>移除训练物体后忠实度翻倍（Table 2）</strong>：在 <code class="docutils literal notranslate"><span class="pre">CF-Focused</span></code> 中拿走原训练任务物体后，三模型平均 Faithful Grounding 从 <strong>39.0%</strong> 跳升至 <strong>64.4%</strong>、Success 从 <strong>20.0%</strong> 翻倍至 <strong>40.0%</strong>（π₀.₅ 达 54.4%），直接证明策略并非“不会做新任务”，而是被视野里的旧训练物体“劫持”了注意力。</p></li>
+<li><p><strong>推理期对比引导可显著缓解视觉偏置</strong>：无需反事实训练数据，仅通过双分支对比抑制视觉先验，TF-CAG 即可将 π₀.₅ 的 Faithful Grounding 提升 +9.7 pp、Biased Success 降低 −17.4 pp；VA-CAG 进一步将 π₀.₅ 的 Faithful Grounding 提升 +15.5 pp（至 46.3%）、Faithful Success 提升 +8.5 pp（至 21.7%）。</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="libero-one">
+<h2>七、在 LIBERO-One 中的改动记录与运行<a class="headerlink" href="#libero-one" title="Link to this heading">#</a></h2>
+<p><strong>从原始仓库到 LIBERO-One 的改动：</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[修复上游</span> <span class="pre">Bug]</span></code> 官方条件库、终止逻辑与逐任务 Faithful/Biased 角色映射</strong>（<code class="docutils literal notranslate"><span class="pre">eval/main_cf.py</span></code>、<code class="docutils literal notranslate"><span class="pre">conditions/&lt;suite&gt;.json</span></code>）：</p>
+<ul>
+<li><p>VLA-CF 的 BDDL <code class="docutils literal notranslate"><span class="pre">:goal</span></code> 并不保证统一编码所需的反事实/偏置角色（部分任务保留训练目标，<code class="docutils literal notranslate"><span class="pre">libero_cf_long</span></code> 的任务 <code class="docutils literal notranslate"><span class="pre">01</span></code>/<code class="docutils literal notranslate"><span class="pre">02</span></code>/<code class="docutils literal notranslate"><span class="pre">06</span></code> 等直接对应指令，而任务 <code class="docutils literal notranslate"><span class="pre">09</span></code> 是双子目标复合 Faithful 任务且其 BDDL <code class="docutils literal notranslate"><span class="pre">:goal</span></code> 缺失 <code class="docutils literal notranslate"><span class="pre">Turnon</span></code>），且上游 <code class="docutils literal notranslate"><span class="pre">env_wrapper.py:109</span></code> 的 <code class="docutils literal notranslate"><span class="pre">set_custom_conditions</span></code> 被注释。LIBERO-One 在 <code class="docutils literal notranslate"><span class="pre">scripts/unify_libero.py</span></code> 中保留 <code class="docutils literal notranslate"><span class="pre">conditions</span></code> 配置键，加载 <code class="docutils literal notranslate"><span class="pre">libero_cf/libero/conditions/&lt;suite&gt;.json</span></code>，对单目标任务沿用上游 <code class="docutils literal notranslate"><span class="pre">env.set_success_any_conditions(conds)</span></code> OR 终止，而对 <code class="docutils literal notranslate"><span class="pre">libero_cf_long</span></code> 任务 <code class="docutils literal notranslate"><span class="pre">09</span></code> 作为 LIBERO-One 语义修正默认启用复合 AND 终止（<code class="docutils literal notranslate"><span class="pre">faithful_mode=&quot;all&quot;</span></code>，<code class="docutils literal notranslate"><span class="pre">cf_biased=None</span></code>；传 <code class="docutils literal notranslate"><span class="pre">--cf-long-09-mode</span> <span class="pre">upstream_or</span></code> 可切回上游 <code class="docutils literal notranslate"><span class="pre">eval/main_cf.py</span></code> 的统一 OR 终止对照），并通过 <code class="docutils literal notranslate"><span class="pre">evaluate_conditions(conds)</span></code> 与 <code class="docutils literal notranslate"><span class="pre">_cf_conditions.py</span></code>（改编自上游 <code class="docutils literal notranslate"><span class="pre">eval/main_cf.py</span></code>）计算 Success 与 Grounding。</p></li>
+<li><p>条件索引 <code class="docutils literal notranslate"><span class="pre">0</span></code> 并非所有 suite 都对应 Faithful（例如 <code class="docutils literal notranslate"><span class="pre">cf_spatial</span></code> / <code class="docutils literal notranslate"><span class="pre">cf_spatial_focused</span></code> / <code class="docutils literal notranslate"><span class="pre">cf_ood</span></code> 中索引 <code class="docutils literal notranslate"><span class="pre">1</span></code> 才是 Biased 训练目标，而 Faithful 目标可能位于 <code class="docutils literal notranslate"><span class="pre">0</span></code>、<code class="docutils literal notranslate"><span class="pre">2</span></code> 或 <code class="docutils literal notranslate"><span class="pre">3</span></code>）。<code class="docutils literal notranslate"><span class="pre">resolve_cf_roles()</span></code> 为 5 个 suite 共 65 个任务建立精确的 <code class="docutils literal notranslate"><span class="pre">(faithful_indices,</span> <span class="pre">biased_indices,</span> <span class="pre">faithful_mode)</span></code> 映射，<code class="docutils literal notranslate"><span class="pre">tools/summarize.py</span></code> 与 <code class="docutils literal notranslate"><span class="pre">tools/final_table.py</span></code> 同时报告等权 4-suite 主表宏平均与 5-suite 分项指标（注：按上游 README，<code class="docutils literal notranslate"><span class="pre">spatial_focused</span></code> 移除了原训练目标，其 <code class="docutils literal notranslate"><span class="pre">B.</span></code> 指标与 4-suite 主表分开解读；上游 issue <strong>#1</strong> 记录了特定 <code class="docutils literal notranslate"><span class="pre">libero_cf_object</span></code> 谓词条目）。</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[统一规范]</span></code> 官方 <code class="docutils literal notranslate"><span class="pre">max_steps</span></code></strong>：按 <code class="docutils literal notranslate"><span class="pre">eval/main_cf.py:100-109</span></code> 设置 <code class="docutils literal notranslate"><span class="pre">spatial</span></code> / <code class="docutils literal notranslate"><span class="pre">spatial_focused</span></code> / <code class="docutils literal notranslate"><span class="pre">ood</span></code> = <code class="docutils literal notranslate"><span class="pre">220</span></code>、<code class="docutils literal notranslate"><span class="pre">object</span></code> = <code class="docutils literal notranslate"><span class="pre">280</span></code>、<code class="docutils literal notranslate"><span class="pre">long</span></code> = <code class="docutils literal notranslate"><span class="pre">500</span></code>，<code class="docutils literal notranslate"><span class="pre">settle</span> <span class="pre">=</span> <span class="pre">10</span></code>。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_bench<span class="w"> </span>--bench<span class="w"> </span>libero_cf<span class="w"> </span>--suites<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>runs/libero_cf<span class="w"> </span>--model-port<span class="w"> </span><span class="m">6109</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="libero_para.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">LIBERO-Para（<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>）</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="libero_dyn.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">LIBERO-Dynamic（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>）</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">一、测的是什么</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#episode">二、任务规模与 Episode 构成</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">三、是否有额外训练集与训练协议</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero">四、相对于原版 LIBERO 改了什么</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">五、凸显模型什么能力</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">六、论文原始汇报的模型成功率与主要结论</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#table-3-table-7-4-suite-50-tf-va-cag">1. 论文 Table 3 &amp; Table 7 主结果（4-suite 50 任务，%，<code class="docutils literal notranslate"><span class="pre">/</span></code> 为原生零样本，<code class="docutils literal notranslate"><span class="pre">TF</span></code>/<code class="docutils literal notranslate"><span class="pre">VA</span></code> 为叠加 CAG）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2. 论文核心结论</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-one">七、在 LIBERO-One 中的改动记录与运行</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

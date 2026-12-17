@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>LIBERO-Pro2.0 (libero_pro2) &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=91d07486"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'benchmarks/libero_pro2';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="../_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LIBERO-MAX (libero_max)" href="libero_max.html" />
+    <link rel="prev" title="LIBERO-PRO (libero_pro)" href="libero_pro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="../index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>English</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         aria-current="true"
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../running.html">Install and run</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../variants.html">Integrated LIBERO variants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Cross-benchmark conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Benchmark Profiles</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="libero_orig.html">LIBERO (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_plus.html">LIBERO-Plus (<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro.html">LIBERO-PRO (<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LIBERO-Pro2.0 (<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_max.html">LIBERO-MAX (<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_safe.html">SafeLIBERO (<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_tl.html">LIBERO-OOD (<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_para.html">LIBERO-Para (<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_cf.html">VLA-CF / LIBERO-CF (<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_dyn.html">LIBERO-Dynamic (<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_rec.html">LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../results.html">Benchmark results</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="libero-pro2-0-libero-pro2">
+<h1>LIBERO-Pro2.0 (<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>)<a class="headerlink" href="#libero-pro2-0-libero-pro2" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Alias</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Paper</strong></p></td>
+<td><p><em>LIBERO-Pro2.0: A Benchmark for Evaluating the Robustness of Embodied Foundation Models</em> (<a class="reference external" href="https://arxiv.org/abs/2610.24587">arXiv:2610.24587</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Upstream repo</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LIBERO-Pro-Team/LIBERO-Pro2.0</span></code> (pinned <code class="docutils literal notranslate"><span class="pre">4e77e764</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Focus</strong></p></td>
+<td><p>Full-spectrum robustness across <strong>42 perturbations (22 static + 20 runtime)</strong> spanning 6 axes for VLAs and WAMs</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default scale</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">all</span></code>: <strong>1,688 episodes</strong> (40 base + 863 static + 785 dynamic); <code class="docutils literal notranslate"><span class="pre">test</span></code> split: <strong>339 items</strong> (<code class="docutils literal notranslate"><span class="pre">×</span> <span class="pre">3</span></code> paired-seed example = <strong>1,017 episodes</strong>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Training data</strong></p></td>
+<td><p>Main leaderboard is zero-shot; optional 32-task training set (<code class="docutils literal notranslate"><span class="pre">40,470</span></code> stored / <code class="docutils literal notranslate"><span class="pre">37,396</span></code> unique privileged-oracle trajectories)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Core metrics</strong></p></td>
+<td><p>Static &amp; Runtime mean SR over valid suite–perturbation entries, 6-axis category breakdowns, Base SR, and drop <code class="docutils literal notranslate"><span class="pre">Δ</span> <span class="pre">=</span> <span class="pre">Avg</span> <span class="pre">−</span> <span class="pre">Base</span></code> (pp)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<section id="what-it-tests">
+<h2>1. What It Tests<a class="headerlink" href="#what-it-tests" title="Link to this heading">#</a></h2>
+<p><strong>LIBERO-Pro2.0</strong> extends LIBERO-PRO from <strong>static pre-rollout distribution shifts</strong> to <strong>runtime mid-execution interventions</strong>. Validated across 6 rounds of human review (19,776 rollouts inspected), it systematically evaluates VLAs, World-Action Models (WAMs), and robustness-oriented policies on generalization, closed-loop feedback utilization, and runtime recovery.</p>
+</section>
+<hr class="docutils" />
+<section id="scale-42-perturbation-types-and-splits">
+<h2>2. Scale, 42 Perturbation Types, and Splits<a class="headerlink" href="#scale-42-perturbation-types-and-splits" title="Link to this heading">#</a></h2>
+<p>Driven by <code class="docutils literal notranslate"><span class="pre">assets/task_manifest.json</span></code> (1,688 SHA-256 verified BDDLs across <code class="docutils literal notranslate"><span class="pre">spatial</span></code> 422, <code class="docutils literal notranslate"><span class="pre">object</span></code> 430, <code class="docutils literal notranslate"><span class="pre">goal</span></code> 408, <code class="docutils literal notranslate"><span class="pre">libero_10</span></code> 428):</p>
+<section id="leaderboard-axes-42-perturbation-codes-paper-tables-1-2">
+<h3>6 leaderboard axes &amp; 42 perturbation codes (Paper Tables 1 &amp; 2)<a class="headerlink" href="#leaderboard-axes-42-perturbation-codes-paper-tables-1-2" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Axis</p></th>
+<th class="head"><p>Static shifts (22 types, 863 instances)</p></th>
+<th class="head"><p>Runtime interventions (20 types, 785 instances)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Condition</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S01–S05,</span> <span class="pre">S07–S09</span></code> (target/receiver pose, support riser, swap, barrier panel, geometry, scale, clearance)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D01–D06</span></code> (pre-/post-grasp target teleport, receiver obstacle, moving occlusion screen, path obstacle, distractor motion)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Environment</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S06,</span> <span class="pre">S10–S14,</span> <span class="pre">S22</span></code> (asset replacement, clutter/similar distractors, occlusion screen, color/texture, contrast, tabletop texture)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D07–D09</span></code> (camera jitter/drift, camera blackout &amp; recovery, lighting/exposure shift &amp; recovery)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Observation</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S15–S16,</span> <span class="pre">S19</span></code> (camera extrinsics, intrinsics/FOV/crop/distortion, compression/noise/blur/glare)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D10–D13</span></code> (frame drop/freeze, state freeze, latency spike, action-delay jitter)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Execution</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S20</span></code> (fixed latency / constrained action window)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D14–D16</span></code> (action drop/repeat, stale action chunk, ~6-step bounded action takeover)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Robot</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S17–S18</span></code> (initial joint/gripper pose shift, base/TCP/joint calibration bias)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D17–D19</span></code> (grasp slip/retract, mid-transport drop, collision-induced joint displacement)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Language</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">S21</span></code> (initial prompt semantic rewrite)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D20</span></code> (mid-episode equivalent instruction rephrasing/clarification)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="train-test-split-assets-benchmark-split-v1-json">
+<h3>Train / Test split (<code class="docutils literal notranslate"><span class="pre">assets/benchmark_split_v1.json</span></code>)<a class="headerlink" href="#train-test-split-assets-benchmark-split-v1-json" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">all</span></code></strong>: all 40 base tasks = <strong>1,688 items</strong> (40 base + 863 static + 785 dynamic).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span></code> (official leaderboard split)</strong>: 8 held-out base tasks (2 per suite) = <strong>339 items</strong> (8 base + 172 static + 159 dynamic). Running the upstream README’s 3 paired <code class="docutils literal notranslate"><span class="pre">(seed,</span> <span class="pre">init_state)</span></code> schedule <code class="docutils literal notranslate"><span class="pre">(142,0),</span> <span class="pre">(143,1),</span> <span class="pre">(144,2)</span></code> yields <strong>1,017 episodes</strong> (upstream <code class="docutils literal notranslate"><span class="pre">docs/remote-evaluation-guide.md</span></code> also documents a 30-seed schedule).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">train</span></code></strong>: 32 base tasks = 1,349 items.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="training-data-and-protocol">
+<h2>3. Training Data and Protocol<a class="headerlink" href="#training-data-and-protocol" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Main leaderboard (zero-shot)</strong>: all 17 evaluated checkpoints are publicly released LIBERO checkpoints (note: <code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT+</span></code> uses LIBERO-Plus data; the 8 held-out tasks are held out only from Pro2.0’s perturbation training set, not from vanilla LIBERO).</p></li>
+<li><p><strong>Optional perturbation training set</strong>: <a class="reference external" href="https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train"><code class="docutils literal notranslate"><span class="pre">zhouxueyang/LIBERO-Pro2.0-Train</span></code></a> covers the 32 train base tasks (1,349 instances) with <strong>40,470 stored trajectories</strong> (<strong>37,396 unique source trajectories</strong> after deduplicating declared fanout copies), generated by a <strong>privileged-state oracle</strong> (non-human) and used in Paper Table 6 transfer experiments.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="what-changed-relative-to-vanilla-libero">
+<h2>4. What Changed Relative to Vanilla LIBERO<a class="headerlink" href="#what-changed-relative-to-vanilla-libero" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Manifest + schema v6 BDDLs</strong>: replaces the legacy registry with <code class="docutils literal notranslate"><span class="pre">task_manifest.json</span></code> and inline <code class="docutils literal notranslate"><span class="pre">(:perturbation_config</span> <span class="pre">(:schema_version</span> <span class="pre">6)</span> <span class="pre">...)</span></code> metadata.</p></li>
+<li><p><strong>Runtime perturbation engine</strong>: adds <code class="docutils literal notranslate"><span class="pre">nonphysical_perturbations.py</span></code> (6,215 lines, <code class="docutils literal notranslate"><span class="pre">NonPhysicalPerturbationRuntime</span></code>) injecting and restoring scene, camera, obstacle, latency/frame-freeze, grasp-failure, and <code class="docutils literal notranslate"><span class="pre">D20</span></code> mid-episode language changes at every <code class="docutils literal notranslate"><span class="pre">before_simulation_step</span></code>.</p></li>
+<li><p><strong>New assets</strong>: <code class="docutils literal notranslate"><span class="pre">assets.zip</span></code> from HF <code class="docutils literal notranslate"><span class="pre">zhouxueyang/LIBERO-Pro2.0-Eval</span></code> adds YCB/PRL objects plus <code class="docutils literal notranslate"><span class="pre">support_riser</span></code>, <code class="docutils literal notranslate"><span class="pre">barrier_panel</span></code>, and <code class="docutils literal notranslate"><span class="pre">occlusion_screen</span></code>.</p></li>
+<li><p><strong>Upstream trigger caveat (Issue #7)</strong>: <code class="docutils literal notranslate"><span class="pre">D18</span></code>, <code class="docutils literal notranslate"><span class="pre">D17</span></code>, and grasp-gated <code class="docutils literal notranslate"><span class="pre">D03</span></code> check <code class="docutils literal notranslate"><span class="pre">previous_action[-1]</span> <span class="pre">&gt;</span> <span class="pre">0.0</span></code> while <code class="docutils literal notranslate"><span class="pre">0</span></code> means gripper hold, which can skip triggers on hold trajectories. LIBERO-One intentionally preserves upstream trigger logic for comparability and logs <code class="docutils literal notranslate"><span class="pre">perturbation_triggered</span></code>, <code class="docutils literal notranslate"><span class="pre">perturbation_trigger_step</span></code>, and <code class="docutils literal notranslate"><span class="pre">language_history</span></code> per episode.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="capabilities-highlighted">
+<h2>5. Capabilities Highlighted<a class="headerlink" href="#capabilities-highlighted" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Nominal-to-robustness ranking reversals</strong>: exposes models with &gt;97% nominal Base SR that collapse under camera calibration, static latency, or dynamic interventions.</p></li>
+<li><p><strong>Online closed-loop feedback utilization</strong>: separates policies that re-plan after object teleports or grasp failures from open-loop chunk playback.</p></li>
+<li><p><strong>Temporal &amp; latency tolerance</strong>: <code class="docutils literal notranslate"><span class="pre">S20</span></code> sharply separates delay-aware architectures (<code class="docutils literal notranslate"><span class="pre">LingBot-VA</span></code>, <code class="docutils literal notranslate"><span class="pre">X-VLA</span></code>) from standard policies.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="paper-reported-results-and-key-conclusions">
+<h2>6. Paper-Reported Results and Key Conclusions<a class="headerlink" href="#paper-reported-results-and-key-conclusions" title="Link to this heading">#</a></h2>
+<section id="representative-policies-from-paper-tables-1-2-17-policy-leaderboard-excerpt-sr">
+<h3>Representative policies from Paper Tables 1 &amp; 2 (17-policy leaderboard excerpt, SR %)<a class="headerlink" href="#representative-policies-from-paper-tables-1-2-17-policy-leaderboard-excerpt-sr" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Policy (Type)</p></th>
+<th class="head text-right"><p>Base</p></th>
+<th class="head text-right"><p><strong>Static Avg (Δ)</strong></p></th>
+<th class="head"><p>Static Cond/Env/Obs/Exec/Rob/Lang</p></th>
+<th class="head text-right"><p><strong>Runtime Avg (Δ)</strong></p></th>
+<th class="head"><p>Runtime Cond/Env/Obs/Exec/Rob/Lang</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>LingBot-VA</strong> (WAM)</p></td>
+<td class="text-right"><p><strong>98.5</strong></p></td>
+<td class="text-right"><p>68.7 (−29.7)</p></td>
+<td><p>52.2 / 86.1 / 35.7 / <strong>86.7</strong> / <strong>98.3</strong> / <strong>97.1</strong></p></td>
+<td class="text-right"><p><strong>81.8</strong> (−16.7)</p></td>
+<td><p><strong>77.3</strong> / 81.5 / 90.5 / <strong>96.8</strong> / 59.3 / <strong>96.7</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>MolmoAct2</strong> (VLA)</p></td>
+<td class="text-right"><p>97.2</p></td>
+<td class="text-right"><p><strong>71.2</strong> (−26.0)</p></td>
+<td><p><strong>63.8</strong> / 85.0 / 65.1 / 0.0 / 85.0 / 94.6</p></td>
+<td class="text-right"><p>76.9 (−20.3)</p></td>
+<td><p>58.6 / 74.2 / 90.3 / 90.4 / <strong>79.0</strong> / 94.2</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>π₀.₅</strong> (VLA)</p></td>
+<td class="text-right"><p>93.3</p></td>
+<td class="text-right"><p>66.7 (−26.6)</p></td>
+<td><p>60.7 / 83.9 / 43.3 / 0.8 / 85.0 / 93.3</p></td>
+<td class="text-right"><p>73.8 (−19.5)</p></td>
+<td><p>60.5 / 58.1 / 86.6 / 88.9 / 77.5 / 94.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Cosmos Policy</strong> (WAM)</p></td>
+<td class="text-right"><p>97.5</p></td>
+<td class="text-right"><p>70.8 (−26.7)</p></td>
+<td><p>56.9 / <strong>89.3</strong> / <strong>70.8</strong> / 4.2 / 82.5 / 93.3</p></td>
+<td class="text-right"><p>72.2 (−25.3)</p></td>
+<td><p>45.6 / <strong>84.7</strong> / 87.9 / 85.6 / 70.6 / 95.8</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>FastWAM</strong> (WAM)</p></td>
+<td class="text-right"><p>97.8</p></td>
+<td class="text-right"><p>55.9 (−41.8)</p></td>
+<td><p>43.8 / 84.7 / 5.2 / 2.8 / 87.5 / 90.3</p></td>
+<td class="text-right"><p>70.1 (−27.6)</p></td>
+<td><p>43.6 / 67.1 / 90.7 / 89.9 / 71.4 / 93.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>X-VLA</strong> (VLA)</p></td>
+<td class="text-right"><p>95.0</p></td>
+<td class="text-right"><p>61.2 (−33.8)</p></td>
+<td><p>42.1 / 81.7 / 49.3 / 71.7 / 61.7 / 90.8</p></td>
+<td class="text-right"><p>66.0 (−29.0)</p></td>
+<td><p>41.7 / 59.7 / <strong>93.6</strong> / 70.1 / 70.1 / 95.0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>OpenVLA-OFT</strong> (VLA)</p></td>
+<td class="text-right"><p>97.1</p></td>
+<td class="text-right"><p>58.9 (−38.2)</p></td>
+<td><p>44.1 / 82.0 / 46.3 / 0.0 / 66.5 / 94.6</p></td>
+<td class="text-right"><p>64.6 (−32.5)</p></td>
+<td><p>42.8 / 63.1 / 80.4 / 85.3 / 57.6 / 95.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GR00T N1.7</strong> (VLA)</p></td>
+<td class="text-right"><p>90.4</p></td>
+<td class="text-right"><p>60.0 (−30.4)</p></td>
+<td><p>46.6 / 79.2 / 48.5 / 0.0 / 77.9 / 88.8</p></td>
+<td class="text-right"><p>63.9 (−26.6)</p></td>
+<td><p>41.7 / 66.0 / 77.9 / 82.4 / 60.3 / 89.6</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>OpenVLA-OFT+</strong> (Plus data)</p></td>
+<td class="text-right"><p>92.1</p></td>
+<td class="text-right"><p>59.2 (−32.9)</p></td>
+<td><p>47.2 / 78.5 / 45.0 / 0.0 / 73.8 / 90.0</p></td>
+<td class="text-right"><p>63.8 (−28.3)</p></td>
+<td><p>41.3 / 56.9 / 79.8 / 84.2 / 64.0 / 93.8</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀</strong> (VLA)</p></td>
+<td class="text-right"><p>63.8</p></td>
+<td class="text-right"><p>38.6 (−25.1)</p></td>
+<td><p>25.0 / 53.8 / 60.0 / 5.0 / 19.2 / 46.3</p></td>
+<td class="text-right"><p>35.3 (−28.4)</p></td>
+<td><p>24.9 / 56.9 / 52.7 / 30.8 / 7.2 / 61.3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>Note: <code class="docutils literal notranslate"><span class="pre">Avg</span></code> in Paper Tables 1–2 averages over all valid suite–perturbation entries (not an equal-weight mean of the 6 category columns, since categories contain different numbers of perturbation types).</p>
+</div></blockquote>
+</section>
+<section id="key-paper-conclusions">
+<h3>Key paper conclusions<a class="headerlink" href="#key-paper-conclusions" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Large robustness drops &amp; ranking reversals</strong>: static shifts cut SR by 25.1–41.8 pp and runtime shifts by 16.7–32.5 pp; FastWAM beats π₀.₅ on Base (<code class="docutils literal notranslate"><span class="pre">97.8%</span></code> vs <code class="docutils literal notranslate"><span class="pre">93.3%</span></code>) yet trails on both Static (<code class="docutils literal notranslate"><span class="pre">55.9%</span></code> vs <code class="docutils literal notranslate"><span class="pre">66.7%</span></code>) and Runtime (<code class="docutils literal notranslate"><span class="pre">70.1%</span></code> vs <code class="docutils literal notranslate"><span class="pre">73.8%</span></code>).</p></li>
+<li><p><strong>Bimodal breakdown on static execution latency (<code class="docutils literal notranslate"><span class="pre">S20</span></code>)</strong>: 15 of 17 models score <code class="docutils literal notranslate"><span class="pre">0.0%–5.0%</span></code> on static <code class="docutils literal notranslate"><span class="pre">Execution</span></code>, while <code class="docutils literal notranslate"><span class="pre">LingBot-VA</span></code> (<code class="docutils literal notranslate"><span class="pre">86.7%</span></code>) and <code class="docutils literal notranslate"><span class="pre">X-VLA</span></code> (<code class="docutils literal notranslate"><span class="pre">71.7%</span></code>) remain strong.</p></li>
+<li><p><strong>Non-compositional robustness collapse (Table 5)</strong>: models scoring 70%–99% individually on <code class="docutils literal notranslate"><span class="pre">S09</span> <span class="pre">/</span> <span class="pre">S13</span> <span class="pre">/</span> <span class="pre">D13</span> <span class="pre">/</span> <span class="pre">S22</span></code> all collapse to <strong>9.2%–12.9%</strong> when those perturbations are composed.</p></li>
+<li><p><strong>Cross-task transfer of perturbation fine-tuning (Table 6)</strong>: fine-tuning π₀.₅ on Pro2.0’s 32 train tasks raises held-out 8-task SR from <strong>47.9%</strong> to <strong>70.1%</strong> (+22.2 pp; +76.5 pp on path obstacles).</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="changes-from-upstream-to-libero-one-and-usage">
+<h2>7. Changes from Upstream to LIBERO-One and Usage<a class="headerlink" href="#changes-from-upstream-to-libero-one-and-usage" title="Link to this heading">#</a></h2>
+<p><strong>Upstream → LIBERO-One changes:</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Upstream</span> <span class="pre">Bug</span> <span class="pre">Fix]</span></code> Manifest-driven execution &amp; <code class="docutils literal notranslate"><span class="pre">--split</span></code> support</strong>: bypasses the 42 legacy PRO suites (dead code covering only 464 tasks) and drives evaluation directly from <code class="docutils literal notranslate"><span class="pre">assets/task_manifest.json</span></code> (1,688 items: 40 base + 863 static + 785 dynamic) with <code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">{all,train,test}</span></code> via <code class="docutils literal notranslate"><span class="pre">assets/benchmark_split_v1.json</span></code>. Missing manifest BDDL files raise <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> rather than falling back silently.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Upstream</span> <span class="pre">Bug</span> <span class="pre">Fix]</span></code> Post-settle perturbation clock, paired seeds &amp; D03 suspension</strong>: follows <code class="docutils literal notranslate"><span class="pre">libero_remote/environment/libero.py:107-120</span></code> by suspending persistent D03 triggers during the 10 settling steps, pairing <code class="docutils literal notranslate"><span class="pre">env.seed(seed)</span></code> and <code class="docutils literal notranslate"><span class="pre">set_perturbation_seed(seed)</span></code> from <code class="docutils literal notranslate"><span class="pre">--pro2-seeds</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span> <span class="pre">--pro2-seeds</span> <span class="pre">142</span> <span class="pre">143</span> <span class="pre">144</span></code> runs the official 1,017 episodes <code class="docutils literal notranslate"><span class="pre">(142,</span> <span class="pre">0)</span></code>, <code class="docutils literal notranslate"><span class="pre">(143,</span> <span class="pre">1)</span></code>, <code class="docutils literal notranslate"><span class="pre">(144,</span> <span class="pre">2)</span></code>), and calling <code class="docutils literal notranslate"><span class="pre">begin_perturbation_rollout()</span></code> so <code class="docutils literal notranslate"><span class="pre">_perturbation_step</span></code> starts at <code class="docutils literal notranslate"><span class="pre">0</span></code> on policy step 1 and dynamic assets stage from settled poses.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Upstream</span> <span class="pre">Bug</span> <span class="pre">Fix]</span></code> + <code class="docutils literal notranslate"><span class="pre">[Convention</span> <span class="pre">Unification]</span></code> Live S21/D20 language &amp; 6-axis breakdowns</strong>: non-language cases keep filename-derived vanilla training instructions; <code class="docutils literal notranslate"><span class="pre">S21</span></code> reads rewritten <code class="docutils literal notranslate"><span class="pre">env.language_instruction</span></code> after reset, <code class="docutils literal notranslate"><span class="pre">D20</span></code> propagates runtime mid-episode instruction switches via <code class="docutils literal notranslate"><span class="pre">current_task_description()</span></code> captured alongside each observation in <code class="docutils literal notranslate"><span class="pre">worker.py</span></code>, recording <code class="docutils literal notranslate"><span class="pre">language_history</span></code>, <code class="docutils literal notranslate"><span class="pre">perturbation_triggered</span></code>, and <code class="docutils literal notranslate"><span class="pre">perturbation_trigger_step</span></code>; summarization maps all 42 perturbation codes to their exact 6 axes separately for Static and Runtime.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Packaging</span> <span class="pre">/</span> <span class="pre">Compat]</span></code> Asset unpacking &amp; hardcoded path patch</strong> (<code class="docutils literal notranslate"><span class="pre">scripts/download_hf_data.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/fix_pro2_asset_paths.py</span> <span class="pre">--apply</span></code>): unpacks HF <code class="docutils literal notranslate"><span class="pre">zhouxueyang/LIBERO-Pro2.0-Eval</span></code> <code class="docutils literal notranslate"><span class="pre">assets.zip</span></code> without double-nested <code class="docutils literal notranslate"><span class="pre">assets/assets/</span></code>, preserves Git-pinned <code class="docutils literal notranslate"><span class="pre">task_manifest.json</span></code> / BDDLs (verifying all 1,688 SHA-256 digests), and rewrites hardcoded <code class="docutils literal notranslate"><span class="pre">libero/libero/assets/perturbation_assets/</span></code> XML paths.</p></li>
+<li><p><strong>Upstream notes</strong>: issue <strong>#4</strong> documents Table 6 training-background details; issue <strong>#7</strong> reports that <code class="docutils literal notranslate"><span class="pre">D18</span></code>, <code class="docutils literal notranslate"><span class="pre">D17</span></code>, and <code class="docutils literal notranslate"><span class="pre">D03</span></code> (with <code class="docutils literal notranslate"><span class="pre">require_grasp_for_trigger</span></code>) test <code class="docutils literal notranslate"><span class="pre">previous_action[-1]</span> <span class="pre">&gt;</span> <span class="pre">0.0</span></code> in <code class="docutils literal notranslate"><span class="pre">nonphysical_perturbations.py</span></code> even though <code class="docutils literal notranslate"><span class="pre">models.py:144</span></code> defines gripper <code class="docutils literal notranslate"><span class="pre">0</span></code> as hold, which can miss triggers during hold-grasp trajectories. LIBERO-One deliberately preserves upstream trigger logic unchanged for paper comparability and records trigger status on every episode.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Held-out split with 3 paired (seed, init) runs (339 × 3 = 1,017 episodes)</span>
+python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_bench<span class="w"> </span>--bench<span class="w"> </span>libero_pro2<span class="w"> </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--pro2-seeds<span class="w"> </span><span class="m">142</span><span class="w"> </span><span class="m">143</span><span class="w"> </span><span class="m">144</span><span class="w"> </span>--output-dir<span class="w"> </span>runs/libero_pro2_test<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--model-port<span class="w"> </span><span class="m">6104</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+
+<span class="c1"># Full 40-task single-seed run (1,688 episodes)</span>
+python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_bench<span class="w"> </span>--bench<span class="w"> </span>libero_pro2<span class="w"> </span>--split<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>runs/libero_pro2_all<span class="w"> </span>--model-port<span class="w"> </span><span class="m">6104</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="libero_pro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">LIBERO-PRO (<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="libero_max.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">LIBERO-MAX (<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-tests">1. What It Tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scale-42-perturbation-types-and-splits">2. Scale, 42 Perturbation Types, and Splits</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#leaderboard-axes-42-perturbation-codes-paper-tables-1-2">6 leaderboard axes &amp; 42 perturbation codes (Paper Tables 1 &amp; 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#train-test-split-assets-benchmark-split-v1-json">Train / Test split (<code class="docutils literal notranslate"><span class="pre">assets/benchmark_split_v1.json</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-data-and-protocol">3. Training Data and Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changed-relative-to-vanilla-libero">4. What Changed Relative to Vanilla LIBERO</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capabilities-highlighted">5. Capabilities Highlighted</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-reported-results-and-key-conclusions">6. Paper-Reported Results and Key Conclusions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#representative-policies-from-paper-tables-1-2-17-policy-leaderboard-excerpt-sr">Representative policies from Paper Tables 1 &amp; 2 (17-policy leaderboard excerpt, SR %)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-paper-conclusions">Key paper conclusions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changes-from-upstream-to-libero-one-and-usage">7. Changes from Upstream to LIBERO-One and Usage</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

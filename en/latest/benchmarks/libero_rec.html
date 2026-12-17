@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>LIBERO-RECOVER (libero_rec) &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=91d07486"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'benchmarks/libero_rec';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="../_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Benchmark results" href="../results.html" />
+    <link rel="prev" title="LIBERO-Dynamic (libero_dyn)" href="libero_dyn.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="../index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>English</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         aria-current="true"
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../running.html">Install and run</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../variants.html">Integrated LIBERO variants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Cross-benchmark conventions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Benchmark Profiles</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="libero_orig.html">LIBERO (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_plus.html">LIBERO-Plus (<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro.html">LIBERO-PRO (<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro2.html">LIBERO-Pro2.0 (<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_max.html">LIBERO-MAX (<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_safe.html">SafeLIBERO (<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_tl.html">LIBERO-OOD (<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_para.html">LIBERO-Para (<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_cf.html">VLA-CF / LIBERO-CF (<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_dyn.html">LIBERO-Dynamic (<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../results.html">Benchmark results</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="libero-recover-libero-rec">
+<h1>LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)<a class="headerlink" href="#libero-recover-libero-rec" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Alias</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Paper</strong></p></td>
+<td><p><em>LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models</em> (<a class="reference external" href="https://arxiv.org/abs/2609.05178">arXiv:2609.05178</a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Upstream repo</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">liulin815/LIBERO-Recovery</span></code> (pinned <code class="docutils literal notranslate"><span class="pre">832d54df</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Focus</strong></p></td>
+<td><p>Hierarchical (<strong>L1–L4</strong>) autonomous failure recovery starting directly from <strong>replayed real failure snapshots</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default scale</strong></p></td>
+<td><p>Full ModelScope release <strong>4,803 scenes × 10 trials (5 closed + 5 open gripper) = 48,030 episodes</strong> (also 880 fast subset; paper uses 2,178 scenes)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Training data</strong></p></td>
+<td><p>Primary protocol is zero-shot; optional human SpaceMouse recovery demos (3,184 episodes / 625,731 frames, ModelScope <code class="docutils literal notranslate"><span class="pre">ataier/LIBERO_Recovery_Expert</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Core metrics</strong></p></td>
+<td><p><strong>RSR</strong> (Recovery Success Rate ↑ across L1–L4), <strong>RD</strong> (Relative Degradation ↓), <strong>RC</strong> (Recovery Consistency ↑)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<section id="what-it-tests">
+<h2>1. What It Tests<a class="headerlink" href="#what-it-tests" title="Link to this heading">#</a></h2>
+<p><strong>LIBERO-RECOVER</strong> shifts evaluation from clean initial states to <strong>autonomous recovery from real execution failures</strong> (dropped objects, missed grasps, toppled targets, or displaced clutter). Episodes initialize directly from MuJoCo state snapshots dumped during failed rollouts, organized into a <strong>4-level recovery taxonomy</strong>:</p>
+<ul class="simple">
+<li><p><strong>L1 — Action Retry</strong>: configuration nearly intact; repeating the grasp/action suffices;</p></li>
+<li><p><strong>L2 — Action Adaptation</strong>: moderate object displacement requiring observation-conditioned trajectory adjustment;</p></li>
+<li><p><strong>L3 — Object State Recovery</strong>: target toppled, dropped, or pushed off-zone; must restore object state before completing the goal;</p></li>
+<li><p><strong>L4 — Environmental Recovery</strong>: irrelevant objects block or pin the target; must clear workspace obstacles first.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="scale-three-distinct-dataset-counts">
+<h2>2. Scale: Three Distinct Dataset Counts<a class="headerlink" href="#scale-three-distinct-dataset-counts" title="Link to this heading">#</a></h2>
+<p>Always specify which scene pack is evaluated:</p>
+<ol class="arabic simple">
+<li><p><strong>Full public release <code class="docutils literal notranslate"><span class="pre">LIBERO_Recovery_FailureScenes</span></code> (LIBERO-One default, ModelScope <code class="docutils literal notranslate"><span class="pre">ataier/LIBERO_Recovery_FailureScenes</span></code>)</strong>: <strong>4,803 scenes</strong> = <strong>4,338 natural failure snapshots</strong> + <strong>465 constructed L4 scenes</strong> (<code class="docutils literal notranslate"><span class="pre">l4i_step_*</span></code>, plus 9 natural L4). Each scene runs <strong>10 trials</strong> (5 closed + 5 open gripper) = <strong>48,030 episodes</strong> (<code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">520</span></code>):</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Suite</p></th>
+<th class="head text-right"><p>L1</p></th>
+<th class="head text-right"><p>L2</p></th>
+<th class="head text-right"><p>L3</p></th>
+<th class="head text-right"><p>L4</p></th>
+<th class="head text-right"><p>Scenes</p></th>
+<th class="head text-right"><p>Default episodes (×10)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code></p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>129</p></td>
+<td class="text-right"><p>120</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p><strong>269</strong></p></td>
+<td class="text-right"><p>2,690</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_object</span></code></p></td>
+<td class="text-right"><p>147</p></td>
+<td class="text-right"><p>794</p></td>
+<td class="text-right"><p>34</p></td>
+<td class="text-right"><p>164</p></td>
+<td class="text-right"><p><strong>1,139</strong></p></td>
+<td class="text-right"><p>11,390</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_goal</span></code></p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>354</p></td>
+<td class="text-right"><p>148</p></td>
+<td class="text-right"><p>49</p></td>
+<td class="text-right"><p><strong>562</strong></p></td>
+<td class="text-right"><p>5,620</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_10</span></code></p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>473</p></td>
+<td class="text-right"><p>194</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p><strong>726</strong></p></td>
+<td class="text-right"><p>7,260</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_90</span></code></p></td>
+<td class="text-right"><p>120</p></td>
+<td class="text-right"><p>871</p></td>
+<td class="text-right"><p>920</p></td>
+<td class="text-right"><p>196</p></td>
+<td class="text-right"><p><strong>2,107</strong></p></td>
+<td class="text-right"><p>21,070</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Total</strong></p></td>
+<td class="text-right"><p><strong>292</strong></p></td>
+<td class="text-right"><p><strong>2,621</strong></p></td>
+<td class="text-right"><p><strong>1,416</strong></p></td>
+<td class="text-right"><p><strong>474</strong></p></td>
+<td class="text-right"><p><strong>4,803</strong></p></td>
+<td class="text-right"><p><strong>48,030</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>Fast curated subset <code class="docutils literal notranslate"><span class="pre">LIBERO_Recovery_Assets</span></code></strong> (upstream launcher default): 880 scenes (<code class="docutils literal notranslate"><span class="pre">spatial</span> <span class="pre">168</span> <span class="pre">/</span> <span class="pre">goal</span> <span class="pre">91</span> <span class="pre">/</span> <span class="pre">object</span> <span class="pre">77</span> <span class="pre">/</span> <span class="pre">10</span> <span class="pre">207</span> <span class="pre">/</span> <span class="pre">90</span> <span class="pre">337</span></code>; upstream issue #6 notes missing L1–L4 tags in this subset).</p></li>
+<li><p><strong>Paper evaluation set (<code class="docutils literal notranslate"><span class="pre">arXiv:2609.05178</span></code>)</strong>: <strong>2,178 natural failure scenes</strong> covering all 130 tasks across <code class="docutils literal notranslate"><span class="pre">Spatial</span> <span class="pre">/</span> <span class="pre">Object</span> <span class="pre">/</span> <span class="pre">Goal</span> <span class="pre">/</span> <span class="pre">LIBERO-100</span></code>.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="training-data-and-protocol">
+<h2>3. Training Data and Protocol<a class="headerlink" href="#training-data-and-protocol" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Primary protocol (zero-shot recovery)</strong>: policies trained strictly on standard LIBERO demonstrations are evaluated directly on recovery scenes.</p></li>
+<li><p><strong>Critical checkpoint caveat (Paper Table 6)</strong>: the 6 models in Paper Table 1 (<code class="docutils literal notranslate"><span class="pre">π₀</span></code>, <code class="docutils literal notranslate"><span class="pre">π₀-Fast</span></code>, <code class="docutils literal notranslate"><span class="pre">GR00T-N1.5</span></code>, <code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code>, <code class="docutils literal notranslate"><span class="pre">Wan2-Policy</span></code>, <code class="docutils literal notranslate"><span class="pre">Cosmos-Predict2-Policy</span></code>) were <strong>all retrained inside StarVLA with <code class="docutils literal notranslate"><span class="pre">Qwen3-VL-4B-Instruct</span></code> / <code class="docutils literal notranslate"><span class="pre">Qwen2.5-VL-3B-Instruct</span></code> backbones</strong> on the same 6,193 standard LIBERO demos (including <code class="docutils literal notranslate"><span class="pre">libero_90</span></code>)—they are <strong>not</strong> the original openpi / upstream checkpoints.</p></li>
+<li><p><strong>Optional human recovery training set</strong>: ModelScope <code class="docutils literal notranslate"><span class="pre">ataier/LIBERO_Recovery_Expert</span></code> provides <strong>3,184 SpaceMouse human recovery trajectories</strong> (625,731 frames &#64; 20 Hz across 413 failure scenes) plus <code class="docutils literal notranslate"><span class="pre">LIBERO_10_LL</span></code> pre-failure histories for <code class="docutils literal notranslate"><span class="pre">Combined</span></code> fine-tuning (Paper Table 2).</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="what-changed-relative-to-vanilla-libero">
+<h2>4. What Changed Relative to Vanilla LIBERO<a class="headerlink" href="#what-changed-relative-to-vanilla-libero" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Snapshot restoration (<code class="docutils literal notranslate"><span class="pre">&lt;stem&gt;.bddl</span></code> + <code class="docutils literal notranslate"><span class="pre">&lt;stem&gt;_sim_state.npy</span></code>)</strong>: restores raw MuJoCo <code class="docutils literal notranslate"><span class="pre">flat_state</span></code>, re-anchors the OSC controller target to the current EEF pose (<code class="docutils literal notranslate"><span class="pre">reset_controller_goal_to_current</span></code>), and skips standard waiting (<code class="docutils literal notranslate"><span class="pre">NUM_STEPS_WAIT</span> <span class="pre">=</span> <span class="pre">0</span></code>).</p></li>
+<li><p><strong>Open/closed gripper starts + ±2 cm free-object noise</strong>: applies fresh uniform ±2 cm xy perturbation to free objects on every rollout; runs <strong>5 closed-gripper + 5 open-gripper starts</strong> per scene via 20 pure gripper actuation steps (closed-gripper starts are strongly OOD for vanilla LIBERO policies).</p></li>
+<li><p><strong>Upstream data &amp; state-offset bugs (fixed in LIBERO-One)</strong>:</p>
+<ul class="simple">
+<li><p>Repairs <strong>1,167 duplicate <code class="docutils literal notranslate"><span class="pre">:objects</span></code></strong>, <strong>108 missing <code class="docutils literal notranslate"><span class="pre">:regions</span></code></strong>, and <strong>975 wrong <code class="docutils literal notranslate"><span class="pre">:target</span></code></strong> declarations across the 4,803 raw scenes (<code class="docutils literal notranslate"><span class="pre">scenes_fixed/</span></code>);</p></li>
+<li><p>Fixes the <code class="docutils literal notranslate"><span class="pre">flat_state[0]</span></code> (timestamp) off-by-one bug (<code class="docutils literal notranslate"><span class="pre">adr</span> <span class="pre">+</span> <span class="pre">1</span></code>), adds deterministic SHA-256 RNG perturbations, 12-retry placement handling, and dataset completeness validation.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="capabilities-highlighted">
+<h2>5. Capabilities Highlighted<a class="headerlink" href="#capabilities-highlighted" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Closed-loop error recovery</strong>: exposes imitation learning’s compounding-error weakness when starting from off-distribution failure states absent from expert demos.</p></li>
+<li><p><strong>Reasoning depth across L1–L4</strong>: separates local retry (L1/L2) from multi-step object-state correction (L3) and obstacle clearing (L4).</p></li>
+<li><p><strong>Sensitivity to chunk size &amp; history</strong>: highlights why shorter action chunks and temporal context sharply improve recovery.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="paper-reported-results-and-key-conclusions">
+<h2>6. Paper-Reported Results and Key Conclusions<a class="headerlink" href="#paper-reported-results-and-key-conclusions" title="Link to this heading">#</a></h2>
+<section id="paper-table-1-6-starvla-retrained-policies-across-l1l4-rsr-2-178-scenes">
+<h3>Paper Table 1: 6 StarVLA-retrained policies across L1–L4 (RSR %, 2,178 scenes)<a class="headerlink" href="#paper-table-1-6-starvla-retrained-policies-across-l1l4-rsr-2-178-scenes" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model (Type)</p></th>
+<th class="head"><p>Spatial (L1/L2/L3/L4)</p></th>
+<th class="head"><p>Object (L1/L2/L3/L4)</p></th>
+<th class="head"><p>Goal (L1/L2/L3/L4)</p></th>
+<th class="head"><p>LIBERO-100 (L1/L2/L3/L4)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>OpenVLA-OFT</strong> (VLA)</p></td>
+<td><p><strong>40.8</strong> / 12.1 / 12.8 / 8.6</p></td>
+<td><p><strong>56.4 / 41.9</strong> / 25.1 / 7.9</p></td>
+<td><p><strong>56.9</strong> / 30.8 / <strong>8.9 / 3.9</strong></p></td>
+<td><p><strong>39.4 / 20.6</strong> / 10.1 / 0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀</strong> (VLA)</p></td>
+<td><p><strong>40.8</strong> / 11.2 / 13.7 / 6.0</p></td>
+<td><p><strong>56.4 / 41.9</strong> / 24.6 / 8.4</p></td>
+<td><p>50.6 / 21.9 / 5.9 / 2.7</p></td>
+<td><p><strong>39.4 / 20.6</strong> / 10.1 / 0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>π₀-Fast</strong> (VLA)</p></td>
+<td><p>29.3 / 13.1 / 6.9 / 3.2</p></td>
+<td><p>49.2 / 41.7 / <strong>35.2 / 12.2</strong></p></td>
+<td><p><strong>56.9</strong> / 25.8 / 5.6 / 0.0</p></td>
+<td><p>24.5 / 10.8 / 16.2 / 0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GR00T-N1.5</strong> (VLA)</p></td>
+<td><p>7.4 / <strong>13.2</strong> / 7.3 / 3.4</p></td>
+<td><p>47.9 / 26.8 / 30.6 / 1.8</p></td>
+<td><p>51.9 / <strong>41.8</strong> / 5.8 / 0.0</p></td>
+<td><p>14.3 / <strong>20.6 / 17.6</strong> / 0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Wan2-Policy</strong> (WAM)</p></td>
+<td><p>16.7 / 3.6 / 11.8 / <strong>12.4</strong></p></td>
+<td><p>9.3 / 33.1 / 20.1 / 0.0</p></td>
+<td><p>34.4 / 20.8 / 4.2 / 2.9</p></td>
+<td><p>10.7 / 7.6 / 13.9 / 0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Cosmos-Predict2</strong> (WAM)</p></td>
+<td><p>7.4 / 4.4 / <strong>14.2</strong> / 0.0</p></td>
+<td><p>10.8 / 24.5 / 8.5 / 0.0</p></td>
+<td><p>30.7 / 19.4 / 5.7 / 0.0</p></td>
+<td><p>11.9 / 10.9 / 11.2 / 0.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="paper-tables-2-3-mixed-recovery-fine-tuning-combined-initial-frame-temporal-context-temporal">
+<h3>Paper Tables 2 &amp; 3: Mixed recovery fine-tuning (<code class="docutils literal notranslate"><span class="pre">+Combined</span></code>) &amp; initial-frame temporal context (<code class="docutils literal notranslate"><span class="pre">+temporal</span></code>)<a class="headerlink" href="#paper-tables-2-3-mixed-recovery-fine-tuning-combined-initial-frame-temporal-context-temporal" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model &amp; condition</p></th>
+<th class="head text-right"><p>Spatial</p></th>
+<th class="head text-right"><p>Object</p></th>
+<th class="head text-right"><p>Goal</p></th>
+<th class="head text-right"><p>LIBERO-100</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR00T-N1.5 (base)</p></td>
+<td class="text-right"><p>0.057</p></td>
+<td class="text-right"><p>0.260</p></td>
+<td class="text-right"><p>0.263</p></td>
+<td class="text-right"><p>0.133</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR00T-N1.5 (<code class="docutils literal notranslate"><span class="pre">+Combined</span></code>)</p></td>
+<td class="text-right"><p><strong>0.116</strong></p></td>
+<td class="text-right"><p>0.262</p></td>
+<td class="text-right"><p>0.264</p></td>
+<td class="text-right"><p><strong>0.206</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>GR00T-N1.5 (<code class="docutils literal notranslate"><span class="pre">+temporal</span></code>)</p></td>
+<td class="text-right"><p>0.066</p></td>
+<td class="text-right"><p>0.260</p></td>
+<td class="text-right"><p>0.264</p></td>
+<td class="text-right"><p>0.166</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenVLA-OFT (base)</p></td>
+<td class="text-right"><p>0.156</p></td>
+<td class="text-right"><p>0.326</p></td>
+<td class="text-right"><p>0.246</p></td>
+<td class="text-right"><p>0.193*</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenVLA-OFT (<code class="docutils literal notranslate"><span class="pre">+Combined</span></code>)</p></td>
+<td class="text-right"><p>0.178</p></td>
+<td class="text-right"><p><strong>0.333</strong></p></td>
+<td class="text-right"><p>0.270</p></td>
+<td class="text-right"><p>0.236</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenVLA-OFT (<code class="docutils literal notranslate"><span class="pre">+temporal</span></code>)</p></td>
+<td class="text-right"><p><strong>0.193</strong></p></td>
+<td class="text-right"><p><strong>0.333</strong></p></td>
+<td class="text-right"><p><strong>0.300</strong></p></td>
+<td class="text-right"><p><strong>0.247</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>* <code class="docutils literal notranslate"><span class="pre">arXiv:2609.05178</span></code> Tables 2–3 report <code class="docutils literal notranslate"><span class="pre">0.193</span></code> for OpenVLA-OFT base on LIBERO-100 (the repo website <code class="docutils literal notranslate"><span class="pre">index.html</span></code> lists <code class="docutils literal notranslate"><span class="pre">0.103</span></code>).</p>
+</div></blockquote>
+</section>
+<section id="key-paper-conclusions">
+<h3>Key paper conclusions<a class="headerlink" href="#key-paper-conclusions" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Standard success does not imply recovery</strong>: all 6 models drop <strong>&gt;50%</strong> from standard LIBERO and exhibit cross-model ranking reversals (e.g., <code class="docutils literal notranslate"><span class="pre">Wan2-Policy</span></code> leads <code class="docutils literal notranslate"><span class="pre">GR00T-N1.5</span></code> by +14.4% on vanilla LIBERO-100 but trails by −5.0% on recovery).</p></li>
+<li><p><strong>Sharp cliff from L2 to L3; universal 0% on LIBERO-100 L4</strong>: local retries reach up to 56.9%, but state and environmental recovery collapse sharply—all 6 models score <strong>0.0%</strong> on LIBERO-100 L4.</p></li>
+<li><p><strong>Higher WAM consistency &amp; shorter-chunk advantage</strong>: WAMs show higher Recovery Consistency (<code class="docutils literal notranslate"><span class="pre">Cosmos-Predict2</span></code> <code class="docutils literal notranslate"><span class="pre">0.884</span></code>, <code class="docutils literal notranslate"><span class="pre">Wan2</span></code> <code class="docutils literal notranslate"><span class="pre">0.870</span></code> vs. VLAs <code class="docutils literal notranslate"><span class="pre">0.749–0.798</span></code>); increasing chunk size from 4 to 32 monotonically lowers RSR across all suites.</p></li>
+<li><p><strong>Recovery fine-tuning and temporal prompts both help</strong>: mixing the 3,184 human recovery trajectories or supplying initial-frame temporal context consistently raises RSR without hurting vanilla LIBERO performance.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="changes-from-upstream-to-libero-one-and-usage">
+<h2>7. Changes from Upstream to LIBERO-One and Usage<a class="headerlink" href="#changes-from-upstream-to-libero-one-and-usage" title="Link to this heading">#</a></h2>
+<p><strong>Upstream → LIBERO-One changes:</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Upstream</span> <span class="pre">Bug</span> <span class="pre">Fix]</span></code> BDDL &amp; scene repair patches</strong> (applied to the released 4,803-scene pack):</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_recover_bddl.py</span></code>: normalizes duplicated <code class="docutils literal notranslate"><span class="pre">:objects</span></code> declarations in 1,167 of 4,803 raw scenes that otherwise drop objects.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_recover_regions.py</span></code>: restores missing <code class="docutils literal notranslate"><span class="pre">:regions</span></code> definitions in 108 scenes via balanced-parenthesis S-expression parsing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_recover_targets.py</span></code>: repairs malformed <code class="docutils literal notranslate"><span class="pre">(:target)</span></code> references in 975 <code class="docutils literal notranslate"><span class="pre">libero_object</span></code> scenes (including layered <code class="docutils literal notranslate"><span class="pre">main_table</span> <span class="pre">-&gt;</span> <span class="pre">floor</span></code> cases and <code class="docutils literal notranslate"><span class="pre">:init</span></code>/<code class="docutils literal notranslate"><span class="pre">:goal</span></code> region references).</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Upstream</span> <span class="pre">Bug</span> <span class="pre">Fix]</span></code> Snapshot restore offset, validation &amp; post-settle obs</strong> (background: upstream issue <strong>#2</strong>): corrects the upstream MuJoCo <code class="docutils literal notranslate"><span class="pre">flat_state[0]</span></code> (<code class="docutils literal notranslate"><span class="pre">time</span></code>) off-by-one bug (<code class="docutils literal notranslate"><span class="pre">adr</span> <span class="pre">+</span> <span class="pre">1</span></code>) when restoring joint states, validates state length/finiteness, and returns the true post-settle observation.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Upstream</span> <span class="pre">Bug</span> <span class="pre">Fix]</span></code> Deterministic RNG, dataset completeness &amp; retries</strong>: uses a collision-free SHA-256 <code class="docutils literal notranslate"><span class="pre">SeedSequence</span></code> per <code class="docutils literal notranslate"><span class="pre">(seed,</span> <span class="pre">scene_id,</span> <span class="pre">trial_idx)</span></code> for ±2 cm free-object perturbations (recording <code class="docutils literal notranslate"><span class="pre">applied_obj_noise</span></code>), fails fast if the scenes directory is incomplete unless <code class="docutils literal notranslate"><span class="pre">--allow-partial</span></code> is passed, and wraps <code class="docutils literal notranslate"><span class="pre">self._env.reset()</span></code> with 12-attempt <code class="docutils literal notranslate"><span class="pre">RandomizationError</span></code> retries (rare persistent placement conflicts are logged as crashes and excluded from accuracy denominators).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Convention</span> <span class="pre">Unification]</span></code> Official <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>, settling &amp; instructions</strong>: sets <code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">520</span></code> (<code class="docutils literal notranslate"><span class="pre">eval_libero_custom_scene.py:40</span></code>), <code class="docutils literal notranslate"><span class="pre">NUM_STEPS_WAIT</span> <span class="pre">=</span> <span class="pre">0</span></code>, OSC goal re-anchor, and 20-step physical gripper drive (5 closed + 5 open per scene, <code class="docutils literal notranslate"><span class="pre">eval_libero_custom_scene.sh</span></code>). Uses <code class="docutils literal notranslate"><span class="pre">annotation[&quot;task&quot;]</span></code> as the policy instruction (matching vanilla LIBERO training prompts), and <code class="docutils literal notranslate"><span class="pre">tools/summarize.py</span></code> reports <strong>RSR</strong> by suite, L1–L4 difficulty (upstream issue <strong>#6</strong> notes 880-subset difficulty labeling), and gripper state (paper <code class="docutils literal notranslate"><span class="pre">RD</span></code>/<code class="docutils literal notranslate"><span class="pre">RC</span></code> require separate stage/task-variance computation).</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_recover<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scenes-root<span class="w"> </span>/path/to/recover_scenes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>runs/libero_rec<span class="w"> </span>--model-port<span class="w"> </span><span class="m">6111</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="libero_dyn.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">LIBERO-Dynamic (<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../results.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Benchmark results</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-tests">1. What It Tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scale-three-distinct-dataset-counts">2. Scale: Three Distinct Dataset Counts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-data-and-protocol">3. Training Data and Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changed-relative-to-vanilla-libero">4. What Changed Relative to Vanilla LIBERO</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#capabilities-highlighted">5. Capabilities Highlighted</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-reported-results-and-key-conclusions">6. Paper-Reported Results and Key Conclusions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-table-1-6-starvla-retrained-policies-across-l1l4-rsr-2-178-scenes">Paper Table 1: 6 StarVLA-retrained policies across L1–L4 (RSR %, 2,178 scenes)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-tables-2-3-mixed-recovery-fine-tuning-combined-initial-frame-temporal-context-temporal">Paper Tables 2 &amp; 3: Mixed recovery fine-tuning (<code class="docutils literal notranslate"><span class="pre">+Combined</span></code>) &amp; initial-frame temporal context (<code class="docutils literal notranslate"><span class="pre">+temporal</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-paper-conclusions">Key paper conclusions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changes-from-upstream-to-libero-one-and-usage">7. Changes from Upstream to LIBERO-One and Usage</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

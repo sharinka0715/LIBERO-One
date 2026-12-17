@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>LIBERO-RECOVER（libero_rec） &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=f16e1f67"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=beaddf03"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'benchmarks/libero_rec';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="../_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="评测结果" href="../results.html" />
+    <link rel="prev" title="LIBERO-Dynamic（libero_dyn）" href="libero_dyn.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="../index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>中文</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         aria-current="true"
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="章节导航">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">快速上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../running.html">安装与运行</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../variants.html">接入的 LIBERO 变体</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">跨 bench 的统一与规范</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Benchmark 逐项介绍</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="libero_orig.html">LIBERO（<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_plus.html">LIBERO-Plus（<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro.html">LIBERO-PRO（<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_pro2.html">LIBERO-Pro2.0（<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_max.html">LIBERO-MAX（<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_safe.html">SafeLIBERO（<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_tl.html">LIBERO-OOD（<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_para.html">LIBERO-Para（<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_cf.html">VLA-CF / LIBERO-CF（<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="libero_dyn.html">LIBERO-Dynamic（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>）</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">LIBERO-RECOVER（<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>）</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">结果</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../results.html">评测结果</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="libero-recover-libero-rec">
+<h1>LIBERO-RECOVER（<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>）<a class="headerlink" href="#libero-recover-libero-rec" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>别名</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>论文</strong></p></td>
+<td><p><em>LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models</em>（<a class="reference external" href="https://arxiv.org/abs/2609.05178">arXiv:2609.05178</a>）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>上游仓库</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">liulin815/LIBERO-Recovery</span></code>（锁定提交 <code class="docutils literal notranslate"><span class="pre">832d54df</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心定位</strong></p></td>
+<td><p><strong>真实策略执行失败快照重启</strong>的分级（L1–L4）自主失败恢复评测基准</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>默认规模</strong></p></td>
+<td><p>完整 ModelScope 发布包 <strong>4,803 场景 × 10 trial（5 闭合 + 5 张开夹爪）= 48,030 episodes</strong>（另有 880 精选子集；论文版为 2,178 场景）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>训练集</strong></p></td>
+<td><p>主协议零样本；另提供<strong>可选</strong>人类 SpaceMouse 恢复演示（3,184 条轨迹 / 625,731 帧，ModelScope <code class="docutils literal notranslate"><span class="pre">ataier/LIBERO_Recovery_Expert</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>核心指标</strong></p></td>
+<td><p><strong>RSR</strong>（恢复成功率 ↑，按 L1–L4 分层）、<strong>RD</strong>（失败后相对退化 ↓）、<strong>RC</strong>（恢复一致性 ↑）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<section id="id1">
+<h2>一、测的是什么<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p><strong>LIBERO-RECOVER</strong> 填补了一个长期空白：<strong>机器人一旦在执行中途抓偏、滑落、撞歪物体或制造了桌面混乱，还能不能自己救回来？</strong></p>
+<p>与从干净初始状态起跑的所有标准基准不同，LIBERO-RECOVER 直接从策略在原版 LIBERO 上的<strong>真实失败 rollout 中截取可回放的 MuJoCo 物理状态快照</strong>作为评测起点，并按恢复所需的最小认知与干预深度定义了 <strong>L1–L4 四级恢复分类体系</strong>：</p>
+<ul class="simple">
+<li><p><strong>L1 — Action Retry（动作重试）</strong>：物体与构型基本未变，只需重新执行原动作（闭环重抓）；</p></li>
+<li><p><strong>L2 — Action Adaptation（动作调整）</strong>：物体发生有限偏移但仍可操作，需依据当前观测调整接近轨迹；</p></li>
+<li><p><strong>L3 — Object State Recovery（物体状态恢复）</strong>：目标物体翻倒、掉落或移出正常操作区，需先纠正物体姿态/位置再完成任务；</p></li>
+<li><p><strong>L4 — Environmental Recovery（环境障碍恢复）</strong>：无关物体被扰动并压住或挡住目标，需先搬开环境障碍再执行主任务。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="episode">
+<h2>二、任务规模与 Episode 构成（注意三个公开口径的区别）<a class="headerlink" href="#episode" title="Link to this heading">#</a></h2>
+<p>LIBERO-RECOVER 存在<strong>三个不同规模的数据集合</strong>，引用或对比时务必区分：</p>
+<ol class="arabic simple">
+<li><p><strong>完整发布库 <code class="docutils literal notranslate"><span class="pre">LIBERO_Recovery_FailureScenes</span></code>（LIBERO-One 默认评测面，ModelScope <code class="docutils literal notranslate"><span class="pre">ataier/LIBERO_Recovery_FailureScenes</span></code>）</strong>：共 <strong>4,803 个场景</strong> = <strong>4,338 个真实策略失败快照</strong> + <strong>465 个合成注入 L4 场景</strong>（<code class="docutils literal notranslate"><span class="pre">l4i_step_*</span></code>，另含 9 个自然 L4）。每场景运行 <strong>10 trials</strong>（5 次闭合夹爪 + 5 次张开夹爪），共 <strong>48,030 episodes</strong>（<code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">520</span></code>）：</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>套件</p></th>
+<th class="head text-right"><p>L1</p></th>
+<th class="head text-right"><p>L2</p></th>
+<th class="head text-right"><p>L3</p></th>
+<th class="head text-right"><p>L4</p></th>
+<th class="head text-right"><p>场景总数</p></th>
+<th class="head text-right"><p>默认 episodes (×10)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code></p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>129</p></td>
+<td class="text-right"><p>120</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p><strong>269</strong></p></td>
+<td class="text-right"><p>2,690</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_object</span></code></p></td>
+<td class="text-right"><p>147</p></td>
+<td class="text-right"><p>794</p></td>
+<td class="text-right"><p>34</p></td>
+<td class="text-right"><p>164</p></td>
+<td class="text-right"><p><strong>1,139</strong></p></td>
+<td class="text-right"><p>11,390</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_goal</span></code></p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>354</p></td>
+<td class="text-right"><p>148</p></td>
+<td class="text-right"><p>49</p></td>
+<td class="text-right"><p><strong>562</strong></p></td>
+<td class="text-right"><p>5,620</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_10</span></code></p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>473</p></td>
+<td class="text-right"><p>194</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p><strong>726</strong></p></td>
+<td class="text-right"><p>7,260</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_90</span></code></p></td>
+<td class="text-right"><p>120</p></td>
+<td class="text-right"><p>871</p></td>
+<td class="text-right"><p>920</p></td>
+<td class="text-right"><p>196</p></td>
+<td class="text-right"><p><strong>2,107</strong></p></td>
+<td class="text-right"><p>21,070</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>合计</strong></p></td>
+<td class="text-right"><p><strong>292</strong></p></td>
+<td class="text-right"><p><strong>2,621</strong></p></td>
+<td class="text-right"><p><strong>1,416</strong></p></td>
+<td class="text-right"><p><strong>474</strong></p></td>
+<td class="text-right"><p><strong>4,803</strong></p></td>
+<td class="text-right"><p><strong>48,030</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>快速子集 <code class="docutils literal notranslate"><span class="pre">LIBERO_Recovery_Assets</span></code>（上游 launcher 默认）</strong>：880 个精选场景（<code class="docutils literal notranslate"><span class="pre">spatial</span> <span class="pre">168</span> <span class="pre">/</span> <span class="pre">goal</span> <span class="pre">91</span> <span class="pre">/</span> <span class="pre">object</span> <span class="pre">77</span> <span class="pre">/</span> <span class="pre">10</span> <span class="pre">207</span> <span class="pre">/</span> <span class="pre">90</span> <span class="pre">337</span></code>；注意上游 issue #6 指出该子集缺少 L1–L4 标注）。</p></li>
+<li><p><strong>论文实验版（<code class="docutils literal notranslate"><span class="pre">arXiv:2609.05178</span></code>）</strong>：覆盖 4 个基础套件 130 个子任务（<code class="docutils literal notranslate"><span class="pre">Spatial</span> <span class="pre">/</span> <span class="pre">Object</span> <span class="pre">/</span> <span class="pre">Goal</span> <span class="pre">/</span> <span class="pre">LIBERO-100</span></code>）的 <strong>2,178 个自然失败场景</strong>（论文主表即基于此版）。</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>三、是否有额外训练集与训练协议<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>主协议（零样本恢复）</strong>：论文明确说明标准 LIBERO-RECOVER 评测只需要在原版 LIBERO 演示上训练好的模型，无需恢复数据。</p></li>
+<li><p><strong>重要权重口径警示（论文 Table 6）</strong>：论文 Table 1 评测的 6 个模型（<code class="docutils literal notranslate"><span class="pre">π₀</span></code>、<code class="docutils literal notranslate"><span class="pre">π₀-Fast</span></code>、<code class="docutils literal notranslate"><span class="pre">GR00T-N1.5</span></code>、<code class="docutils literal notranslate"><span class="pre">OpenVLA-OFT</span></code>、<code class="docutils literal notranslate"><span class="pre">Wan2-Policy</span></code>、<code class="docutils literal notranslate"><span class="pre">Cosmos-Predict2-Policy</span></code>）<strong>均是作者在 StarVLA 统一代码库中以 <code class="docutils literal notranslate"><span class="pre">Qwen3-VL-4B-Instruct</span></code> / <code class="docutils literal notranslate"><span class="pre">Qwen2.5-VL-3B-Instruct</span></code> 为主干、用同一批 6,193 条原始 LIBERO 演示（含 <code class="docutils literal notranslate"><span class="pre">libero_90</span></code>）重新训练的版本</strong>，与 openpi 等官方原版权重不同，不可直接混比。</p></li>
+<li><p><strong>可选人类恢复训练集</strong>：ModelScope <code class="docutils literal notranslate"><span class="pre">ataier/LIBERO_Recovery_Expert</span></code> 提供 <strong>3,184 条 SpaceMouse 人类遥操作恢复轨迹</strong>（625,731 帧 &#64; 20 Hz，覆盖 413 个失败场景），另附 <code class="docutils literal notranslate"><span class="pre">LIBERO_10_LL</span></code> 失败前历史轨迹，用于论文 Table 2 的 <code class="docutils literal notranslate"><span class="pre">Combined</span></code> 混合微调实验。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="libero">
+<h2>四、相对于原版 LIBERO 改了什么<a class="headerlink" href="#libero" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>快照状态还原协议（<code class="docutils literal notranslate"><span class="pre">&lt;stem&gt;.bddl</span></code> + <code class="docutils literal notranslate"><span class="pre">&lt;stem&gt;_sim_state.npy</span></code>）</strong>：绕过标准 <code class="docutils literal notranslate"><span class="pre">.pruned_init</span></code>，直接将 MuJoCo <code class="docutils literal notranslate"><span class="pre">flat_state</span></code> 还原到失败瞬间，重锚定 OSC 控制器末端目标至当前机械臂位姿（<code class="docutils literal notranslate"><span class="pre">reset_controller_goal_to_current</span></code>），并跳过常规 <code class="docutils literal notranslate"><span class="pre">wait</span></code> 步（<code class="docutils literal notranslate"><span class="pre">NUM_STEPS_WAIT</span> <span class="pre">=</span> <span class="pre">0</span></code>）。</p></li>
+<li><p><strong>双夹爪开合起点 + ±2 cm 自由物体随机扰动</strong>：每次 rollout 对自由刚体施加均匀随机 ±2 cm 的 xy 平面扰动（测试泛化而非背诵快照）；每场景 10 次 trial 中 <strong>5 次闭合夹爪起跑、5 次张开夹爪起跑</strong>（以 20 步纯夹爪驱动到位；对惯于张开夹爪开局的 LIBERO 策略而言，闭合夹爪起跑本身即强 OOD 挑战）。</p></li>
+<li><p><strong>上游数据与加载 Bug（LIBERO-One 已全面修复）</strong>：</p>
+<ul class="simple">
+<li><p>完整 4,803 原始场景包中存在 <strong>1,167 个重复 <code class="docutils literal notranslate"><span class="pre">:objects</span></code> 声明</strong>、<strong>108 个缺失 <code class="docutils literal notranslate"><span class="pre">:regions</span></code></strong> 和 <strong>975 个 <code class="docutils literal notranslate"><span class="pre">libero_object</span></code> 错误 <code class="docutils literal notranslate"><span class="pre">:target</span></code> 引用</strong>，LIBERO-One 提供三套修复脚本生成干净的 <code class="docutils literal notranslate"><span class="pre">scenes_fixed/</span></code>；</p></li>
+<li><p>修复上游恢复关节状态未跳过 <code class="docutils literal notranslate"><span class="pre">flat_state[0]</span></code>（仿真时间戳）导致越位 1 格的 bug（<code class="docutils literal notranslate"><span class="pre">adr</span> <span class="pre">+</span> <span class="pre">1</span></code>），并加入 12 次摆放碰撞重试与数据集完整性校验。</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>五、凸显模型什么能力<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>真正的闭环纠错与状态感知</strong>：标准演示全是“一帆风顺的专家轨迹”，模型从未见过自己犯错后的画面；从失败快照起跑直接暴露模仿学习中的<strong>分布外累积误差（Compounding Error）死穴</strong>。</p></li>
+<li><p><strong>多层级推理深度分化（L1/L2 vs L3/L4）</strong>：能重抓（L1）不代表能把倒下的物体扶正（L3）或先移开压在上面的干扰物（L4）。</p></li>
+<li><p><strong>动作块长度与时序上下文敏感度</strong>：高频短动作块与失败前历史上下文在恢复任务中的优势被显著放大。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>六、论文原始汇报的模型成功率与主要结论<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="table-1-6-starvla-rsr-2-178">
+<h3>1. 论文 Table 1：6 个 StarVLA 统一重训基线的分级恢复成功率 RSR（%，2,178 场景）<a class="headerlink" href="#table-1-6-starvla-rsr-2-178" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型（VLA / WAM）</p></th>
+<th class="head"><p>Spatial (L1/L2/L3/L4)</p></th>
+<th class="head"><p>Object (L1/L2/L3/L4)</p></th>
+<th class="head"><p>Goal (L1/L2/L3/L4)</p></th>
+<th class="head"><p>LIBERO-100 (L1/L2/L3/L4)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>OpenVLA-OFT</strong> (VLA)</p></td>
+<td><p><strong>40.8</strong> / 12.1 / 12.8 / 8.6</p></td>
+<td><p><strong>56.4 / 41.9</strong> / 25.1 / 7.9</p></td>
+<td><p><strong>56.9</strong> / 30.8 / <strong>8.9 / 3.9</strong></p></td>
+<td><p><strong>39.4 / 20.6</strong> / 10.1 / 0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀</strong> (VLA)</p></td>
+<td><p><strong>40.8</strong> / 11.2 / 13.7 / 6.0</p></td>
+<td><p><strong>56.4 / 41.9</strong> / 24.6 / 8.4</p></td>
+<td><p>50.6 / 21.9 / 5.9 / 2.7</p></td>
+<td><p><strong>39.4 / 20.6</strong> / 10.1 / 0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>π₀-Fast</strong> (VLA)</p></td>
+<td><p>29.3 / 13.1 / 6.9 / 3.2</p></td>
+<td><p>49.2 / 41.7 / <strong>35.2 / 12.2</strong></p></td>
+<td><p><strong>56.9</strong> / 25.8 / 5.6 / 0.0</p></td>
+<td><p>24.5 / 10.8 / 16.2 / 0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GR00T-N1.5</strong> (VLA)</p></td>
+<td><p>7.4 / <strong>13.2</strong> / 7.3 / 3.4</p></td>
+<td><p>47.9 / 26.8 / 30.6 / 1.8</p></td>
+<td><p>51.9 / <strong>41.8</strong> / 5.8 / 0.0</p></td>
+<td><p>14.3 / <strong>20.6 / 17.6</strong> / 0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Wan2-Policy</strong> (WAM)</p></td>
+<td><p>16.7 / 3.6 / 11.8 / <strong>12.4</strong></p></td>
+<td><p>9.3 / 33.1 / 20.1 / 0.0</p></td>
+<td><p>34.4 / 20.8 / 4.2 / 2.9</p></td>
+<td><p>10.7 / 7.6 / 13.9 / 0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Cosmos-Predict2</strong> (WAM)</p></td>
+<td><p>7.4 / 4.4 / <strong>14.2</strong> / 0.0</p></td>
+<td><p>10.8 / 24.5 / 8.5 / 0.0</p></td>
+<td><p>30.7 / 19.4 / 5.7 / 0.0</p></td>
+<td><p>11.9 / 10.9 / 11.2 / 0.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="table-2-table-3-combined-temporal-rsr">
+<h3>2. 论文 Table 2 &amp; Table 3：混合恢复微调（<code class="docutils literal notranslate"><span class="pre">+Combined</span></code>）与初始帧时间提示（<code class="docutils literal notranslate"><span class="pre">+temporal</span></code>）增益（RSR）<a class="headerlink" href="#table-2-table-3-combined-temporal-rsr" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型与配置</p></th>
+<th class="head text-right"><p>Spatial</p></th>
+<th class="head text-right"><p>Object</p></th>
+<th class="head text-right"><p>Goal</p></th>
+<th class="head text-right"><p>LIBERO-100</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GR00T-N1.5 (base)</p></td>
+<td class="text-right"><p>0.057</p></td>
+<td class="text-right"><p>0.260</p></td>
+<td class="text-right"><p>0.263</p></td>
+<td class="text-right"><p>0.133</p></td>
+</tr>
+<tr class="row-odd"><td><p>GR00T-N1.5 (<code class="docutils literal notranslate"><span class="pre">+Combined</span></code>)</p></td>
+<td class="text-right"><p><strong>0.116</strong></p></td>
+<td class="text-right"><p>0.262</p></td>
+<td class="text-right"><p>0.264</p></td>
+<td class="text-right"><p><strong>0.206</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>GR00T-N1.5 (<code class="docutils literal notranslate"><span class="pre">+temporal</span></code>)</p></td>
+<td class="text-right"><p>0.066</p></td>
+<td class="text-right"><p>0.260</p></td>
+<td class="text-right"><p>0.264</p></td>
+<td class="text-right"><p>0.166</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenVLA-OFT (base)</p></td>
+<td class="text-right"><p>0.156</p></td>
+<td class="text-right"><p>0.326</p></td>
+<td class="text-right"><p>0.246</p></td>
+<td class="text-right"><p>0.193*</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenVLA-OFT (<code class="docutils literal notranslate"><span class="pre">+Combined</span></code>)</p></td>
+<td class="text-right"><p>0.178</p></td>
+<td class="text-right"><p><strong>0.333</strong></p></td>
+<td class="text-right"><p>0.270</p></td>
+<td class="text-right"><p>0.236</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenVLA-OFT (<code class="docutils literal notranslate"><span class="pre">+temporal</span></code>)</p></td>
+<td class="text-right"><p><strong>0.193</strong></p></td>
+<td class="text-right"><p><strong>0.333</strong></p></td>
+<td class="text-right"><p><strong>0.300</strong></p></td>
+<td class="text-right"><p><strong>0.247</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>* 注：<code class="docutils literal notranslate"><span class="pre">arXiv:2609.05178</span></code> Table 2/3 中 OpenVLA-OFT base 在 LIBERO-100 为 <code class="docutils literal notranslate"><span class="pre">0.193</span></code>（仓库主页 <code class="docutils literal notranslate"><span class="pre">index.html</span></code> 表格记为 <code class="docutils literal notranslate"><span class="pre">0.103</span></code>）。</p>
+</div></blockquote>
+</section>
+<section id="id5">
+<h3>3. 论文核心结论<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>标准高成功率完全不等于恢复能力</strong>：所有 6 个模型从真实失败状态重启时均暴跌 <strong>50% 以上</strong>，且发生跨模型排名反转（例如 Wan2-Policy 在标准 LIBERO-100 领先 GR00T-N1.5 +14.4%，但在失败恢复上反而落后 −5.0%）。</p></li>
+<li><p><strong>L2 → L3 存在能力断崖，L4 长程全线归零</strong>：模型对局部重试（L1，最高 56.9%）尚有一定能力，但在需要纠正物体状态（L3）与清理环境障碍（L4）时急剧恶化；在 <code class="docutils literal notranslate"><span class="pre">LIBERO-100</span></code> 的 L4 上全部 6 个模型恢复率均为 <strong>0.0%</strong>。</p></li>
+<li><p><strong>WAM 恢复更一致、短动作块更利恢复</strong>：世界动作模型（Cosmos-Predict2 RC=0.884、Wan2 RC=0.870）的跨失败状态稳定性高于常规 VLA（0.749–0.798）；将动作块从 4 增大到 32 会使所有套件的恢复率单调下降。</p></li>
+<li><p><strong>恢复数据混训与时间上下文均有效</strong>：加入 3,184 条人类恢复演示混训或仅在输入中补给初始帧时间上下文，均可稳定提升跨套件 RSR（且几乎不损伤原版 LIBERO 成功率）。</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="libero-one">
+<h2>七、在 LIBERO-One 中的改动记录与运行<a class="headerlink" href="#libero-one" title="Link to this heading">#</a></h2>
+<p><strong>从原始仓库到 LIBERO-One 的改动：</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[修复上游</span> <span class="pre">Bug]</span></code> 失败场景 BDDL 修复补丁</strong>（面向 4,803 场景发布包）：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_recover_bddl.py</span></code>：归一化 4,803 个原始场景中 1,167 个存在重复 <code class="docutils literal notranslate"><span class="pre">:objects</span></code> 声明而丢物体的 BDDL。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_recover_regions.py</span></code>：基于括号配平解析为 108 个缺失 <code class="docutils literal notranslate"><span class="pre">:regions</span></code> 定义的场景补全区域声明。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scripts/fix_recover_targets.py</span></code>：修复 975 个 <code class="docutils literal notranslate"><span class="pre">libero_object</span></code> 场景中错误的 <code class="docutils literal notranslate"><span class="pre">(:target)</span></code> 引用（含多层 <code class="docutils literal notranslate"><span class="pre">main_table</span> <span class="pre">-&gt;</span> <span class="pre">floor</span></code> 与 <code class="docutils literal notranslate"><span class="pre">:init</span></code>/<code class="docutils literal notranslate"><span class="pre">:goal</span></code> 区域引用）。</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[修复上游</span> <span class="pre">Bug]</span></code> 快照恢复偏移量、有效性校验与沉降后观测</strong>（背景：上游 issue <strong>#2</strong>）：修正上游恢复关节状态时未跳过 MuJoCo <code class="docutils literal notranslate"><span class="pre">flat_state[0]</span></code>（<code class="docutils literal notranslate"><span class="pre">time</span></code>）的越位 bug（<code class="docutils literal notranslate"><span class="pre">adr</span> <span class="pre">+</span> <span class="pre">1</span></code>），校验状态长度与有限性，并返回沉降后的真实观测。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[修复上游</span> <span class="pre">Bug]</span></code> 确定性 RNG、数据集完整性校验与摆放重试</strong>：以无碰撞的 SHA-256 <code class="docutils literal notranslate"><span class="pre">SeedSequence</span></code>（绑定 <code class="docutils literal notranslate"><span class="pre">(seed,</span> <span class="pre">scene_id,</span> <span class="pre">trial_idx)</span></code>）施加 ±2 cm 自由物体扰动并记录 <code class="docutils literal notranslate"><span class="pre">applied_obj_noise</span></code>；场景目录不完整时默认拒绝运行（显式传 <code class="docutils literal notranslate"><span class="pre">--allow-partial</span></code> 方可跑子集）；为 <code class="docutils literal notranslate"><span class="pre">self._env.reset()</span></code> 增加 12 次 <code class="docutils literal notranslate"><span class="pre">RandomizationError</span></code> 重试，极少数仍因几何冲突失败的场景计入 crash 并从准确率分母中剔除。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[统一规范]</span></code> 官方 <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>、沉降协议与训练指令对齐</strong>：设置 <code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">520</span></code>（<code class="docutils literal notranslate"><span class="pre">eval_libero_custom_scene.py:40</span></code>）、<code class="docutils literal notranslate"><span class="pre">NUM_STEPS_WAIT</span> <span class="pre">=</span> <span class="pre">0</span></code>、OSC 末端目标重锚定与 20 步物理夹爪驱动（每场景 5 闭合 + 5 张开，<code class="docutils literal notranslate"><span class="pre">eval_libero_custom_scene.sh</span></code>）。策略指令取自 <code class="docutils literal notranslate"><span class="pre">annotation[&quot;task&quot;]</span></code>，与原版 LIBERO 文件名训练指令一致；<code class="docutils literal notranslate"><span class="pre">tools/summarize.py</span></code> 输出按 suite、L1–L4 难度（上游 issue <strong>#6</strong> 涉及 880 子集分级说明）与夹爪开合状态分层的 <strong>RSR</strong>（论文另定义的 <code class="docutils literal notranslate"><span class="pre">RD</span></code> / <code class="docutils literal notranslate"><span class="pre">RC</span></code> 需基于阶段对比或按任务标准差离线计算）。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-u<span class="w"> </span>simulation/run.py<span class="w"> </span>--env<span class="w"> </span>libero_recover<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--scenes-root<span class="w"> </span>/path/to/recover_scenes<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>runs/libero_rec<span class="w"> </span>--model-port<span class="w"> </span><span class="m">6111</span><span class="w"> </span>--workers-per-node<span class="w"> </span><span class="m">16</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="libero_dyn.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">LIBERO-Dynamic（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>）</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../results.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">评测结果</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">一、测的是什么</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#episode">二、任务规模与 Episode 构成（注意三个公开口径的区别）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">三、是否有额外训练集与训练协议</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero">四、相对于原版 LIBERO 改了什么</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">五、凸显模型什么能力</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">六、论文原始汇报的模型成功率与主要结论</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#table-1-6-starvla-rsr-2-178">1. 论文 Table 1：6 个 StarVLA 统一重训基线的分级恢复成功率 RSR（%，2,178 场景）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#table-2-table-3-combined-temporal-rsr">2. 论文 Table 2 &amp; Table 3：混合恢复微调（<code class="docutils literal notranslate"><span class="pre">+Combined</span></code>）与初始帧时间提示（<code class="docutils literal notranslate"><span class="pre">+temporal</span></code>）增益（RSR）</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 论文核心结论</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-one">七、在 LIBERO-One 中的改动记录与运行</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

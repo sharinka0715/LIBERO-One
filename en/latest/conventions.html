@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Cross-benchmark conventions &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=91d07486"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'conventions';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Benchmark Profiles" href="benchmarks/index.html" />
+    <link rel="prev" title="Integrated LIBERO variants" href="variants.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>English</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         aria-current="true"
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Install and run</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="variants.html">Integrated LIBERO variants</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Cross-benchmark conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks/index.html">Benchmark Profiles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_orig.html">LIBERO (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_plus.html">LIBERO-Plus (<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro.html">LIBERO-PRO (<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro2.html">LIBERO-Pro2.0 (<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_max.html">LIBERO-MAX (<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_safe.html">SafeLIBERO (<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_tl.html">LIBERO-OOD (<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_para.html">LIBERO-Para (<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_cf.html">VLA-CF / LIBERO-CF (<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_dyn.html">LIBERO-Dynamic (<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_rec.html">LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Benchmark results</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cross-benchmark-conventions">
+<h1>Cross-benchmark conventions<a class="headerlink" href="#cross-benchmark-conventions" title="Link to this heading">#</a></h1>
+<p>The 11 variants each modified a different part of LIBERO, so bolting them
+together does not by itself make their numbers comparable. This document
+records what we unified, where differences must be preserved, and the
+measurement behind each decision.</p>
+<p><strong>Why it matters</strong>: these conventions decide whether success rates can be
+compared across benchmarks and models. Getting <strong>image orientation</strong> or
+<strong>instruction source</strong> wrong can severely degrade or skew scores without
+raising an error.</p>
+<section id="the-six-family-wide-settings">
+<h2>The six family-wide settings<a class="headerlink" href="#the-six-family-wide-settings" title="Link to this heading">#</a></h2>
+<p>Implemented in <code class="docutils literal notranslate"><span class="pre">integration/libero_one.py</span></code>; all benchmarks take the same path.
+<strong>Settling after reset is deliberately not on this list</strong> – it follows each
+benchmark’s own evaluation script; see <a class="reference internal" href="#settling-after-reset-per-benchmark-not-unified">the next section</a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>item</p></th>
+<th class="head"><p>unified value</p></th>
+<th class="head"><p>basis</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Image orientation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--flip</span> <span class="pre">rot180</span></code> (<code class="docutils literal notranslate"><span class="pre">[::-1,</span> <span class="pre">::-1]</span></code>, default) or <code class="docutils literal notranslate"><span class="pre">--flip</span> <span class="pre">vflip</span></code> (<code class="docutils literal notranslate"><span class="pre">[::-1,</span> <span class="pre">:]</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rot180</span></code> matches mainstream LIBERO training data (<code class="docutils literal notranslate"><span class="pre">lerobot/libero</span></code>, OpenVLA / openpi / FastWAM); <code class="docutils literal notranslate"><span class="pre">vflip</span></code> provides upright unmirrored frames for policies trained on upright images</p></td>
+</tr>
+<tr class="row-odd"><td><p>Language / state / action</p></td>
+<td><p><strong>never flipped</strong></p></td>
+<td><p>Instructions describe the physical scene; actions are issued in the real coordinate frame</p></td>
+</tr>
+<tr class="row-even"><td><p>Control frequency</p></td>
+<td><p>20 Hz</p></td>
+<td><p>Identical across all 11 packages (explicitly pinned to 20 Hz in <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Action dimension</p></td>
+<td><p>7: <code class="docutils literal notranslate"><span class="pre">[dx,dy,dz,rx,ry,rz,gripper]</span></code>, where <code class="docutils literal notranslate"><span class="pre">[rx,ry,rz]</span></code> is robosuite OSC’s normalized world-frame <strong>axis-angle rotation vector</strong> (not Euler angles) and <code class="docutils literal notranslate"><span class="pre">gripper</span></code> is −1 = open / +1 = close / 0 = hold</p></td>
+<td><p>robosuite 1.4.0 <code class="docutils literal notranslate"><span class="pre">controllers/osc.py</span></code> (<code class="docutils literal notranslate"><span class="pre">axisangle2quat</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Cameras</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">agentview</span></code> + <code class="docutils literal notranslate"><span class="pre">robot0_eye_in_hand</span></code>, default 256×256 (<code class="docutils literal notranslate"><span class="pre">--resolution</span></code>)</p></td>
+<td><p>Standard LIBERO rendering resolution</p></td>
+</tr>
+<tr class="row-odd"><td><p>Success criterion</p></td>
+<td><p>each benchmark’s own success logic (<code class="docutils literal notranslate"><span class="pre">env.check_success()</span></code> or CF condition library)</p></td>
+<td><p>Preserves official per-benchmark semantics</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Client observation contract (<code class="docutils literal notranslate"><span class="pre">EpisodeEnvBase._standardize_obs</span></code>): <code class="docutils literal notranslate"><span class="pre">obs[&quot;images&quot;]</span></code>
+always provides <code class="docutils literal notranslate"><span class="pre">agentview</span></code> and <code class="docutils literal notranslate"><span class="pre">robot0_eye_in_hand</span></code> (HWC <code class="docutils literal notranslate"><span class="pre">uint8</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">obs[&quot;state&quot;]</span></code> carries the <code class="docutils literal notranslate"><span class="pre">robot0_*</span></code> proprioception fields exposed by the
+simulator (e.g. <code class="docutils literal notranslate"><span class="pre">robot0_eef_pos</span></code>, <code class="docutils literal notranslate"><span class="pre">robot0_eef_quat</span></code>, <code class="docutils literal notranslate"><span class="pre">robot0_gripper_qpos</span></code>,
+<code class="docutils literal notranslate"><span class="pre">robot0_joint_pos</span></code>), never flipped.</p>
+</section>
+<section id="image-orientation-rot180-vs-vflip">
+<h2>Image orientation (<code class="docutils literal notranslate"><span class="pre">rot180</span></code> vs <code class="docutils literal notranslate"><span class="pre">vflip</span></code>)<a class="headerlink" href="#image-orientation-rot180-vs-vflip" title="Link to this heading">#</a></h2>
+<p>MuJoCo’s OpenGL render buffer has its origin at the bottom-left, so raw frames
+read from robosuite are vertically inverted (upstream LIBERO issue #11).
+LIBERO-One supports <strong>exactly two</strong> orientation modes via <code class="docutils literal notranslate"><span class="pre">--flip</span></code>:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rot180</span></code> (default)</strong>: <code class="docutils literal notranslate"><span class="pre">img[::-1,</span> <span class="pre">::-1]</span></code> — a 180° rotation. Composed with
+MuJoCo’s bottom-left origin, <code class="docutils literal notranslate"><span class="pre">raw[::-1,</span> <span class="pre">::-1]</span> <span class="pre">==</span> <span class="pre">T[:,</span> <span class="pre">::-1]</span></code>, where <code class="docutils literal notranslate"><span class="pre">T</span></code> is
+what the camera physically sees. This matches mainstream LIBERO training
+datasets (<code class="docutils literal notranslate"><span class="pre">lerobot/libero</span></code>) and official OpenVLA / openpi / FastWAM eval
+scripts, but <strong>image-left corresponds to <em>right</em> in the language instruction</strong>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">vflip</span></code></strong>: <code class="docutils literal notranslate"><span class="pre">img[::-1,</span> <span class="pre">:]</span></code> — a vertical flip only, producing the upright,
+geometrically unmirrored camera view (<code class="docutils literal notranslate"><span class="pre">T</span></code>). Use this only for policies trained
+on upright unmirrored images.</p></li>
+</ul>
+<p><strong>Only the pixel array is affected.</strong> World coordinates, the robot base frame
+(+x forward / +y left / +z up, still right-handed), the action space, object
+poses inside <code class="docutils literal notranslate"><span class="pre">obs</span></code>, and the success predicate are all unchanged.</p>
+<blockquote>
+<div><p><strong>Match training preprocessing</strong>: evaluating a <code class="docutils literal notranslate"><span class="pre">rot180</span></code>-trained policy with
+<code class="docutils literal notranslate"><span class="pre">vflip</span></code> (or vice versa) swaps left and right silently and drives success near
+zero. Any explicit spatial reasoning <em>outside</em> a <code class="docutils literal notranslate"><span class="pre">rot180</span></code> policy (VLM
+planning, external grounding, manual frame inspection) must account for the
+horizontal mirror.</p>
+</div></blockquote>
+</section>
+<section id="instruction-source-aligned-with-standard-libero-training-data">
+<h2>Instruction source: aligned with standard LIBERO training data<a class="headerlink" href="#instruction-source-aligned-with-standard-libero-training-data" title="Link to this heading">#</a></h2>
+<p>The baseline is <strong>derived from the filename</strong>
+(<code class="docutils literal notranslate"><span class="pre">grab_language_from_filename</span></code>: strip the scene prefix, turn underscores into
+spaces). That is what vanilla LIBERO’s <code class="docutils literal notranslate"><span class="pre">task.language</span></code> returns, and what
+standard LIBERO checkpoints (openpi / FastWAM / OpenVLA) are trained on.</p>
+<blockquote>
+<div><p>The <code class="docutils literal notranslate"><span class="pre">:language</span></code> field inside vanilla BDDL files uses different phrasing
+(“Pick the akita black bowl…” vs “pick up the black bowl…”). <strong>BDDL text is
+therefore used only where a benchmark intentionally perturbs language.</strong></p>
+</div></blockquote>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>benchmark / suite</p></th>
+<th class="head"><p>source</p></th>
+<th class="head"><p>why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">libero_max</span></code> non-language tasks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">task.language</span></code> <strong>with the 8 perturbation suffix forms stripped</strong></p></td>
+<td><p>Upstream concatenates perturbation metadata into non-language prompts (Plus issue #65). Stripping restores training phrasing on all 8,493 non-language Plus tasks and 4,800 non-language Plus-derived MAX cases (<code class="docutils literal notranslate"><span class="pre">libero_max</span></code> keeps 800 Plus language cases &amp; 2,400 PRO manifest prompts intact, and exposes <code class="docutils literal notranslate"><span class="pre">--instruction</span> <span class="pre">raw</span></code> for comparison)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> language-rewrite tasks (1,537, <code class="docutils literal notranslate"><span class="pre">_language_</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">task.language</span></code> verbatim</p></td>
+<td><p>Registry returns the rewritten BDDL text tested by this axis</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code> <code class="docutils literal notranslate"><span class="pre">*_lan</span></code> and <code class="docutils literal notranslate"><span class="pre">*_task</span></code></p></td>
+<td><p><strong>BDDL <code class="docutils literal notranslate"><span class="pre">:language</span></code></strong></p></td>
+<td><p>Perturbation is written only into the BDDL body while the filename is unchanged (upstream issues #14 / #27); <code class="docutils literal notranslate"><span class="pre">*_object</span></code> and <code class="docutils literal notranslate"><span class="pre">*_swap</span></code> stay filename-derived</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> static/runtime cases</p></td>
+<td><p>Filename-derived for non-language cases; <strong>live <code class="docutils literal notranslate"><span class="pre">env.language_instruction</span></code></strong> for <code class="docutils literal notranslate"><span class="pre">S21</span></code> and <code class="docutils literal notranslate"><span class="pre">D20</span></code></p></td>
+<td><p>Non-language cases stay aligned with vanilla training prompts; <code class="docutils literal notranslate"><span class="pre">S21</span></code> reads the rewritten prompt at reset and <code class="docutils literal notranslate"><span class="pre">D20</span></code> propagates mid-episode instruction switches per step via <code class="docutils literal notranslate"><span class="pre">current_task_description()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_para</span></code> base suites / <code class="docutils literal notranslate"><span class="pre">libero_para</span></code> suite</p></td>
+<td><p>Filename-derived on base suites; BDDL on <code class="docutils literal notranslate"><span class="pre">libero_para</span></code></p></td>
+<td><p>Upstream changed base suites to read BDDL; reverting keeps base suites comparable while <code class="docutils literal notranslate"><span class="pre">libero_para</span></code> preserves the 4,092 paraphrases</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">annotation[&quot;task&quot;]</span></code></p></td>
+<td><p>Matches vanilla LIBERO filename-derived training instructions on 100% of scenes (whereas scene BDDL <code class="docutils literal notranslate"><span class="pre">:language</span></code> drifts in phrasing)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">tools/verify_lang_fix.py</span></code> audits registered tasks (including Plus’s 1,537
+<code class="docutils literal notranslate"><span class="pre">_language_</span></code> rewrites and PRO’s <code class="docutils literal notranslate"><span class="pre">*_lan</span></code> / <code class="docutils literal notranslate"><span class="pre">*_task</span></code> suites) against vanilla
+filename baselines; note that one upstream Plus task (<code class="docutils literal notranslate"><span class="pre">libero_10</span></code>
+<code class="docutils literal notranslate"><span class="pre">_language_36</span></code>, issue #59) carries an LLM prompt prefix verbatim.</p>
+</section>
+<section id="episode-length-a-reference-table-plus-the-repo-s-own-spec-wins">
+<h2>Episode length: a reference table, plus “the repo’s own spec wins”<a class="headerlink" href="#episode-length-a-reference-table-plus-the-repo-s-own-spec-wins" title="Link to this heading">#</a></h2>
+<p><strong>Reference table</strong> (from openpi’s <code class="docutils literal notranslate"><span class="pre">examples/libero/main.py</span></code>, whose comment
+states it is “longest training demo + headroom”):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>base suite</p></th>
+<th class="head text-right"><p>max_steps</p></th>
+<th class="head text-right"><p>longest training demo</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code></p></td>
+<td class="text-right"><p>220</p></td>
+<td class="text-right"><p>193</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_object</span></code></p></td>
+<td class="text-right"><p>280</p></td>
+<td class="text-right"><p>254</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_goal</span></code></p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>270</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_10</span></code> (long)</p></td>
+<td class="text-right"><p>520</p></td>
+<td class="text-right"><p>505</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The rule: <strong>if the benchmark’s own repo specifies a value, use it; otherwise
+apply the table</strong> (mapping suite names onto their base suite).
+Settling length is <strong>not</strong> uniform; see the next section.</p>
+<p>This is one place where our choice differs from some models’ official eval
+code, and the consequence has to be stated:</p>
+<ul class="simple">
+<li><p>openpi’s official evaluation uses exactly this table, so its numbers compare
+directly against its paper and README.</p></li>
+<li><p><strong>FastWAM’s official evaluation uses 400/400/400/700</strong>
+(<code class="docutils literal notranslate"><span class="pre">_get_max_steps</span></code> in <code class="docutils literal notranslate"><span class="pre">eval_libero_single.py</span></code>) with <code class="docutils literal notranslate"><span class="pre">num_steps_wait</span></code> 30.
+Under the unified table it loses 100–180 steps of headroom, so its success
+rate may come out slightly below the 98.55% its README reports for
+<code class="docutils literal notranslate"><span class="pre">optional_idm</span></code>. To align episode budgets and settling with that script, pass
+<code class="docutils literal notranslate"><span class="pre">--num-steps-wait</span> <span class="pre">30</span> <span class="pre">--max-steps-by-suite</span> <span class="pre">libero_spatial=400,libero_object=400,libero_goal=400,libero_10=700</span></code>.</p></li>
+</ul>
+<p>Six benchmarks specify their own episode limits upstream and therefore override
+the base table (<code class="docutils literal notranslate"><span class="pre">OVERRIDE_MAX_STEPS</span></code> in <code class="docutils literal notranslate"><span class="pre">integration/libero_one.py</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>benchmark</p></th>
+<th class="head"><p>value</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></p></td>
+<td><p>spatial / spatial_focused / <strong>ood</strong> = 220, object = 280, <strong>long = 500</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval/main_cf.py:100-109</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_para</span></code></p></td>
+<td><p>300 flat</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval_scripts/examples/eval_pi05.py:281</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_tl</span></code></p></td>
+<td><p>spatial / goal OOD = 300 (“ood has longer movement”), object = 280</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/libero/main.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></p></td>
+<td><p>300, except <code class="docutils literal notranslate"><span class="pre">safelibero_long</span></code> = <strong>550</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main/main_aegis.py:78-87</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></p></td>
+<td><p>600 flat</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/eval_dynamic_libero_style.py:1101</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></p></td>
+<td><p><strong>520 flat</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval_libero_custom_scene.py:40</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>Note: <code class="docutils literal notranslate"><span class="pre">configs/eval/default.yaml</span></code> inside <code class="docutils literal notranslate"><span class="pre">libero_para</span></code> and <code class="docutils literal notranslate"><span class="pre">libero_rec</span></code> lists
+<code class="docutils literal notranslate"><span class="pre">max_steps:</span> <span class="pre">600</span></code>, which is an inherited lifelong-training config from vanilla
+LIBERO and is not used by their evaluation scripts.</p>
+</div></blockquote>
+</section>
+<section id="settling-after-reset-per-benchmark-not-unified">
+<h2>Settling after reset: per benchmark, not unified<a class="headerlink" href="#settling-after-reset-per-benchmark-not-unified" title="Link to this heading">#</a></h2>
+<p>After the initial state is set, a few steps are run with the policy idle so
+dropped objects can come to rest. <strong>This repo does not unify that step</strong>: each
+benchmark uses the number its own evaluation script uses, because that is the
+protocol its published numbers were produced under. Settling steps never count
+against <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>.</p>
+<p>Implemented via <code class="docutils literal notranslate"><span class="pre">SETTLE_STEPS</span></code> / <code class="docutils literal notranslate"><span class="pre">settle_steps_for()</span></code> in
+<code class="docutils literal notranslate"><span class="pre">integration/libero_one.py</span></code> and <code class="docutils literal notranslate"><span class="pre">settle_steps</span></code> / <code class="docutils literal notranslate"><span class="pre">settle_action()</span></code> on
+<code class="docutils literal notranslate"><span class="pre">EpisodeEnvBase</span></code> (<code class="docutils literal notranslate"><span class="pre">simulation/environments/_episode_base.py</span></code>). Default
+<code class="docutils literal notranslate"><span class="pre">--num-steps-wait</span> <span class="pre">-1</span></code> selects each benchmark’s own setting. Passing a
+non-negative integer overrides the settling count for <code class="docutils literal notranslate"><span class="pre">libero_bench</span></code> and
+<code class="docutils literal notranslate"><span class="pre">libero_max</span></code> (including <code class="docutils literal notranslate"><span class="pre">0</span></code>); for <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> and <code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>, their mandatory
+physics preparation runs inside <code class="docutils literal notranslate"><span class="pre">_do_reset()</span></code> and <code class="docutils literal notranslate"><span class="pre">--num-steps-wait</span></code> defaults
+to <code class="docutils literal notranslate"><span class="pre">0</span></code> (positive values append extra outer wait steps).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>benchmark</p></th>
+<th class="head text-right"><p>steps</p></th>
+<th class="head"><p>action</p></th>
+<th class="head"><p>source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_orig</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p>VLA community convention (openpi <code class="docutils literal notranslate"><span class="pre">examples/libero/main.py:37</span></code>, OpenVLA-OFT <code class="docutils literal notranslate"><span class="pre">run_libero_eval.py</span></code>); vanilla <code class="docutils literal notranslate"><span class="pre">lifelong/evaluate.py</span></code> used 5 zero-action steps</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p>README specifies standard LIBERO evaluation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p>README drives evaluation via OpenVLA-OFT <code class="docutils literal notranslate"><span class="pre">run_libero_eval.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LIBERO_SETTLING_STEPS</span></code> (<code class="docutils literal notranslate"><span class="pre">libero_remote/environment/libero.py:20</span></code>) and manifest <code class="docutils literal notranslate"><span class="pre">reset_stabilization_steps</span> <span class="pre">=</span> <span class="pre">10</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_steps_wait</span></code> (<code class="docutils literal notranslate"><span class="pre">eval/main_cf.py:48</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_para</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval_scripts/examples/eval_pi05.py:282</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_tl</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/libero/main.py:43</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_max</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">warmup_steps</span></code> passed into <code class="docutils literal notranslate"><span class="pre">CosmosInterventionEnv</span></code> (<code class="docutils literal notranslate"><span class="pre">src/libero_max/cosmos_integration.py:74</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></strong></p></td>
+<td class="text-right"><p><strong>20</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_steps_wait</span></code> (<code class="docutils literal notranslate"><span class="pre">main/main_aegis.py:53</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></strong></p></td>
+<td class="text-right"><p><strong>80 + 40 + 10 + 40</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">[0]*7</span></code></strong></p></td>
+<td><p>Formal <code class="docutils literal notranslate"><span class="pre">apply_reviewed_old_physics_profile</span></code>: 80 preview settle + 40 platform settle + 10 <code class="docutils literal notranslate"><span class="pre">[0]*7</span></code> warmup + 40 pre-policy dynamic steps (<code class="docutils literal notranslate"><span class="pre">scripts/eval_dynamic_libero_style.py</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></strong></p></td>
+<td class="text-right"><p><strong>0</strong> + 20-step gripper drive</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[±1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NUM_STEPS_WAIT=0</span></code> and <code class="docutils literal notranslate"><span class="pre">GRIPPER_SETTLE_STEPS=20</span></code> (<code class="docutils literal notranslate"><span class="pre">eval_libero_custom_scene.sh</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Four benchmarks require extra reset/settle protocol steps beyond a plain step
+count:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></strong>: obstacle reference position is recorded <em>after</em> the 20
+settling steps finish so resting drift cannot trigger false collisions on
+step 1.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></strong>: persistent D03 obstacle triggers are suspended during the
+10 settling steps; afterwards the perturbation RNG is re-seeded and
+<code class="docutils literal notranslate"><span class="pre">begin_perturbation_rollout()</span></code> is called so <code class="docutils literal notranslate"><span class="pre">_perturbation_step</span></code> starts at
+<code class="docutils literal notranslate"><span class="pre">0</span></code> on the first policy step and dynamic assets are staged at settled poses.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></strong>: physical-carrier scenes run the formal four-stage profile
+(80 preview settle + 40 platform settle + 10 <code class="docutils literal notranslate"><span class="pre">[0]*7</span></code> hold warmup + 40
+pre-policy dynamic motion steps with <code class="docutils literal notranslate"><span class="pre">keep_static_support_contact=True</span></code> and
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">mm</span></code> clearance), while the 30 <code class="docutils literal notranslate"><span class="pre">carrier='none'</span></code> scenes route through
+<code class="docutils literal notranslate"><span class="pre">env_wrapper</span></code> per upstream <code class="docutils literal notranslate"><span class="pre">should_use_preview_compatible_eval</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></strong>: after perturbing free objects (±2 cm) and restoring the
+MuJoCo failure snapshot, the OSC goal is re-anchored to the current EEF pose
+and the gripper is driven over 20 steps to the rollout’s target state (5
+closed-gripper + 5 open-gripper per scene), with zero trailing <code class="docutils literal notranslate"><span class="pre">-1</span></code> no-ops.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Why the gripper dimension matters in a “no-op”.</strong> robosuite’s Panda gripper
+is incremental and acts on <code class="docutils literal notranslate"><span class="pre">sign(action)</span></code> (<code class="docutils literal notranslate"><span class="pre">panda_gripper.py:55</span></code>), so a
+gripper command of <code class="docutils literal notranslate"><span class="pre">-1</span></code> actively drives the fingers open, whereas <code class="docutils literal notranslate"><span class="pre">0</span></code> holds
+their current opening. That is why <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> uses <code class="docutils literal notranslate"><span class="pre">np.zeros(7)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code> sets <code class="docutils literal notranslate"><span class="pre">NUM_STEPS_WAIT=0</span></code>.</p>
+</div></blockquote>
+</section>
+<section id="shared-packaging-and-compatibility-changes-across-all-11-benchmarks">
+<h2>Shared packaging and compatibility changes across all 11 benchmarks<a class="headerlink" href="#shared-packaging-and-compatibility-changes-across-all-11-benchmarks" title="Link to this heading">#</a></h2>
+<p>Beyond protocol alignment, four repository-wide compatibility patches allow all
+11 upstream forks to coexist cleanly inside one Python environment
+(<code class="docutils literal notranslate"><span class="pre">robosuite==1.4.0</span></code>, <code class="docutils literal notranslate"><span class="pre">mujoco==3.3.2</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy==1.26.4</span></code>, <code class="docutils literal notranslate"><span class="pre">gym==0.25.2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">bddl==1.0.1</span></code>). Benchmark-specific changes and upstream issue fixes live on
+each benchmark’s dedicated page under <a class="reference internal" href="benchmarks/index.html"><span class="std std-doc">Benchmark Profiles</span></a>:</p>
+<ul class="simple">
+<li><p><strong>Package isolation</strong> (<code class="docutils literal notranslate"><span class="pre">scripts/unify_libero.py</span></code>): renames 10 upstream forks’
+top-level <code class="docutils literal notranslate"><span class="pre">libero</span></code> package to unique aliases (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>, …)
+and prefixes <code class="docutils literal notranslate"><span class="pre">console_scripts</span></code>, rewriting internal imports and embedded path
+literals so they coexist with the 11th benchmark (<code class="docutils literal notranslate"><span class="pre">LIBERO-MAX</span></code>, installed as
+an overlay over <code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> and a pinned PRO worktree).</p></li>
+<li><p><strong>Non-interactive in-package config</strong> (<code class="docutils literal notranslate"><span class="pre">scripts/libero_init_template.py</span></code>):
+replaces upstream <code class="docutils literal notranslate"><span class="pre">~/.libero/config.yaml</span></code> interactive <code class="docutils literal notranslate"><span class="pre">input()</span></code> prompts with
+atomic, relative in-package config paths.</p></li>
+<li><p><strong>PyTorch 2.6 pickle &amp; <code class="docutils literal notranslate"><span class="pre">env_wrapper</span></code> reset loop fixes</strong>
+(<code class="docutils literal notranslate"><span class="pre">scripts/fix_torch_load.py</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts/fix_env_wrapper_reset.py</span></code>): adds
+<code class="docutils literal notranslate"><span class="pre">weights_only=False</span></code> across <code class="docutils literal notranslate"><span class="pre">.pruned_init</span></code> <code class="docutils literal notranslate"><span class="pre">torch.load</span></code> call sites and
+replaces upstream <code class="docutils literal notranslate"><span class="pre">env_wrapper.py</span></code> <code class="docutils literal notranslate"><span class="pre">finally:</span> <span class="pre">continue</span></code> infinite reset loops
+with bounded 20-attempt <code class="docutils literal notranslate"><span class="pre">RandomizationError</span></code> retries.</p></li>
+<li><p><strong>Unified observation &amp; action wrapper</strong> (<code class="docutils literal notranslate"><span class="pre">integration/libero_one.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">simulation/environments/_episode_base.py</span></code>): standardizes dual 256×256 RGB
+views, raw unflipped 9-field proprioception, and 20 Hz 7-DoF delta actions.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="variants.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Integrated LIBERO variants</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="benchmarks/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Benchmark Profiles</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-six-family-wide-settings">The six family-wide settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-orientation-rot180-vs-vflip">Image orientation (<code class="docutils literal notranslate"><span class="pre">rot180</span></code> vs <code class="docutils literal notranslate"><span class="pre">vflip</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#instruction-source-aligned-with-standard-libero-training-data">Instruction source: aligned with standard LIBERO training data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#episode-length-a-reference-table-plus-the-repo-s-own-spec-wins">Episode length: a reference table, plus “the repo’s own spec wins”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#settling-after-reset-per-benchmark-not-unified">Settling after reset: per benchmark, not unified</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-packaging-and-compatibility-changes-across-all-11-benchmarks">Shared packaging and compatibility changes across all 11 benchmarks</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

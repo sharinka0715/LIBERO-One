@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+
+
+<html lang="zh-CN" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>跨 bench 的统一与规范 &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=f16e1f67"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/translations.js?v=beaddf03"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'conventions';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="Benchmark 逐项介绍" href="benchmarks/index.html" />
+    <link rel="prev" title="接入的 LIBERO 变体" href="variants.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="zh-CN"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">跳转至主要内容</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>回到顶部</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="版本警告"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>中文</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         aria-current="true"
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="章节导航">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">快速上手</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="running.html">安装与运行</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">参考</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="variants.html">接入的 LIBERO 变体</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">跨 bench 的统一与规范</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks/index.html">Benchmark 逐项介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_orig.html">LIBERO（<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_plus.html">LIBERO-Plus（<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro.html">LIBERO-PRO（<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro2.html">LIBERO-Pro2.0（<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_max.html">LIBERO-MAX（<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_safe.html">SafeLIBERO（<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_tl.html">LIBERO-OOD（<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_para.html">LIBERO-Para（<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_cf.html">VLA-CF / LIBERO-CF（<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_dyn.html">LIBERO-Dynamic（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_rec.html">LIBERO-RECOVER（<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>）</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">结果</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="results.html">评测结果</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="bench">
+<h1>跨 bench 的统一与规范<a class="headerlink" href="#bench" title="Link to this heading">#</a></h1>
+<p>11 个变体各自改过 LIBERO 的不同部分，直接拼在一起无法比较。本文记录我们
+统一了什么、在哪些地方必须保留差异，以及每条约定的实测依据。</p>
+<p><strong>为什么重要</strong>：这些约定决定成功率能否跨 bench、跨模型比较。其中
+<strong>图像朝向</strong>和<strong>指令来源</strong>配错会严重压低或扭曲成绩，且不会抛异常。</p>
+<section id="id1">
+<h2>全家族统一的六条<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>实现在 <code class="docutils literal notranslate"><span class="pre">integration/libero_one.py</span></code>，所有 bench 走同一条路径。
+<strong>reset 后的沉降刻意不在这张表里</strong>——它按各 bench 自己的评测脚本走，见
+<a class="reference internal" href="#reset-bench">下面那节</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>项目</p></th>
+<th class="head"><p>统一取值</p></th>
+<th class="head"><p>依据</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>图像朝向</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--flip</span> <span class="pre">rot180</span></code>（<code class="docutils literal notranslate"><span class="pre">[::-1,</span> <span class="pre">::-1]</span></code>，默认）或 <code class="docutils literal notranslate"><span class="pre">--flip</span> <span class="pre">vflip</span></code>（<code class="docutils literal notranslate"><span class="pre">[::-1,</span> <span class="pre">:]</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rot180</span></code> 与主流 LIBERO 训练数据（<code class="docutils literal notranslate"><span class="pre">lerobot/libero</span></code>、OpenVLA / openpi / FastWAM）一致；<code class="docutils literal notranslate"><span class="pre">vflip</span></code> 提供正立无镜像视角，供在正立图像上训练的模型使用</p></td>
+</tr>
+<tr class="row-odd"><td><p>语言 / state / action</p></td>
+<td><p><strong>永不翻转</strong></p></td>
+<td><p>指令描述物理场景；动作下在真实坐标系里</p></td>
+</tr>
+<tr class="row-even"><td><p>控制频率</p></td>
+<td><p>20 Hz</p></td>
+<td><p>11 个包一致（<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> 中显式锁定为 20 Hz）</p></td>
+</tr>
+<tr class="row-odd"><td><p>动作维度</p></td>
+<td><p>7 维 <code class="docutils literal notranslate"><span class="pre">[dx,dy,dz,rx,ry,rz,gripper]</span></code>，其中 <code class="docutils literal notranslate"><span class="pre">[rx,ry,rz]</span></code> 为 robosuite OSC 世界系归一化<strong>增量轴角旋转向量</strong>（非欧拉角），gripper −1=open / +1=close / 0=hold</p></td>
+<td><p>robosuite 1.4.0 <code class="docutils literal notranslate"><span class="pre">controllers/osc.py</span></code>（<code class="docutils literal notranslate"><span class="pre">axisangle2quat</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p>相机</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">agentview</span></code> + <code class="docutils literal notranslate"><span class="pre">robot0_eye_in_hand</span></code>，默认 256×256（<code class="docutils literal notranslate"><span class="pre">--resolution</span></code> 可调）</p></td>
+<td><p>标准 LIBERO 渲染分辨率</p></td>
+</tr>
+<tr class="row-odd"><td><p>成功判定</p></td>
+<td><p>各 bench 自身的判定逻辑（<code class="docutils literal notranslate"><span class="pre">env.check_success()</span></code> 或 CF 条件库）</p></td>
+<td><p>完整保留各 bench 官方语义</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>客户端观测契约（<code class="docutils literal notranslate"><span class="pre">EpisodeEnvBase._standardize_obs</span></code>）：<code class="docutils literal notranslate"><span class="pre">obs[&quot;images&quot;]</span></code> 固定包含
+<code class="docutils literal notranslate"><span class="pre">agentview</span></code> 与 <code class="docutils literal notranslate"><span class="pre">robot0_eye_in_hand</span></code>（HWC <code class="docutils literal notranslate"><span class="pre">uint8</span></code>），<code class="docutils literal notranslate"><span class="pre">obs[&quot;state&quot;]</span></code> 包含仿真器提供的
+<code class="docutils literal notranslate"><span class="pre">robot0_*</span></code> 本体感知字段（如 <code class="docutils literal notranslate"><span class="pre">robot0_eef_pos</span></code>、<code class="docutils literal notranslate"><span class="pre">robot0_eef_quat</span></code>、<code class="docutils literal notranslate"><span class="pre">robot0_gripper_qpos</span></code>、
+<code class="docutils literal notranslate"><span class="pre">robot0_joint_pos</span></code>），永不翻转。</p>
+</section>
+<section id="rot180-vflip">
+<h2>图像朝向（<code class="docutils literal notranslate"><span class="pre">rot180</span></code> 与 <code class="docutils literal notranslate"><span class="pre">vflip</span></code>）<a class="headerlink" href="#rot180-vflip" title="Link to this heading">#</a></h2>
+<p>MuJoCo 的 OpenGL 渲染缓冲原点在左下角，因此 robosuite 返回的原始帧天然上下颠倒
+（上游 LIBERO issue #11）。LIBERO-One 通过 <code class="docutils literal notranslate"><span class="pre">--flip</span></code> 仅提供<strong>两种</strong>图像朝向模式：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">rot180</span></code>（默认）</strong>：<code class="docutils literal notranslate"><span class="pre">img[::-1,</span> <span class="pre">::-1]</span></code>，即 180° 中心旋转。与 MuJoCo 原点叠加后
+等价于水平镜像（<code class="docutils literal notranslate"><span class="pre">raw[::-1,</span> <span class="pre">::-1]</span> <span class="pre">==</span> <span class="pre">T[:,</span> <span class="pre">::-1]</span></code>，<code class="docutils literal notranslate"><span class="pre">T</span></code> 为相机真实画面）。这与主流
+LIBERO 训练数据（<code class="docutils literal notranslate"><span class="pre">lerobot/libero</span></code>）及 OpenVLA / openpi / FastWAM 官方评测脚本一致，
+但<strong>画面上的左对应语言指令中的 right</strong>。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">vflip</span></code></strong>：<code class="docutils literal notranslate"><span class="pre">img[::-1,</span> <span class="pre">:]</span></code>，仅做上下翻转，得到正立且无左右镜像的真实相机画面
+（<code class="docutils literal notranslate"><span class="pre">T</span></code>）。仅用于明确在正立无镜像图像上训练的策略。</p></li>
+</ul>
+<p><strong>受影响的只有像素数组。</strong> 世界坐标、机器人基座坐标系（+x 前 / +y 左 / +z 上，
+仍是右手系）、动作空间、obs 里的物体坐标与成功判定均不变。</p>
+<blockquote>
+<div><p><strong>必须与训练预处理一致</strong>：用 <code class="docutils literal notranslate"><span class="pre">vflip</span></code> 评测在 <code class="docutils literal notranslate"><span class="pre">rot180</span></code> 数据上训练的策略（或反之）
+会导致左右整体颠倒且不报错，成功率直接归零。策略之外的一切显式空间推理（VLM 规划、
+外部 grounding、人工看图核对）在 <code class="docutils literal notranslate"><span class="pre">rot180</span></code> 模式下都必须考虑水平镜像关系。</p>
+</div></blockquote>
+</section>
+<section id="libero">
+<h2>指令来源：默认与标准 LIBERO 训练数据对齐<a class="headerlink" href="#libero" title="Link to this heading">#</a></h2>
+<p>默认来源为<strong>文件名派生</strong>（<code class="docutils literal notranslate"><span class="pre">grab_language_from_filename</span></code>：去场景前缀、下划线换空格）。
+这与原版 LIBERO 的 <code class="docutils literal notranslate"><span class="pre">task.language</span></code> 以及 openpi / FastWAM / OpenVLA 等标准 LIBERO
+训练数据完全一致。</p>
+<blockquote>
+<div><p>原版 BDDL 正文里的 <code class="docutils literal notranslate"><span class="pre">:language</span></code> 字段措辞与文件名不同（如 <code class="docutils literal notranslate"><span class="pre">&quot;Pick</span> <span class="pre">the</span> <span class="pre">akita</span> <span class="pre">black</span> <span class="pre">bowl...&quot;</span></code>
+vs <code class="docutils literal notranslate"><span class="pre">&quot;pick</span> <span class="pre">up</span> <span class="pre">the</span> <span class="pre">black</span> <span class="pre">bowl...&quot;</span></code>），因此<strong>仅在 benchmark 有意扰动语言时才读取 BDDL 或动态指令</strong>。</p>
+</div></blockquote>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>bench / suite</p></th>
+<th class="head"><p>来源</p></th>
+<th class="head"><p>原因</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> 与 <code class="docutils literal notranslate"><span class="pre">libero_max</span></code> 非语言扰动任务</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">task.language</span></code> <strong>剥离 8 类扰动后缀</strong></p></td>
+<td><p>上游把扰动参数拼进了非语言提示词（Plus issue #65）。剥离后恢复 8,493 条 Plus 非语言任务与 4,800 条 MAX Plus 底座非语言任务的训练原文（MAX 的 800 条 Plus 语言任务与 2,400 条 PRO manifest 指令原样保留，另提供 <code class="docutils literal notranslate"><span class="pre">--instruction</span> <span class="pre">raw</span></code> 对照）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> 语言改写任务（1,537，名含 <code class="docutils literal notranslate"><span class="pre">_language_</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">task.language</span></code> 原样</p></td>
+<td><p>注册表已返回改写后的 BDDL 文本，即该维度测试目标</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code> 的 <code class="docutils literal notranslate"><span class="pre">*_lan</span></code>、<code class="docutils literal notranslate"><span class="pre">*_task</span></code></p></td>
+<td><p><strong>改读 BDDL <code class="docutils literal notranslate"><span class="pre">:language</span></code></strong></p></td>
+<td><p>扰动只写进 BDDL 正文而文件名未变（上游 issue #14 / #27）；<code class="docutils literal notranslate"><span class="pre">*_object</span></code> 与 <code class="docutils literal notranslate"><span class="pre">*_swap</span></code> 保持文件名派生</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> 静态 / 运行时 case</p></td>
+<td><p>非语言类用文件名派生；<code class="docutils literal notranslate"><span class="pre">S21</span></code> / <code class="docutils literal notranslate"><span class="pre">D20</span></code> 用<strong>实时 <code class="docutils literal notranslate"><span class="pre">env.language_instruction</span></code></strong></p></td>
+<td><p>非语言类与标准训练指令对齐；<code class="docutils literal notranslate"><span class="pre">S21</span></code> 在 reset 时读改写指令，<code class="docutils literal notranslate"><span class="pre">D20</span></code> 在回合中通过 <code class="docutils literal notranslate"><span class="pre">current_task_description()</span></code> 逐帧同步变更后的指令</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_para</span></code> 基础 suite / <code class="docutils literal notranslate"><span class="pre">libero_para</span></code> suite</p></td>
+<td><p>基础 suite 强制文件名派生；<code class="docutils literal notranslate"><span class="pre">libero_para</span></code> 读 BDDL</p></td>
+<td><p>上游把基础 suite 也改成了读 BDDL，改回文件名派生以与原版可比；<code class="docutils literal notranslate"><span class="pre">libero_para</span></code> 保留 4,092 条改写指令</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">annotation[&quot;task&quot;]</span></code></p></td>
+<td><p>与原版 LIBERO 文件名训练指令 100% 一致，避免失败快照 BDDL <code class="docutils literal notranslate"><span class="pre">:language</span></code> 的措辞偏移</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">tools/verify_lang_fix.py</span></code> 对各已注册包（含 Plus 1,537 条 <code class="docutils literal notranslate"><span class="pre">_language_</span></code> 改写与
+PRO <code class="docutils literal notranslate"><span class="pre">*_lan</span></code> / <code class="docutils literal notranslate"><span class="pre">*_task</span></code>）对照原版文件名基线做审计；注意上游 Plus 中有 1 条默认清单
+任务（<code class="docutils literal notranslate"><span class="pre">libero_10</span></code> <code class="docutils literal notranslate"><span class="pre">_language_36</span></code>，issue #59）原文自带 LLM 提示词前缀，按兼容原则保留。</p>
+</section>
+<section id="episode">
+<h2>episode 长度：规范表 + 「仓库有规范的用它」<a class="headerlink" href="#episode" title="Link to this heading">#</a></h2>
+<p><strong>基线规范表</strong>（源自 openpi <code class="docutils literal notranslate"><span class="pre">examples/libero/main.py</span></code>，注释写明是「最长训练 demo
+的步数 + 余量」）：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>基础 suite</p></th>
+<th class="head text-right"><p>max_steps</p></th>
+<th class="head text-right"><p>最长训练 demo</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code></p></td>
+<td class="text-right"><p>220</p></td>
+<td class="text-right"><p>193</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_object</span></code></p></td>
+<td class="text-right"><p>280</p></td>
+<td class="text-right"><p>254</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_goal</span></code></p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>270</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_10</span></code>（long）</p></td>
+<td class="text-right"><p>520</p></td>
+<td class="text-right"><p>505</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>规则：<strong>bench 仓库自己有规范的用它，没有的套上表</strong>（按 suite 名归入基础 suite）。
+沉降步数<strong>不统一</strong>，见下一节。</p>
+<p>这与部分模型的官方评测脚本有所不同，需注意其影响：</p>
+<ul class="simple">
+<li><p>openpi 官方评测用的就是这张表 → 它的数字可直接和论文/README 比。</p></li>
+<li><p><strong>FastWAM 官方评测用 400/400/400/700</strong>（<code class="docutils literal notranslate"><span class="pre">eval_libero_single.py</span></code> 的 <code class="docutils literal notranslate"><span class="pre">_get_max_steps</span></code>），
+<code class="docutils literal notranslate"><span class="pre">num_steps_wait</span></code> 用 30。统一后它少了 100~180 步余量，成功率可能略低于 README 中
+<code class="docutils literal notranslate"><span class="pre">optional_idm</span></code> 的 98.55%。要对齐其步数与沉降参数时加
+<code class="docutils literal notranslate"><span class="pre">--num-steps-wait</span> <span class="pre">30</span> <span class="pre">--max-steps-by-suite</span> <span class="pre">libero_spatial=400,libero_object=400,libero_goal=400,libero_10=700</span></code>。</p></li>
+</ul>
+<p>以下六个 bench 上游自有步数上限，直接沿用其仓库规范（见 <code class="docutils literal notranslate"><span class="pre">integration/libero_one.py</span></code>
+的 <code class="docutils literal notranslate"><span class="pre">OVERRIDE_MAX_STEPS</span></code>）：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>bench</p></th>
+<th class="head"><p>取值</p></th>
+<th class="head"><p>出处</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></p></td>
+<td><p>spatial / spatial_focused / <strong>ood</strong> 均 220，object 280，<strong>long 500</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval/main_cf.py:100-109</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_para</span></code></p></td>
+<td><p>固定 300</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval_scripts/examples/eval_pi05.py:281</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_tl</span></code></p></td>
+<td><p>spatial / goal OOD 均为 300（&quot;ood has longer movement&quot;），object 280</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/libero/main.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></p></td>
+<td><p>300，但 <code class="docutils literal notranslate"><span class="pre">safelibero_long</span></code> 为 <strong>550</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main/main_aegis.py:78-87</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></p></td>
+<td><p>固定 600</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/eval_dynamic_libero_style.py:1101</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></p></td>
+<td><p><strong>固定 520</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval_libero_custom_scene.py:40</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>说明：<code class="docutils literal notranslate"><span class="pre">libero_para</span></code> 与 <code class="docutils literal notranslate"><span class="pre">libero_rec</span></code> 内的 <code class="docutils literal notranslate"><span class="pre">configs/eval/default.yaml</span></code> 写有
+<code class="docutils literal notranslate"><span class="pre">max_steps:</span> <span class="pre">600</span></code>，那是继承自原版 LIBERO 的 lifelong 训练配置，不在评测路径上。</p>
+</div></blockquote>
+</section>
+<section id="reset-bench">
+<h2>reset 后沉降：按 bench 各自的来，不统一<a class="headerlink" href="#reset-bench" title="Link to this heading">#</a></h2>
+<p>设好初始状态后，先让策略空转几步，等掉落的物体静止。<strong>本仓库不统一这一步</strong>：
+每个 bench 用它自己评测脚本里的值，因为那才是它公布数字所用的协议。沉降步
+一律不计入 <code class="docutils literal notranslate"><span class="pre">max_steps</span></code>。</p>
+<p>实现在 <code class="docutils literal notranslate"><span class="pre">integration/libero_one.py</span></code> 的 <code class="docutils literal notranslate"><span class="pre">SETTLE_STEPS</span></code> / <code class="docutils literal notranslate"><span class="pre">settle_steps_for()</span></code> 以及
+<code class="docutils literal notranslate"><span class="pre">EpisodeEnvBase</span></code> 的 <code class="docutils literal notranslate"><span class="pre">settle_steps</span></code> / <code class="docutils literal notranslate"><span class="pre">settle_action()</span></code>。默认 <code class="docutils literal notranslate"><span class="pre">--num-steps-wait</span> <span class="pre">-1</span></code>
+按各 bench 自身配置执行；传入非负整数（含 <code class="docutils literal notranslate"><span class="pre">0</span></code>）可覆盖 <code class="docutils literal notranslate"><span class="pre">libero_bench</span></code> 与 <code class="docutils literal notranslate"><span class="pre">libero_max</span></code>
+的沉降步数。对于 <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> 与 <code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>，其专属物理准备在 <code class="docutils literal notranslate"><span class="pre">_do_reset()</span></code> 内部
+完成，外层 <code class="docutils literal notranslate"><span class="pre">--num-steps-wait</span></code> 默认为 <code class="docutils literal notranslate"><span class="pre">0</span></code>（传正数会额外追加外层等待步）。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>bench</p></th>
+<th class="head text-right"><p>步数</p></th>
+<th class="head"><p>动作</p></th>
+<th class="head"><p>出处</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_orig</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p>VLA 社区标准（openpi <code class="docutils literal notranslate"><span class="pre">examples/libero/main.py:37</span></code>、OpenVLA-OFT <code class="docutils literal notranslate"><span class="pre">run_libero_eval.py</span></code>）；原版 <code class="docutils literal notranslate"><span class="pre">lifelong/evaluate.py</span></code> 为 5 步全零</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p>README 明确评测方式与标准 LIBERO 一致</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p>README 通过 OpenVLA-OFT 的 <code class="docutils literal notranslate"><span class="pre">run_libero_eval.py</span></code> 驱动评测</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LIBERO_SETTLING_STEPS</span></code>（<code class="docutils literal notranslate"><span class="pre">libero_remote/environment/libero.py:20</span></code>）与 manifest 的 <code class="docutils literal notranslate"><span class="pre">reset_stabilization_steps</span> <span class="pre">=</span> <span class="pre">10</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_steps_wait</span></code>（<code class="docutils literal notranslate"><span class="pre">eval/main_cf.py:48</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_para</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval_scripts/examples/eval_pi05.py:282</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_tl</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/libero/main.py:43</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_max</span></code></p></td>
+<td class="text-right"><p>10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">warmup_steps</span></code> 透传至 <code class="docutils literal notranslate"><span class="pre">CosmosInterventionEnv</span></code>（<code class="docutils literal notranslate"><span class="pre">src/libero_max/cosmos_integration.py:74</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></strong></p></td>
+<td class="text-right"><p><strong>20</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_steps_wait</span></code>（<code class="docutils literal notranslate"><span class="pre">main/main_aegis.py:53</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></strong></p></td>
+<td class="text-right"><p><strong>80 + 40 + 10 + 40</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">[0]*7</span></code></strong></p></td>
+<td><p>正式 <code class="docutils literal notranslate"><span class="pre">apply_reviewed_old_physics_profile</span></code>：80 preview 沉降 + 40 平台沉降 + 10 步 <code class="docutils literal notranslate"><span class="pre">[0]*7</span></code> 预热 + 40 步预运动（<code class="docutils literal notranslate"><span class="pre">scripts/eval_dynamic_libero_style.py</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></strong></p></td>
+<td class="text-right"><p><strong>0</strong> + 20 步夹爪驱动</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0]*6+[±1]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NUM_STEPS_WAIT=0</span></code> 与 <code class="docutils literal notranslate"><span class="pre">GRIPPER_SETTLE_STEPS=20</span></code>（<code class="docutils literal notranslate"><span class="pre">eval_libero_custom_scene.sh</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>其中四个 bench 在步数之外还有特定的 reset/沉降流程要求：</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></strong>：在 20 步沉降完全结束后记录障碍物参照位置，避免静止前的轻微漂移
+在第 1 步误判为碰撞。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></strong>：在 10 步沉降期间挂起常驻 D03 障碍物触发器，沉降后重设扰动随机
+种子并调用 <code class="docutils literal notranslate"><span class="pre">begin_perturbation_rollout()</span></code>，保证策略第 1 步开始时 <code class="docutils literal notranslate"><span class="pre">_perturbation_step</span></code>
+为 <code class="docutils literal notranslate"><span class="pre">0</span></code> 且动态资产按沉降后的位姿摆放。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></strong>：物理载具场景遵循正式四阶段物理 profile（80 preview + 40 平台
+沉降 + 10 步 <code class="docutils literal notranslate"><span class="pre">[0]*7</span></code> 保持预热 + 40 步预运动，<code class="docutils literal notranslate"><span class="pre">keep_static_support_contact=True</span></code>、
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">mm</span></code> 间隙）；30 条 <code class="docutils literal notranslate"><span class="pre">carrier='none'</span></code> 场景按上游 <code class="docutils literal notranslate"><span class="pre">should_use_preview_compatible_eval</span></code>
+走 <code class="docutils literal notranslate"><span class="pre">env_wrapper</span></code> 路径。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></strong>：对自由物体施加 ±2 cm 扰动并恢复失败快照后，将 OSC 目标重新锚定到
+当前末端位姿，再用 20 步驱动夹爪到目标开合（每场景 5 次闭合 + 5 次张开），之后不再执行
+含 <code class="docutils literal notranslate"><span class="pre">-1</span></code> 夹爪信号的 no-op。</p></li>
+</ul>
+<blockquote>
+<div><p><strong>为什么「no-op」里的夹爪维度要紧。</strong> robosuite 的 Panda 夹爪是增量控制、按
+<code class="docutils literal notranslate"><span class="pre">sign(action)</span></code> 动作（<code class="docutils literal notranslate"><span class="pre">panda_gripper.py:55</span></code>），所以 gripper 给 <code class="docutils literal notranslate"><span class="pre">-1</span></code> 会持续把手指
+驱开，给 <code class="docutils literal notranslate"><span class="pre">0</span></code> 才是保持当前开度。这就是 <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> 用 <code class="docutils literal notranslate"><span class="pre">np.zeros(7)</span></code>、<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>
+设 <code class="docutils literal notranslate"><span class="pre">NUM_STEPS_WAIT=0</span></code> 的根本原因。</p>
+</div></blockquote>
+</section>
+<section id="id2">
+<h2>跨 11 个基准的共性打包与兼容改动<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>除上述协议统一外，为让 11 个上游仓库在同一 Python 环境（<code class="docutils literal notranslate"><span class="pre">robosuite==1.4.0</span></code>、<code class="docutils literal notranslate"><span class="pre">mujoco==3.3.2</span></code>、<code class="docutils literal notranslate"><span class="pre">numpy==1.26.4</span></code>、<code class="docutils literal notranslate"><span class="pre">gym==0.25.2</span></code>、<code class="docutils literal notranslate"><span class="pre">bddl==1.0.1</span></code>）内无冲突共存并稳定运行，LIBERO-One 对所有上游包应用了四项共性改造（各基准专属改动与上游 issue 修复见 <a class="reference internal" href="benchmarks/index.html"><span class="std std-doc">Benchmark 逐项介绍</span></a>）：</p>
+<ul class="simple">
+<li><p><strong>包名隔离</strong>（<code class="docutils literal notranslate"><span class="pre">scripts/unify_libero.py</span></code>）：将 10 个上游 fork 的顶层 <code class="docutils literal notranslate"><span class="pre">libero</span></code> 重命名为唯一别名（<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>、<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>、…）并隔离 <code class="docutils literal notranslate"><span class="pre">console_scripts</span></code> 入口，同步重写包内 <code class="docutils literal notranslate"><span class="pre">import</span></code> 与路径字面量，与第 11 个基准（<code class="docutils literal notranslate"><span class="pre">LIBERO-MAX</span></code>，以 overlay 形式运行于 <code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> 与锁定分支的 PRO worktree 之上）无冲突共存。</p></li>
+<li><p><strong>非交互式包内配置</strong>（<code class="docutils literal notranslate"><span class="pre">scripts/libero_init_template.py</span></code>）：消除上游 import 时读取 <code class="docutils literal notranslate"><span class="pre">~/.libero/config.yaml</span></code> 触发 <code class="docutils literal notranslate"><span class="pre">input()</span></code> 阻塞的问题，改为原子写入包内相对路径配置。</p></li>
+<li><p><strong>PyTorch 2.6 反序列化与 <code class="docutils literal notranslate"><span class="pre">env_wrapper</span></code> 重置死循环修复</strong>（<code class="docutils literal notranslate"><span class="pre">scripts/fix_torch_load.py</span></code>、<code class="docutils literal notranslate"><span class="pre">scripts/fix_env_wrapper_reset.py</span></code>）：为所有 <code class="docutils literal notranslate"><span class="pre">.pruned_init</span></code> 的 <code class="docutils literal notranslate"><span class="pre">torch.load</span></code> 调用点补齐 <code class="docutils literal notranslate"><span class="pre">weights_only=False</span></code>，并将上游 <code class="docutils literal notranslate"><span class="pre">env_wrapper.py</span></code> 的 <code class="docutils literal notranslate"><span class="pre">finally:</span> <span class="pre">continue</span></code> 无限重试替换为有界 20 次 <code class="docutils literal notranslate"><span class="pre">RandomizationError</span></code> 重试。</p></li>
+<li><p><strong>统一观测与动作封装</strong>（<code class="docutils literal notranslate"><span class="pre">integration/libero_one.py</span></code>、<code class="docutils literal notranslate"><span class="pre">simulation/environments/_episode_base.py</span></code>）：提供一致的 256×256 双目 RGB、9 项未翻转 proprio 状态与 20 Hz 7 维增量动作接口。</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="variants.html"
+       title="上一页">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">上一页</p>
+        <p class="prev-next-title">接入的 LIBERO 变体</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="benchmarks/index.html"
+       title="下一页">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">下一页</p>
+        <p class="prev-next-title">Benchmark 逐项介绍</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 当前页面
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">全家族统一的六条</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rot180-vflip">图像朝向（<code class="docutils literal notranslate"><span class="pre">rot180</span></code> 与 <code class="docutils literal notranslate"><span class="pre">vflip</span></code>）</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero">指令来源：默认与标准 LIBERO 训练数据对齐</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#episode">episode 长度：规范表 + 「仓库有规范的用它」</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reset-bench">reset 后沉降：按 bench 各自的来，不统一</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">跨 11 个基准的共性打包与兼容改动</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

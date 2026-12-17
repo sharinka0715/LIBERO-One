@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Benchmark results &#8212; LIBERO-One</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=2a87b5ef" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=91d07486"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'results';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '../../switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script src="_static/js/custom.js?v=a4980971"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="LIBERO-RECOVER (libero_rec)" href="benchmarks/libero_rec.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="latest" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="light">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><a class="lo-sidebar-brand" href="index.html">
+  <span class="lo-sidebar-brand__mark" aria-hidden="true">L1</span>
+  <span class="lo-sidebar-brand__text">LIBERO-One</span>
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><div class="lo-sidebar-tools">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div>
+  <div class="lo-lang-wrap">
+    <button class="lo-lang-button" type="button"
+            aria-haspopup="true" aria-expanded="false"
+            data-lo-lang-toggle>
+      <span>English</span>
+      <span aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="lo-lang-menu" role="menu">
+      <a role="menuitem" data-lo-lang="en"
+         aria-current="true"
+         href="#">English</a>
+      <a role="menuitem" data-lo-lang="zh-cn"
+         
+         href="#">中文</a>
+    </div>
+  </div>
+
+  <button class="lo-theme-toggle" type="button"
+          title="Toggle light / dark theme" data-lo-theme-toggle>
+    <span class="lo-theme-icon-light" aria-hidden="true">&#9788;</span>
+    <span class="lo-theme-icon-dark" aria-hidden="true">&#9790;</span>
+  </button>
+  <a class="lo-gh-link" href="https://github.com/sharinka0715/LIBERO-One"
+     target="_blank" rel="noopener" title="Back to GitHub repository">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    <span>GitHub</span>
+  </a>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <div class="bd-toc-item navbar-nav">
+    <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="running.html">Install and run</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="variants.html">Integrated LIBERO variants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Cross-benchmark conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="benchmarks/index.html">Benchmark Profiles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_orig.html">LIBERO (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_plus.html">LIBERO-Plus (<code class="docutils literal notranslate"><span class="pre">libero_plus</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro.html">LIBERO-PRO (<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_pro2.html">LIBERO-Pro2.0 (<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_max.html">LIBERO-MAX (<code class="docutils literal notranslate"><span class="pre">libero_max</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_safe.html">SafeLIBERO (<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_tl.html">LIBERO-OOD (<code class="docutils literal notranslate"><span class="pre">libero_tl</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_para.html">LIBERO-Para (<code class="docutils literal notranslate"><span class="pre">libero_para</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_cf.html">VLA-CF / LIBERO-CF (<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_dyn.html">LIBERO-Dynamic (<code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmarks/libero_rec.html">LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Results</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Benchmark results</a></li>
+</ul>
+
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="benchmark-results">
+<h1>Benchmark results<a class="headerlink" href="#benchmark-results" title="Link to this heading">#</a></h1>
+<p>This page publishes verified end-to-end results under the finalized
+<a class="reference internal" href="conventions.html"><span class="std std-doc">LIBERO-One unified protocol</span></a>: complete <strong>11-benchmark
+zero-shot suites for both π₀.₅ (<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>) and FastWAM
+(<code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code>, 97,490 rollouts each)</strong>, plus multi-model
+calibration on <strong><code class="docutils literal notranslate"><span class="pre">libero_orig</span></code></strong>. Official paper baselines,
+upstream-to-LIBERO-One change logs, and protocol details for each benchmark
+live in <a class="reference internal" href="benchmarks/index.html"><span class="std std-doc">Benchmark Profiles</span></a>.</p>
+<blockquote>
+<div><p><strong>No trained model implementations or weights live in this repo.</strong> It
+integrates the 11 LIBERO variant environments, evaluation harness, and
+reference zero-action client; models attach through the
+<a class="reference internal" href="running.html#plugging-in-your-own-model"><span class="std std-ref">unified interface</span></a>.</p>
+</div></blockquote>
+<section id="full-11-benchmark-suite-0-5-vs-fastwam">
+<h2>1. Full 11-benchmark suite (<code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code> vs <code class="docutils literal notranslate"><span class="pre">FastWAM</span></code>)<a class="headerlink" href="#full-11-benchmark-suite-0-5-vs-fastwam" title="Link to this heading">#</a></h2>
+<p>Both checkpoints are evaluated zero-shot from standard 4-suite LIBERO weights
+under the unified harness (<code class="docutils literal notranslate"><span class="pre">--flip</span> <span class="pre">rot180</span></code>, <code class="docutils literal notranslate"><span class="pre">256×256</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">0</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stateful</span> <span class="pre">=</span> <span class="pre">False</span></code>): <strong>π₀.₅</strong> (<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>, <code class="docutils literal notranslate"><span class="pre">exec_steps</span> <span class="pre">=</span> <span class="pre">5</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>
+async <code class="docutils literal notranslate"><span class="pre">60</span> <span class="pre">ms</span></code>) and <strong>FastWAM</strong> (<code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code>, <code class="docutils literal notranslate"><span class="pre">exec_steps</span> <span class="pre">=</span> <span class="pre">10</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sigma_shift</span> <span class="pre">=</span> <span class="pre">5.0</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> async <code class="docutils literal notranslate"><span class="pre">63</span> <span class="pre">ms</span></code> per paper Table 2). Across
+all <strong>97,490</strong> planned rollouts per model, <strong>10 of 11 benchmarks finished with
+0 crashes</strong>; the 2,684 crashes in <code class="docutils literal notranslate"><span class="pre">libero_rec</span></code> (identical across both models)
+were 100% verified as upstream crowded-BDDL <code class="docutils literal notranslate"><span class="pre">Cannot</span> <span class="pre">place</span> <span class="pre">all</span> <span class="pre">objects</span></code> errors
+(0 infrastructure/timeout failures).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>#</p></th>
+<th class="head"><p>Benchmark</p></th>
+<th class="head text-right"><p>Valid rollouts</p></th>
+<th class="head"><p><strong>π₀.₅</strong> (<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>)</p></th>
+<th class="head"><p><strong>FastWAM</strong> (<code class="docutils literal notranslate"><span class="pre">uncond_2cam224</span></code>)</p></th>
+<th class="head"><p>Official paper reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p>1</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_orig.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_orig</span></code></span></a></p></td>
+<td class="text-right"><p>2,000 (0 crash)</p></td>
+<td><p><strong>SR 97.15%</strong></p></td>
+<td><p><strong>SR 96.30%</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">96.85%</span></code>; FastWAM <code class="docutils literal notranslate"><span class="pre">97.75%</span></code> <em>(<code class="docutils literal notranslate"><span class="pre">optional_idm</span></code>)</em></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>2</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_plus.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code></span></a></p></td>
+<td class="text-right"><p>10,030 (0 crash)</p></td>
+<td><p><strong>SR 85.60%</strong></p></td>
+<td><p><strong>SR 70.65%</strong></p></td>
+<td><p>— <em>(neither in paper; suffix bug fixed)</em></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>3</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_pro.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code></span></a></p></td>
+<td class="text-right"><p>8,000 (0 crash)</p></td>
+<td><p><strong>SR 59.05%</strong> <em>(16-suite)</em></p></td>
+<td><p><strong>SR 44.62%</strong> <em>(16-suite)</em></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">53%</span></code> <em>(5-axis total)</em></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>4</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_pro2.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code></span></a></p></td>
+<td class="text-right"><p>1,688 (0 crash)</p></td>
+<td><p><strong>B 97.5 / S 71.8 / D 68.9</strong></p></td>
+<td><p><strong>B 100.0 / S 58.5 / D 61.5</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">93.3</span> <span class="pre">/</span> <span class="pre">66.7</span> <span class="pre">/</span> <span class="pre">73.8</span></code>; FastWAM <code class="docutils literal notranslate"><span class="pre">97.8</span> <span class="pre">/</span> <span class="pre">55.9</span> <span class="pre">/</span> <span class="pre">70.1</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>5</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_max.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_max</span></code></span></a></p></td>
+<td class="text-right"><p>8,000 pairs (0 crash)</p></td>
+<td><p><strong>81.34 → 66.84 (Δ −14.50)</strong></p></td>
+<td><p><strong>62.05 → 36.25 (Δ −25.80)</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">79.7→65.7</span> <span class="pre">(−13.9)</span></code>; FastWAM <code class="docutils literal notranslate"><span class="pre">42.0→24.0</span> <span class="pre">(−18.0,</span> <span class="pre">Q=16)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>6</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_safe.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></span></a></p></td>
+<td class="text-right"><p>1,600 (0 crash)</p></td>
+<td><p><strong>TSR 59.75 / CAR 15.44 / SS 14.06</strong></p></td>
+<td><p><strong>TSR 28.88 / CAR 6.75 / SS 4.88</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">TSR</span> <span class="pre">57.8</span> <span class="pre">/</span> <span class="pre">CAR</span> <span class="pre">17.1</span> <span class="pre">/</span> <span class="pre">ETS</span> <span class="pre">260.8</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>7</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_tl.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_tl</span></code></span></a></p></td>
+<td class="text-right"><p>1,000 (0 crash)</p></td>
+<td><p><strong>SR 37.50%</strong></p></td>
+<td><p><strong>SR 15.60%</strong></p></td>
+<td><p>— <em>(not in paper; π₀ 9%, UniVLA 21%)</em></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>8</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_para.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_para</span></code></span></a></p></td>
+<td class="text-right"><p>4,092 (0 crash)</p></td>
+<td><p><strong>PRIDE 62.55 / SR 69.06%</strong></p></td>
+<td><p><strong>PRIDE 44.99 / SR 54.86%</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">PRIDE</span> <span class="pre">65.4</span> <span class="pre">/</span> <span class="pre">SR</span> <span class="pre">71.4%</span></code> <em>(<code class="docutils literal notranslate"><span class="pre">eval0</span></code> bug fixed)</em></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>9</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_cf.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></span></a></p></td>
+<td class="text-right"><p>2,500 + 750 (0 crash)</p></td>
+<td><p><strong>G 30.65/66.86 | S 13.93/62.45</strong></p></td>
+<td><p><strong>G 27.42/64.37 | S 8.00/47.35</strong></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">G</span> <span class="pre">30.8/65.6</span> <span class="pre">|</span> <span class="pre">S</span> <span class="pre">13.2/60.9</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p>10</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_dyn.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code></span></a></p></td>
+<td class="text-right"><p>1,800 (0 crash)</p></td>
+<td><p><strong>SR 59.89%</strong> <em>(60 ms, K=5)</em></p></td>
+<td><p><strong>SR 33.50%</strong> <em>(63 ms, K=10)</em></p></td>
+<td><p>π₀.₅ <code class="docutils literal notranslate"><span class="pre">57.8%</span></code> <em>(60 ms, K=4)</em>; FastWAM <code class="docutils literal notranslate"><span class="pre">32.1%</span></code> <em>(63 ms, K=8)</em></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p>11</p></td>
+<td><p><a class="reference internal" href="benchmarks/libero_rec.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code></span></a></p></td>
+<td class="text-right"><p>45,346 valid (+2,684 BDDL)</p></td>
+<td><p><strong>4-suite 59.50%</strong> <em>(macro 61.25%)</em><br><strong>5-suite 43.56%</strong> <em>(macro 53.49%)</em></p></td>
+<td><p><strong>4-suite 48.92%</strong> <em>(macro 45.83%)</em><br><strong>5-suite 34.13%</strong> <em>(macro 39.59%)</em></p></td>
+<td><p>— <em>(<code class="docutils literal notranslate"><span class="pre">libero_90</span></code> is unseen for both 4-suite ckpts)</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="per-benchmark-breakdowns-0-5-vs-fastwam">
+<h2>2. Per-benchmark breakdowns (<code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code> vs <code class="docutils literal notranslate"><span class="pre">FastWAM</span></code>)<a class="headerlink" href="#per-benchmark-breakdowns-0-5-vs-fastwam" title="Link to this heading">#</a></h2>
+<section id="libero-plus-10-030-ep">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> (10,030 ep)<a class="headerlink" href="#libero-plus-10-030-ep" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head text-right"><p>Overall</p></th>
+<th class="head"><p>Spatial / Object / Goal / L10</p></th>
+<th class="head"><p>Light / Bg / Sensor / Lang / Layout / Robot / Cam</p></th>
+<th class="head"><p>L1 → L5</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅</strong></p></td>
+<td class="text-right"><p><strong>85.60%</strong></p></td>
+<td><p>92.5 / 90.8 / 81.1 / 78.5</p></td>
+<td><p>96.6 / 95.5 / 87.7 / 85.9 / 85.1 / 78.7 / 76.1</p></td>
+<td><p>95.4 / 94.6 / 90.4 / 85.3 / 63.2</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FastWAM</strong></p></td>
+<td class="text-right"><p><strong>70.65%</strong></p></td>
+<td><p>74.7 / 76.8 / 71.6 / 59.8</p></td>
+<td><p>91.3 / 68.0 / 70.6 / 70.6 / 77.4 / 75.3 / <strong>46.8</strong></p></td>
+<td><p>87.7 / 82.1 / 75.7 / 66.0 / 43.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-pro-8-000-ep-16-suite-macro">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code> (8,000 ep, 16-suite macro)<a class="headerlink" href="#libero-pro-8-000-ep-16-suite-macro" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Base suite</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">_lan</span></code> (π₀.₅ / FWAM)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">_object</span></code> (π₀.₅ / FWAM)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">_swap</span></code> (π₀.₅ / FWAM)</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">_task</span></code> (π₀.₅ / FWAM)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code></p></td>
+<td class="text-right"><p>98.0 / 60.0</p></td>
+<td class="text-right"><p>98.2 / 96.4</p></td>
+<td class="text-right"><p>49.0 / 0.6</p></td>
+<td class="text-right"><p>53.8 / 35.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_object</span></code></p></td>
+<td class="text-right"><p>99.4 / 100.0</p></td>
+<td class="text-right"><p>92.8 / 94.0</p></td>
+<td class="text-right"><p>16.4 / 0.0</p></td>
+<td class="text-right"><p>10.8 / 9.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_goal</span></code></p></td>
+<td class="text-right"><p>97.2 / 93.2</p></td>
+<td class="text-right"><p>89.0 / 73.0</p></td>
+<td class="text-right"><p>34.4 / 1.8</p></td>
+<td class="text-right"><p>20.8 / 9.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_10</span></code></p></td>
+<td class="text-right"><p>92.0 / 78.8</p></td>
+<td class="text-right"><p>64.2 / 53.4</p></td>
+<td class="text-right"><p>10.2 / 0.0</p></td>
+<td class="text-right"><p>18.6 / 9.2</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>4-suite mean</strong></p></td>
+<td class="text-right"><p><strong>96.65 / 83.00</strong></p></td>
+<td class="text-right"><p><strong>86.05 / 79.20</strong></p></td>
+<td class="text-right"><p><strong>27.50 / 0.60</strong></p></td>
+<td class="text-right"><p><strong>26.00 / 15.70</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-pro2-1-688-ep-all-339-ep-test">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> (1,688 ep all / 339 ep test)<a class="headerlink" href="#libero-pro2-1-688-ep-all-339-ep-test" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model &amp; scope</p></th>
+<th class="head text-right"><p>Base</p></th>
+<th class="head text-right"><p>Static (S01–S22)</p></th>
+<th class="head"><p>Static Cond / Env / Obs / Exec / Rob / Lang</p></th>
+<th class="head text-right"><p>Runtime (D01–D20)</p></th>
+<th class="head"><p>Runtime Cond / Env / Obs / Exec / Rob / Lang</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅</strong> (<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">all</span></code>)</p></td>
+<td class="text-right"><p>97.50%</p></td>
+<td class="text-right"><p><strong>71.84%</strong> <em>(6-axis 65.89%)</em></p></td>
+<td><p>66.0 / 91.4 / 39.2 / 5.0 / 93.8 / 100.0</p></td>
+<td class="text-right"><p><strong>68.92%</strong> <em>(6-axis 74.29%)</em></p></td>
+<td><p>56.7 / 53.3 / 64.8 / 90.8 / 82.6 / 97.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀.₅</strong> (<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span></code>)</p></td>
+<td class="text-right"><p>100.00%</p></td>
+<td class="text-right"><p><strong>69.77%</strong></p></td>
+<td><p>68.3 / 85.7 / 37.5 / 0.0 / 87.5 / 100.0</p></td>
+<td class="text-right"><p><strong>71.70%</strong></p></td>
+<td><p>61.7 / 54.2 / 71.9 / 95.8 / 79.2 / 87.5</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Paper π₀.₅ (Table 1 &amp; 2)</em></p></td>
+<td class="text-right"><p><em>93.3%</em></p></td>
+<td class="text-right"><p><em>66.7%</em></p></td>
+<td><p><em>60.7 / 83.9 / 43.3 / 0.8 / 85.0 / 93.3</em></p></td>
+<td class="text-right"><p><em>73.8%</em></p></td>
+<td><p><em>60.5 / 58.1 / 86.6 / 88.9 / 77.5 / 94.2</em></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FastWAM</strong> (<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">all</span></code>)</p></td>
+<td class="text-right"><p><strong>100.00%</strong></p></td>
+<td class="text-right"><p><strong>58.52%</strong> <em>(6-axis 53.56%)</em></p></td>
+<td><p>45.9 / 89.6 / <strong>5.8</strong> / 2.5 / 90.0 / 87.5</p></td>
+<td class="text-right"><p><strong>61.53%</strong> <em>(6-axis 67.34%)</em></p></td>
+<td><p>45.9 / 49.2 / 63.5 / 81.7 / 71.3 / 92.5</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>FastWAM</strong> (<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span></code>)</p></td>
+<td class="text-right"><p><strong>100.00%</strong></p></td>
+<td class="text-right"><p><strong>58.14%</strong></p></td>
+<td><p>48.3 / 87.5 / <strong>4.2</strong> / 0.0 / 87.5 / 87.5</p></td>
+<td class="text-right"><p><strong>67.30%</strong></p></td>
+<td><p>53.2 / 58.3 / 78.1 / 75.0 / 75.0 / 87.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Paper FastWAM (Table 1 &amp; 2)</em></p></td>
+<td class="text-right"><p><em>97.8%</em></p></td>
+<td class="text-right"><p><em>55.9%</em></p></td>
+<td><p><em>43.8 / 84.7 / 5.2 / 2.8 / 87.5 / 90.3</em></p></td>
+<td class="text-right"><p><em>70.1%</em></p></td>
+<td><p><em>43.6 / 67.1 / 90.7 / 89.9 / 71.4 / 93.2</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-max-8-000-paired-episodes-5-600-plus-2-400-pro">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_max</span></code> (8,000 paired episodes: 5,600 Plus + 2,400 Pro)<a class="headerlink" href="#libero-max-8-000-paired-episodes-5-600-plus-2-400-pro" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>π₀.₅</strong>: Base <strong>81.34%</strong> → Dynamic <strong>66.84%</strong>, <strong>paired Δ = −14.50 pp</strong> (<code class="docutils literal notranslate"><span class="pre">95%</span> <span class="pre">CI</span> <span class="pre">[−15.45,</span> <span class="pre">−13.57]</span></code>, regression <strong>21.82%</strong>; Plus <code class="docutils literal notranslate"><span class="pre">88.27→71.70</span></code>, Pro <code class="docutils literal notranslate"><span class="pre">65.17→55.50</span></code>). By family: Geometry <code class="docutils literal notranslate"><span class="pre">−25.30</span></code> · Observation <code class="docutils literal notranslate"><span class="pre">−21.40</span></code> · Path <code class="docutils literal notranslate"><span class="pre">−6.00</span></code> · Appearance <code class="docutils literal notranslate"><span class="pre">−5.53</span></code> (worst event: <code class="docutils literal notranslate"><span class="pre">target_relocation</span> <span class="pre">−36.00</span> <span class="pre">pp</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_shift</span> <span class="pre">−23.60</span> <span class="pre">pp</span></code>, <code class="docutils literal notranslate"><span class="pre">sensor_noise_onset</span> <span class="pre">−19.20</span> <span class="pre">pp</span></code>).</p></li>
+<li><p><strong>FastWAM</strong>: Base <strong>62.05%</strong> → Dynamic <strong>36.25%</strong>, <strong>paired Δ = −25.80 pp</strong> (<code class="docutils literal notranslate"><span class="pre">95%</span> <span class="pre">CI</span> <span class="pre">[−26.90,</span> <span class="pre">−24.70]</span></code>, regression <strong>46.33%</strong>; Plus <code class="docutils literal notranslate"><span class="pre">69.86→40.61</span></code>, Pro <code class="docutils literal notranslate"><span class="pre">43.83→26.08</span></code>). By family: <strong>Observation <code class="docutils literal notranslate"><span class="pre">−52.00</span></code></strong> · Geometry <code class="docutils literal notranslate"><span class="pre">−37.85</span></code> · Path <code class="docutils literal notranslate"><span class="pre">−8.20</span></code> · Appearance <code class="docutils literal notranslate"><span class="pre">−6.17</span></code> (worst events: <strong><code class="docutils literal notranslate"><span class="pre">sensor_noise_onset</span></code> <code class="docutils literal notranslate"><span class="pre">67.0→0.9%</span></code> (<code class="docutils literal notranslate"><span class="pre">−66.10</span> <span class="pre">pp</span></code>)</strong>, <code class="docutils literal notranslate"><span class="pre">target_relocation</span> <span class="pre">−42.00</span> <span class="pre">pp</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_shift</span> <span class="pre">−37.90</span> <span class="pre">pp</span></code>, <code class="docutils literal notranslate"><span class="pre">receptacle_relocation</span> <span class="pre">−33.70</span> <span class="pre">pp</span></code>; <code class="docutils literal notranslate"><span class="pre">LIBERO-PRO/visual_noise_glare</span></code> <code class="docutils literal notranslate"><span class="pre">0.00%</span></code>).</p></li>
+</ul>
+</section>
+<section id="libero-safe-1-600-ep-libero-tl-1-000-ep-libero-para-4-092-ep">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code> (1,600 ep), <code class="docutils literal notranslate"><span class="pre">libero_tl</span></code> (1,000 ep), &amp; <code class="docutils literal notranslate"><span class="pre">libero_para</span></code> (4,092 ep)<a class="headerlink" href="#libero-safe-1-600-ep-libero-tl-1-000-ep-libero-para-4-092-ep" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code></strong>:</p>
+<ul>
+<li><p><strong>π₀.₅</strong>: <strong>TSR 59.75% / CAR 15.44% / SS 14.06% / ETS 258.4</strong> (Level I <code class="docutils literal notranslate"><span class="pre">56.38%</span></code>, Level II <code class="docutils literal notranslate"><span class="pre">63.12%</span></code>; Goal <code class="docutils literal notranslate"><span class="pre">65.5</span></code> · Spatial <code class="docutils literal notranslate"><span class="pre">62.0</span></code> · Object <code class="docutils literal notranslate"><span class="pre">56.3</span></code> · Long <code class="docutils literal notranslate"><span class="pre">55.3</span></code>).</p></li>
+<li><p><strong>FastWAM</strong>: <strong>TSR 28.88% / CAR 6.75% / SS 4.88% / ETS 314.0</strong> (Level I <code class="docutils literal notranslate"><span class="pre">22.38%</span></code>, Level II <code class="docutils literal notranslate"><span class="pre">35.38%</span></code>; Spatial <code class="docutils literal notranslate"><span class="pre">49.5</span></code> · Goal <code class="docutils literal notranslate"><span class="pre">30.0</span></code> · Object <code class="docutils literal notranslate"><span class="pre">25.3</span></code> · Long <code class="docutils literal notranslate"><span class="pre">10.8</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_tl</span></code></strong> (50 trials × 20 tasks): <strong>π₀.₅</strong> <strong>37.50%</strong> (<code class="docutils literal notranslate"><span class="pre">goal_ood</span></code> <code class="docutils literal notranslate"><span class="pre">41.0%</span></code>, <code class="docutils literal notranslate"><span class="pre">spatial_ood</span></code> <code class="docutils literal notranslate"><span class="pre">34.0%</span></code>); <strong>FastWAM</strong> <strong>15.60%</strong> (<code class="docutils literal notranslate"><span class="pre">goal_ood</span></code> <code class="docutils literal notranslate"><span class="pre">20.6%</span></code>, <code class="docutils literal notranslate"><span class="pre">spatial_ood</span></code> <code class="docutils literal notranslate"><span class="pre">10.6%</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_para</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">4,092/4,092</span></code> matched): <strong>π₀.₅</strong> <strong>SR 69.06% / PRIDE(<code class="docutils literal notranslate"><span class="pre">α=0.5</span></code>) 62.55</strong> (<code class="docutils literal notranslate"><span class="pre">act</span></code> <code class="docutils literal notranslate"><span class="pre">92.75</span></code> · <code class="docutils literal notranslate"><span class="pre">obj</span></code> <code class="docutils literal notranslate"><span class="pre">75.85</span></code> · <code class="docutils literal notranslate"><span class="pre">comp</span></code> <code class="docutils literal notranslate"><span class="pre">56.68</span></code>); <strong>FastWAM</strong> <strong>SR 54.86% / PRIDE(<code class="docutils literal notranslate"><span class="pre">α=0.5</span></code>) 44.99</strong> (<code class="docutils literal notranslate"><span class="pre">act</span></code> <code class="docutils literal notranslate"><span class="pre">66.92</span></code> · <code class="docutils literal notranslate"><span class="pre">obj</span></code> <code class="docutils literal notranslate"><span class="pre">60.10</span></code> · <code class="docutils literal notranslate"><span class="pre">comp</span></code> <code class="docutils literal notranslate"><span class="pre">40.56</span></code>).</p></li>
+</ul>
+</section>
+<section id="libero-cf-3-250-ep-2-500-main-750-focused">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code> (3,250 ep: 2,500 main + 750 focused)<a class="headerlink" href="#libero-cf-3-250-ep-2-500-main-750-focused" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Suite</p></th>
+<th class="head text-right"><p>π₀.₅ Grounding F./B.</p></th>
+<th class="head text-right"><p>π₀.₅ Success F./B.</p></th>
+<th class="head text-right"><p>FastWAM Grounding F./B.</p></th>
+<th class="head text-right"><p>FastWAM Success F./B.</p></th>
+<th class="head text-right"><p>Paper π₀.₅ S F./B.</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_spatial</span></code> (<code class="docutils literal notranslate"><span class="pre">750</span></code>)</p></td>
+<td class="text-right"><p>33.87 / 67.33</p></td>
+<td class="text-right"><p>21.20 / 65.07</p></td>
+<td class="text-right"><p><strong>56.27 / 50.13</strong></p></td>
+<td class="text-right"><p><strong>25.60 / 29.87</strong></p></td>
+<td class="text-right"><p>24.4 / 56.9</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_object</span></code> (<code class="docutils literal notranslate"><span class="pre">500</span></code>)</p></td>
+<td class="text-right"><p>10.80 / 70.60</p></td>
+<td class="text-right"><p>5.20 / 67.80</p></td>
+<td class="text-right"><p>2.80 / 76.00</p></td>
+<td class="text-right"><p>0.00 / 70.20</p></td>
+<td class="text-right"><p>5.8 / 66.8</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_long</span></code> (<code class="docutils literal notranslate"><span class="pre">500</span></code>)</p></td>
+<td class="text-right"><p>53.40 / 57.11</p></td>
+<td class="text-right"><p>18.80 / 47.33</p></td>
+<td class="text-right"><p>45.40 / 66.67</p></td>
+<td class="text-right"><p>5.20 / 46.00</p></td>
+<td class="text-right"><p>15.8 / 50.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_ood</span></code> (<code class="docutils literal notranslate"><span class="pre">750</span></code>)</p></td>
+<td class="text-right"><p>24.53 / 72.40</p></td>
+<td class="text-right"><p>10.53 / 69.60</p></td>
+<td class="text-right"><p>5.20 / 64.67</p></td>
+<td class="text-right"><p>1.20 / 43.33</p></td>
+<td class="text-right"><p>6.9 / 69.6</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>4-suite macro</strong></p></td>
+<td class="text-right"><p><strong>30.65 / 66.86</strong></p></td>
+<td class="text-right"><p><strong>13.93 / 62.45</strong></p></td>
+<td class="text-right"><p><strong>27.42 / 64.37</strong></p></td>
+<td class="text-right"><p><strong>8.00 / 47.35</strong></p></td>
+<td class="text-right"><p><strong>13.2 / 60.9</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">libero_cf_spatial_focused</span></code> (<code class="docutils literal notranslate"><span class="pre">750</span></code>)</p></td>
+<td class="text-right"><p>66.27 / 0.00</p></td>
+<td class="text-right"><p><strong>50.53 / 0.00</strong></p></td>
+<td class="text-right"><p>84.53 / 0.00</p></td>
+<td class="text-right"><p><strong>44.13 / 0.00</strong></p></td>
+<td class="text-right"><p>54.4 / —</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-dyn-1-800-ep-3-speed-async">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> (1,800 ep, 3-speed async)<a class="headerlink" href="#libero-dyn-1-800-ep-3-speed-async" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model (protocol)</p></th>
+<th class="head text-right"><p>Overall SR</p></th>
+<th class="head"><p>0.03 / 0.06 / 0.09 m/s</p></th>
+<th class="head"><p>L1 / L2 / L3</p></th>
+<th class="head"><p>Goal / Spatial / Object / L10</p></th>
+<th class="head"><p>Paper Table 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅</strong> (<code class="docutils literal notranslate"><span class="pre">async</span> <span class="pre">60</span> <span class="pre">ms,</span> <span class="pre">K=5</span></code>)</p></td>
+<td class="text-right"><p><strong>59.89%</strong></p></td>
+<td><p>66.33 / 59.83 / 53.50%</p></td>
+<td><p>64.7 / 55.5 / 59.5%</p></td>
+<td><p>77.6 / 66.9 / 66.9 / 28.2%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">57.8%</span></code> (<code class="docutils literal notranslate"><span class="pre">64.8/57.5/51.2</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FastWAM</strong> (<code class="docutils literal notranslate"><span class="pre">async</span> <span class="pre">63</span> <span class="pre">ms,</span> <span class="pre">K=10</span></code>)</p></td>
+<td class="text-right"><p><strong>33.50%</strong></p></td>
+<td><p>35.83 / 32.33 / 32.33%</p></td>
+<td><p>35.5 / 32.8 / 32.2%</p></td>
+<td><p>44.2 / 34.0 / 44.0 / 11.8%</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32.1%</span></code> (<code class="docutils literal notranslate"><span class="pre">34.2/32.5/29.5</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="libero-rec-48-030-planned-45-346-valid-2-684-upstream-bddl-crashes">
+<h3><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code> (48,030 planned: 45,346 valid + 2,684 upstream BDDL crashes)<a class="headerlink" href="#libero-rec-48-030-planned-45-346-valid-2-684-upstream-bddl-crashes" title="Link to this heading">#</a></h3>
+<blockquote>
+<div><p><strong>Important split caveat (<code class="docutils literal notranslate"><span class="pre">libero_90</span></code> is unseen)</strong>: both <code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code> and
+<code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code> are fine-tuned only on the 4 standard LIBERO suites
+(40 tasks) and have <strong>never seen the 90 tasks in <code class="docutils literal notranslate"><span class="pre">libero_90</span></code></strong> (43.1% of valid
+rollouts). Below we separate the <strong>4 in-domain suites</strong> from <code class="docutils literal notranslate"><span class="pre">libero_90</span></code>.</p>
+</div></blockquote>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scope / suite</p></th>
+<th class="head text-right"><p>Valid (crashed)</p></th>
+<th class="head"><p><strong>π₀.₅</strong> SR (L1/L2/L3/L4)</p></th>
+<th class="head"><p><strong>FastWAM</strong> SR (L1/L2/L3/L4)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>4 in-domain suites (excl. <code class="docutils literal notranslate"><span class="pre">libero_90</span></code>)</strong></p></td>
+<td class="text-right"><p><strong>25,814</strong> (1,146)</p></td>
+<td><p><strong>59.50%</strong> <em>(macro 61.25%; 71.0/65.5/44.1/42.0)</em></p></td>
+<td><p><strong>48.92%</strong> <em>(macro 45.83%; 61.8/55.4/29.8/33.9)</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>— <code class="docutils literal notranslate"><span class="pre">libero_spatial</span></code> / <code class="docutils literal notranslate"><span class="pre">libero_object</span></code></p></td>
+<td class="text-right"><p>1,920 (770) / 11,390 (0)</p></td>
+<td><p>75.73% / 66.23%</p></td>
+<td><p>41.77% / 58.69%</p></td>
+</tr>
+<tr class="row-even"><td><p>— <code class="docutils literal notranslate"><span class="pre">libero_goal</span></code> / <code class="docutils literal notranslate"><span class="pre">libero_10</span></code></p></td>
+<td class="text-right"><p>5,620 (0) / 6,884 (376)</p></td>
+<td><p>57.83% / 45.19%</p></td>
+<td><p>44.68% / 38.19%</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Unseen <code class="docutils literal notranslate"><span class="pre">libero_90</span></code> only</strong></p></td>
+<td class="text-right"><p>19,532 (1,538)</p></td>
+<td><p><strong>22.49%</strong></p></td>
+<td><p><strong>14.60%</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>All 5 suites combined</strong></p></td>
+<td class="text-right"><p>45,346 (2,684)</p></td>
+<td><p><strong>43.56%</strong> <em>(macro 53.49%; nat 44.8 / inj 33.0)</em></p></td>
+<td><p><strong>34.13%</strong> <em>(macro 39.59%; nat 35.0 / inj 26.5)</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="reference-comparison-notes">
+<h2>3. Reference comparison notes<a class="headerlink" href="#reference-comparison-notes" title="Link to this heading">#</a></h2>
+<p>Six of the eight benchmarks with an official π₀.₅ paper row (<code class="docutils literal notranslate"><span class="pre">libero_orig</span></code>,
+<code class="docutils literal notranslate"><span class="pre">libero_safe</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_max</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_cf</span></code>, <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code>, and <code class="docutils literal notranslate"><span class="pre">libero_para</span></code>) match
+the published figures within ±0.3–2.8 pp. The remaining gaps have verified
+upstream or protocol causes:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code> (<code class="docutils literal notranslate"><span class="pre">_task</span></code> +25.3 pp; <code class="docutils literal notranslate"><span class="pre">libero_10_object</span></code> −27.8 pp; <code class="docutils literal notranslate"><span class="pre">spatial_swap</span></code> +29.0 pp)</strong>:
+(1) LIBERO-One fixes upstream issues <strong>#14 / #27</strong>, reading BDDL <code class="docutils literal notranslate"><span class="pre">(:language</span> <span class="pre">...)</span></code>
+for <code class="docutils literal notranslate"><span class="pre">*_task</span></code> and <code class="docutils literal notranslate"><span class="pre">*_lan</span></code> instead of the unperturbed filename; our <code class="docutils literal notranslate"><span class="pre">spatial</span></code>
+four-axis scores (<code class="docutils literal notranslate"><span class="pre">98.2</span> <span class="pre">/</span> <span class="pre">49.0</span> <span class="pre">/</span> <span class="pre">98.0</span> <span class="pre">/</span> <span class="pre">53.8%</span></code>) closely match the third-party
+<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code> reproduction in upstream issue <strong>#15</strong> (<code class="docutils literal notranslate"><span class="pre">99</span> <span class="pre">/</span> <span class="pre">53</span> <span class="pre">/</span> <span class="pre">97</span> <span class="pre">/</span> <span class="pre">55%</span></code>).
+(2) Two <code class="docutils literal notranslate"><span class="pre">libero_10_object</span></code> tasks (<code class="docutils literal notranslate"><span class="pre">LIVING_ROOM_SCENE1</span></code> and <code class="docutils literal notranslate"><span class="pre">SCENE2</span></code>) score
+<code class="docutils literal notranslate"><span class="pre">0/50</span></code> because the published HF BDDLs randomly sampled <code class="docutils literal notranslate"><span class="pre">bigger_alphabet_soup</span></code>
+(width <code class="docutils literal notranslate"><span class="pre">0.0993</span> <span class="pre">m</span></code> &gt; Panda max gripper opening <code class="docutils literal notranslate"><span class="pre">0.0800</span> <span class="pre">m</span></code>), which is physically
+ungraspable.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> (Base/Static higher; Runtime <code class="docutils literal notranslate"><span class="pre">Observation</span></code> 64.8% vs paper 86.6%)</strong>:
+Upstream <code class="docutils literal notranslate"><span class="pre">libero_remote/runner/pi0.py</span></code> evaluates LeRobot-converted checkpoints
+(paper Base <code class="docutils literal notranslate"><span class="pre">93.3%</span></code> for π₀.₅, <code class="docutils literal notranslate"><span class="pre">63.8%</span></code> for π₀), whereas we evaluate native
+openpi <code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code> with high-frequency replanning (<code class="docutils literal notranslate"><span class="pre">exec_steps</span> <span class="pre">=</span> <span class="pre">5</span></code>, Base
+<code class="docutils literal notranslate"><span class="pre">97.5%</span></code>). Replanning every 5 steps queries frozen/lagged frames 5–7 times
+inside the 24–36 step <code class="docutils literal notranslate"><span class="pre">D10/D11/D12</span></code> windows, whereas longer open-loop chunks
+step past part of the window. Restricting to the paper’s 8 held-out tasks
+(<code class="docutils literal notranslate"><span class="pre">--split</span> <span class="pre">test</span></code>) narrows the Static/Runtime totals to <code class="docutils literal notranslate"><span class="pre">69.77%</span> <span class="pre">/</span> <span class="pre">71.70%</span></code>
+(within +3.1 / −2.1 pp of paper <code class="docutils literal notranslate"><span class="pre">66.7%</span> <span class="pre">/</span> <span class="pre">73.8%</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">libero_para</span></code> (PRIDE 62.55 vs 65.4)</strong> &amp; <strong><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> (π₀.₅ 59.89% vs 57.8%; FastWAM 33.50% vs 32.1%)</strong> &amp; <strong><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code></strong>:
+<code class="docutils literal notranslate"><span class="pre">libero_para</span></code> fixes the upstream <code class="docutils literal notranslate"><span class="pre">eval0.pruned_init</span></code> misload bug across ~90%
+of tasks (1 seed vs 5 seeds); <code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> runs default <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">5</span></code> / <code class="docutils literal notranslate"><span class="pre">K</span> <span class="pre">=</span> <span class="pre">10</span></code>
+vs paper <code class="docutils literal notranslate"><span class="pre">K*</span> <span class="pre">=</span> <span class="pre">4</span></code> / <code class="docutils literal notranslate"><span class="pre">K*</span> <span class="pre">=</span> <span class="pre">8</span></code> (both models match paper Table 2 within +1.4–2.1 pp);
+<code class="docutils literal notranslate"><span class="pre">libero_cf</span></code> matches all four π₀.₅ suites except <code class="docutils literal notranslate"><span class="pre">cf_spatial</span></code> Biased (+8.2 pp,
+unspecified multi-Biased aggregation).</p></li>
+<li><p><strong>FastWAM cross-benchmark observations (<code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">libero_max</span></code>)</strong>:
+Our runs reproduce LIBERO-Pro2.0’s headline ranking reversal — FastWAM leads
+on Base (<code class="docutils literal notranslate"><span class="pre">100.0%</span></code> vs π₀.₅ <code class="docutils literal notranslate"><span class="pre">97.5%</span></code>) yet trails on Static (<code class="docutils literal notranslate"><span class="pre">58.5%</span></code> vs <code class="docutils literal notranslate"><span class="pre">71.8%</span></code>)
+and Runtime (<code class="docutils literal notranslate"><span class="pre">61.5%</span></code> / test <code class="docutils literal notranslate"><span class="pre">67.3%</span></code> vs <code class="docutils literal notranslate"><span class="pre">68.9%</span></code> / <code class="docutils literal notranslate"><span class="pre">71.7%</span></code>), with Static
+<code class="docutils literal notranslate"><span class="pre">Observation</span></code> collapsing to <code class="docutils literal notranslate"><span class="pre">5.8%</span></code> (<code class="docutils literal notranslate"><span class="pre">test</span></code> <code class="docutils literal notranslate"><span class="pre">4.2%</span></code>, matching paper <code class="docutils literal notranslate"><span class="pre">5.2%</span></code>).
+In <code class="docutils literal notranslate"><span class="pre">libero_max</span></code>, our FastWAM Base/Dynamic (<code class="docutils literal notranslate"><span class="pre">62.05%</span> <span class="pre">/</span> <span class="pre">36.25%</span></code>) exceeds the
+paper’s <code class="docutils literal notranslate"><span class="pre">Q</span> <span class="pre">=</span> <span class="pre">16</span></code> row (<code class="docutils literal notranslate"><span class="pre">42.0%</span> <span class="pre">/</span> <span class="pre">24.0%</span></code>) due to official <code class="docutils literal notranslate"><span class="pre">exec_steps</span> <span class="pre">=</span> <span class="pre">10</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sigma_shift</span> <span class="pre">=</span> <span class="pre">5.0</span></code>, and fixed <code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> instruction suffixes, while
+confirming extreme sensitivity to visual distortion (<code class="docutils literal notranslate"><span class="pre">sensor_noise_onset</span></code>
+<code class="docutils literal notranslate"><span class="pre">67.0</span> <span class="pre">→</span> <span class="pre">0.9%</span></code>, <code class="docutils literal notranslate"><span class="pre">visual_noise_glare</span></code> <code class="docutils literal notranslate"><span class="pre">0.0%</span></code>) and spatial swaps (<code class="docutils literal notranslate"><span class="pre">libero_pro</span></code>
+<code class="docutils literal notranslate"><span class="pre">_swap</span></code> <code class="docutils literal notranslate"><span class="pre">0.6%</span></code>).</p></li>
+</ul>
+</section>
+<section id="libero-orig-multi-model-calibration">
+<h2>4. <code class="docutils literal notranslate"><span class="pre">libero_orig</span></code> multi-model calibration<a class="headerlink" href="#libero-orig-multi-model-calibration" title="Link to this heading">#</a></h2>
+<p>Evaluated under the unified LIBERO-One protocol (<code class="docutils literal notranslate"><span class="pre">--flip</span> <span class="pre">rot180</span></code>, <code class="docutils literal notranslate"><span class="pre">settle</span> <span class="pre">=</span> <span class="pre">10</span></code>
+with <code class="docutils literal notranslate"><span class="pre">[0]*6+[-1]</span></code>, <code class="docutils literal notranslate"><span class="pre">max_steps</span> <span class="pre">=</span> <span class="pre">220</span> <span class="pre">/</span> <span class="pre">280</span> <span class="pre">/</span> <span class="pre">300</span> <span class="pre">/</span> <span class="pre">520</span></code>, 40 tasks × 50 trials =
+2,000 episodes):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>checkpoint</p></th>
+<th class="head text-right"><p>replan (<code class="docutils literal notranslate"><span class="pre">exec_steps</span></code>)</p></th>
+<th class="head text-right"><p>Spatial</p></th>
+<th class="head text-right"><p>Object</p></th>
+<th class="head text-right"><p>Goal</p></th>
+<th class="head text-right"><p>LIBERO-10</p></th>
+<th class="head text-right"><p>Average</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>π₀.₅</strong> (<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>, LIBERO-One)</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>99.20% (496/500)</p></td>
+<td class="text-right"><p>99.40% (497/500)</p></td>
+<td class="text-right"><p>97.00% (485/500)</p></td>
+<td class="text-right"><p>93.00% (465/500)</p></td>
+<td class="text-right"><p><strong>97.15%</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>π₀.₅ (<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>, openpi README official)</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>98.8%</p></td>
+<td class="text-right"><p>98.2%</p></td>
+<td class="text-right"><p>98.0%</p></td>
+<td class="text-right"><p>92.4%</p></td>
+<td class="text-right"><p><strong>96.85%</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>FastWAM</strong> (<code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code>, LIBERO-One)</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>96.60% (483/500)</p></td>
+<td class="text-right"><p>99.00% (495/500)</p></td>
+<td class="text-right"><p>96.60% (483/500)</p></td>
+<td class="text-right"><p>93.00% (465/500)</p></td>
+<td class="text-right"><p><strong>96.30%</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>π₀</strong> (<code class="docutils literal notranslate"><span class="pre">pi0_libero</span></code>, LIBERO-One)</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>97.80% (489/500)</p></td>
+<td class="text-right"><p>97.60% (488/500)</p></td>
+<td class="text-right"><p>92.20% (461/500)</p></td>
+<td class="text-right"><p>79.80% (399/500)</p></td>
+<td class="text-right"><p><strong>91.85%</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notes on reference comparison:</p>
+<ul class="simple">
+<li><p><strong>π₀.₅ (<code class="docutils literal notranslate"><span class="pre">pi05_libero</span></code>)</strong>: matches openpi’s official <code class="docutils literal notranslate"><span class="pre">examples/libero/README.md</span></code>
+average (<code class="docutils literal notranslate"><span class="pre">97.15%</span></code> vs <code class="docutils literal notranslate"><span class="pre">96.85%</span></code>, +0.30 pp, 0 crashes across 2,000 episodes),
+with every suite within ±1.2 pp (expected 500-episode Monte Carlo variance).</p></li>
+<li><p><strong>FastWAM</strong>: FastWAM’s README reports <code class="docutils literal notranslate"><span class="pre">98.55%</span></code> (IDM mode) / <code class="docutils literal notranslate"><span class="pre">97.75%</span></code>
+(first-frame mode) for a <em>different</em> checkpoint (<code class="docutils literal notranslate"><span class="pre">optional_idm</span></code>) evaluated with
+longer step limits (<code class="docutils literal notranslate"><span class="pre">400/400/400/700</span></code>, <code class="docutils literal notranslate"><span class="pre">num_steps_wait=30</span></code>). The number above
+is for the released <code class="docutils literal notranslate"><span class="pre">libero_uncond_2cam224</span></code> checkpoint under the unified table.</p></li>
+<li><p><strong>π₀ (<code class="docutils literal notranslate"><span class="pre">pi0_libero</span></code>)</strong>: openpi’s README does not publish a <code class="docutils literal notranslate"><span class="pre">pi0_libero</span></code> table;
+our <code class="docutils literal notranslate"><span class="pre">91.85%</span></code> sits cleanly between third-party evaluations of the same
+checkpoint (VLA-CF Table 1: <code class="docutils literal notranslate"><span class="pre">94.2%</span></code>; LIBERO-PRO README: <code class="docutils literal notranslate"><span class="pre">90.5%</span></code>).</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="benchmarks/libero_rec.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">LIBERO-RECOVER (<code class="docutils literal notranslate"><span class="pre">libero_rec</span></code>)</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-11-benchmark-suite-0-5-vs-fastwam">1. Full 11-benchmark suite (<code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code> vs <code class="docutils literal notranslate"><span class="pre">FastWAM</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#per-benchmark-breakdowns-0-5-vs-fastwam">2. Per-benchmark breakdowns (<code class="docutils literal notranslate"><span class="pre">π₀.₅</span></code> vs <code class="docutils literal notranslate"><span class="pre">FastWAM</span></code>)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-plus-10-030-ep"><code class="docutils literal notranslate"><span class="pre">libero_plus</span></code> (10,030 ep)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-pro-8-000-ep-16-suite-macro"><code class="docutils literal notranslate"><span class="pre">libero_pro</span></code> (8,000 ep, 16-suite macro)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-pro2-1-688-ep-all-339-ep-test"><code class="docutils literal notranslate"><span class="pre">libero_pro2</span></code> (1,688 ep all / 339 ep test)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-max-8-000-paired-episodes-5-600-plus-2-400-pro"><code class="docutils literal notranslate"><span class="pre">libero_max</span></code> (8,000 paired episodes: 5,600 Plus + 2,400 Pro)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-safe-1-600-ep-libero-tl-1-000-ep-libero-para-4-092-ep"><code class="docutils literal notranslate"><span class="pre">libero_safe</span></code> (1,600 ep), <code class="docutils literal notranslate"><span class="pre">libero_tl</span></code> (1,000 ep), &amp; <code class="docutils literal notranslate"><span class="pre">libero_para</span></code> (4,092 ep)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-cf-3-250-ep-2-500-main-750-focused"><code class="docutils literal notranslate"><span class="pre">libero_cf</span></code> (3,250 ep: 2,500 main + 750 focused)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-dyn-1-800-ep-3-speed-async"><code class="docutils literal notranslate"><span class="pre">libero_dyn</span></code> (1,800 ep, 3-speed async)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-rec-48-030-planned-45-346-valid-2-684-upstream-bddl-crashes"><code class="docutils literal notranslate"><span class="pre">libero_rec</span></code> (48,030 planned: 45,346 valid + 2,684 upstream BDDL crashes)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-comparison-notes">3. Reference comparison notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#libero-orig-multi-model-calibration">4. <code class="docutils literal notranslate"><span class="pre">libero_orig</span></code> multi-model calibration</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
